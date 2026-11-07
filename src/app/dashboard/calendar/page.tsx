@@ -19,7 +19,8 @@ import {
   Trash2,
   Sparkles,
   RefreshCw,
-  ExternalLink
+  ExternalLink,
+  Layers
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -42,7 +43,6 @@ export default function CalendarPage() {
   });
 
   const daysInMonth = 30; // November has 30 days
-  const startDayOfWeek = 0; // Sunday
 
   const handlePrevMonth = () => {
     const prev = new Date(currentDate);
@@ -76,6 +76,23 @@ export default function CalendarPage() {
       // fallback
     }
   };
+
+  const weekDays = [
+    { name: 'Sun', date: 1 },
+    { name: 'Mon', date: 2 },
+    { name: 'Tue', date: 3 },
+    { name: 'Wed', date: 4 },
+    { name: 'Thu', date: 5 },
+    { name: 'Fri', date: 6 },
+    { name: 'Sat', date: 7 },
+  ];
+
+  const timeSlots = [
+    { label: '09:00 AM', hour: 9 },
+    { label: '12:00 PM', hour: 12 },
+    { label: '03:30 PM', hour: 15 },
+    { label: '06:00 PM', hour: 18 },
+  ];
 
   return (
     <div className="space-y-6">
@@ -113,7 +130,7 @@ export default function CalendarPage() {
           <div className="flex items-center gap-1 bg-slate-900 border border-white/[0.08] rounded-xl p-1">
             <button
               onClick={handlePrevMonth}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -122,21 +139,21 @@ export default function CalendarPage() {
             </span>
             <button
               onClick={handleNextMonth}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
           {/* View Mode Toggle */}
-          <div className="hidden sm:inline-flex items-center p-1 rounded-xl bg-slate-950 border border-white/[0.08]">
+          <div className="inline-flex items-center p-1 rounded-xl bg-slate-950 border border-white/[0.08]">
             {(['month', 'week', 'day'] as const).map((mode) => (
               <button
                 key={mode}
                 onClick={() => setViewMode(mode)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition ${
+                className={`px-3 py-1 rounded-lg text-xs font-semibold capitalize transition cursor-pointer ${
                   viewMode === mode
-                    ? 'bg-[#00F59B] text-slate-950 font-bold'
+                    ? 'bg-[#00F59B] text-slate-950 font-bold shadow-[0_0_8px_rgba(0,245,155,0.3)]'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -179,83 +196,206 @@ export default function CalendarPage() {
         </div>
       </div>
 
-      {/* Month Calendar Grid View */}
-      <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] overflow-hidden shadow-2xl">
-        {/* Days of Week Header */}
-        <div className="grid grid-cols-7 border-b border-white/[0.08] bg-slate-950 text-center py-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
-          <div>Sun</div>
-          <div>Mon</div>
-          <div>Tue</div>
-          <div>Wed</div>
-          <div>Thu</div>
-          <div>Fri</div>
-          <div>Sat</div>
-        </div>
+      {/* VIEW 1: MONTH CALENDAR GRID */}
+      {viewMode === 'month' && (
+        <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] overflow-hidden shadow-2xl">
+          {/* Days of Week Header */}
+          <div className="grid grid-cols-7 border-b border-white/[0.08] bg-slate-950 text-center py-2.5 text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+          </div>
 
-        {/* Calendar Days Matrix */}
-        <div className="grid grid-cols-7 auto-rows-fr divide-x divide-y divide-white/[0.06] bg-slate-900/40 min-h-[560px]">
-          {Array.from({ length: daysInMonth }).map((_, idx) => {
-            const dayNum = idx + 1;
-            const dayPosts = getPostsForDay(dayNum);
-            const isToday = dayNum === 7; // Current date in demo context
+          {/* Calendar Days Matrix */}
+          <div className="grid grid-cols-7 auto-rows-fr divide-x divide-y divide-white/[0.06] bg-slate-900/40 min-h-[560px]">
+            {Array.from({ length: daysInMonth }).map((_, idx) => {
+              const dayNum = idx + 1;
+              const dayPosts = getPostsForDay(dayNum);
+              const isToday = dayNum === 7;
 
-            return (
-              <div
-                key={dayNum}
-                className={`p-2 min-h-[110px] flex flex-col justify-between transition-colors ${
-                  isToday ? 'bg-[#00F59B]/5' : 'hover:bg-slate-850/50'
-                }`}
-              >
-                <div className="flex items-center justify-between mb-1.5">
-                  <span
-                    className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                      isToday
-                        ? 'bg-[#00F59B] text-slate-950 shadow-[0_0_8px_#00F59B]'
-                        : 'text-slate-400'
-                    }`}
-                  >
-                    {dayNum}
-                  </span>
-                  {dayPosts.length > 0 && (
-                    <span className="text-[10px] font-mono text-slate-500">
-                      {dayPosts.length} post{dayPosts.length > 1 ? 's' : ''}
-                    </span>
-                  )}
-                </div>
-
-                {/* Posts Cards inside cell */}
-                <div className="space-y-1.5 flex-1">
-                  {dayPosts.map((post) => (
-                    <div
-                      key={post.id}
-                      onClick={() => setSelectedPostDetail(post)}
-                      className={`p-2 rounded-lg border text-left cursor-pointer transition group ${
-                        post.status === 'failed'
-                          ? 'bg-rose-950/40 border-rose-500/40 text-rose-200'
-                          : post.status === 'published'
-                          ? 'bg-slate-950/80 border-[#00F59B]/20 text-slate-300'
-                          : post.status === 'pending_approval'
-                          ? 'bg-amber-950/30 border-amber-500/30 text-amber-200'
-                          : 'bg-slate-950/90 border-white/[0.08] hover:border-[#00F59B]/40 text-slate-200'
+              return (
+                <div
+                  key={dayNum}
+                  className={`p-2 min-h-[110px] flex flex-col justify-between transition-colors ${
+                    isToday ? 'bg-[#00F59B]/5' : 'hover:bg-slate-850/50'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span
+                      className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                        isToday
+                          ? 'bg-[#00F59B] text-slate-950 shadow-[0_0_8px_#00F59B]'
+                          : 'text-slate-400'
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-1 mb-1">
-                        <div className="flex gap-1">
-                          {post.platforms.map((p) => (
-                            <PlatformBadge key={p} platform={p} showLabel={false} size="sm" />
-                          ))}
+                      {dayNum}
+                    </span>
+                    {dayPosts.length > 0 && (
+                      <span className="text-[10px] font-mono text-slate-500">
+                        {dayPosts.length} post{dayPosts.length > 1 ? 's' : ''}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Posts Cards inside cell */}
+                  <div className="space-y-1.5 flex-1">
+                    {dayPosts.map((post) => (
+                      <div
+                        key={post.id}
+                        onClick={() => setSelectedPostDetail(post)}
+                        className={`p-2 rounded-lg border text-left cursor-pointer transition group ${
+                          post.status === 'failed'
+                            ? 'bg-rose-950/40 border-rose-500/40 text-rose-200'
+                            : post.status === 'published'
+                            ? 'bg-slate-950/80 border-[#00F59B]/20 text-slate-300'
+                            : post.status === 'pending_approval'
+                            ? 'bg-amber-950/30 border-amber-500/30 text-amber-200'
+                            : 'bg-slate-950/90 border-white/[0.08] hover:border-[#00F59B]/40 text-slate-200'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-1 mb-1">
+                          <div className="flex gap-1">
+                            {post.platforms.map((p) => (
+                              <PlatformBadge key={p} platform={p} showLabel={false} size="sm" />
+                            ))}
+                          </div>
+                          <StatusBadge status={post.status} />
                         </div>
-                        <StatusBadge status={post.status} />
+                        <p className="text-[11px] line-clamp-1 font-medium">{post.content}</p>
                       </div>
-                      <p className="text-[11px] line-clamp-1 font-medium">{post.content}</p>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* VIEW 2: WEEK TIMELINE GRID (WITH TIME SLOTS) */}
+      {viewMode === 'week' && (
+        <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] overflow-hidden shadow-2xl">
+          {/* Week Days Header */}
+          <div className="grid grid-cols-8 border-b border-white/[0.08] bg-slate-950 text-center py-3 text-xs font-bold text-slate-300">
+            <div className="text-slate-500 uppercase text-[10px] tracking-wider">Slot</div>
+            {weekDays.map((d) => (
+              <div key={d.name} className={d.date === 7 ? 'text-[#00F59B]' : ''}>
+                <span className="block text-[10px] text-slate-500 uppercase font-mono">{d.name}</span>
+                <span className="text-sm font-bold">{d.date} Nov</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Time Rows */}
+          <div className="divide-y divide-white/[0.06] bg-slate-900/40">
+            {timeSlots.map((slot) => (
+              <div key={slot.label} className="grid grid-cols-8 divide-x divide-white/[0.06] min-h-[100px]">
+                {/* Time Label Column */}
+                <div className="p-3 bg-slate-950/60 flex items-center justify-center font-mono text-[11px] text-slate-400">
+                  {slot.label}
+                </div>
+
+                {/* 7 Days Columns */}
+                {weekDays.map((d) => {
+                  const dayPosts = getPostsForDay(d.date);
+                  return (
+                    <div
+                      key={d.date}
+                      className="p-2 space-y-1.5 hover:bg-slate-800/20 transition flex flex-col justify-between"
+                    >
+                      <div className="space-y-1">
+                        {dayPosts.map((post) => (
+                          <div
+                            key={post.id}
+                            onClick={() => setSelectedPostDetail(post)}
+                            className="p-2 rounded-lg bg-slate-950 border border-white/[0.08] text-xs cursor-pointer hover:border-[#00F59B]/40 transition"
+                          >
+                            <div className="flex items-center justify-between mb-1">
+                              <PlatformBadge platform={post.platforms[0] || 'linkedin'} showLabel={false} size="sm" />
+                              <StatusBadge status={post.status} />
+                            </div>
+                            <p className="text-[11px] text-slate-200 line-clamp-2">{post.content}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <button
+                        onClick={() => setIsComposerOpen(true)}
+                        className="opacity-0 hover:opacity-100 focus:opacity-100 py-1 text-[10px] text-[#00F59B] text-center w-full transition"
+                      >
+                        + Add Post
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* VIEW 3: DAY AGENDA VIEW */}
+      {viewMode === 'day' && (
+        <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] p-6 space-y-6">
+          <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+            <div>
+              <h3 className="text-base font-bold text-white">Daily Publishing Agenda • Saturday, Nov 7, 2026</h3>
+              <p className="text-xs text-slate-400">Chronological schedule of dispatches for today.</p>
+            </div>
+            <button
+              onClick={() => setIsComposerOpen(true)}
+              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950"
+            >
+              + Add to Agenda
+            </button>
+          </div>
+
+          <div className="space-y-4">
+            {getPostsForDay(7).length === 0 ? (
+              <div className="py-12 text-center text-xs text-slate-500">
+                No posts scheduled for this day. Click "+ Add to Agenda" to schedule one.
+              </div>
+            ) : (
+              getPostsForDay(7).map((post) => (
+                <div
+                  key={post.id}
+                  onClick={() => setSelectedPostDetail(post)}
+                  className="p-5 rounded-2xl bg-slate-950 border border-white/[0.08] hover:border-[#00F59B]/40 transition cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div className="space-y-2 flex-1">
+                    <div className="flex items-center gap-2">
+                      {post.platforms.map((p) => (
+                        <PlatformBadge key={p} platform={p} />
+                      ))}
+                      <StatusBadge status={post.status} />
+                    </div>
+                    <p className="text-xs text-slate-200 leading-relaxed">{post.content}</p>
+                    <span className="text-[11px] text-cyan-400 font-mono">
+                      Scheduled for {new Date(post.scheduledFor).toLocaleTimeString()}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handlePublish(post.id);
+                      }}
+                      className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90"
+                    >
+                      Publish Now
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Post Detail Drawer / Modal */}
       {selectedPostDetail && (
@@ -380,4 +520,3 @@ export default function CalendarPage() {
     </div>
   );
 }
-

@@ -221,11 +221,34 @@ export function PostComposerModal({
               placeholder="Write your post copy, hooks, or core idea here..."
               className="w-full rounded-xl bg-slate-950/70 border border-white/[0.1] p-3.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B] transition"
             />
+            {/* Quick Hashtag Insertion Chips */}
+            <div className="flex items-center gap-1.5 overflow-x-auto py-1">
+              <span className="text-[10px] text-slate-500 uppercase font-mono shrink-0">+ Tags:</span>
+              {['#SaaSGrowth', '#AITools', '#TechVanguard', '#MarketingAutomation', '#BuildInPublic', '#Leadership'].map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setContent((prev) => prev ? `${prev} ${tag}` : tag)}
+                  className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 hover:text-[#00F59B] hover:bg-slate-750 transition shrink-0"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+
             <div className="flex items-center justify-between mt-1 text-xs text-slate-500">
-              <span>{content.length} characters</span>
+              <span className="flex items-center gap-1.5">
+                <span className="font-mono text-slate-300">{content.length}</span>
+                <span>characters</span>
+                {selectedPlatforms.includes('x') && (
+                  <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${content.length > 280 ? 'bg-amber-500/10 text-amber-400' : 'bg-slate-800 text-slate-400'}`}>
+                    X Limit: {content.length}/280
+                  </span>
+                )}
+              </span>
               {selectedPlatforms.includes('x') && content.length > 280 && (
-                <span className="text-amber-400">
-                  Exceeds single tweet limit (will auto-thread into multiple posts)
+                <span className="text-amber-400 text-[11px]">
+                  Exceeds 280 chars (will auto-thread)
                 </span>
               )}
             </div>
