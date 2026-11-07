@@ -25,48 +25,48 @@ export function MetricCard({
 
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border p-5 transition-all duration-200 ${
+      className={`relative overflow-hidden rounded-2xl border-2 p-5 transition-all duration-150 ${
         isAccent
-          ? 'bg-[#10192A] border-[#00F59B]/30 shadow-[0_0_20px_-5px_rgba(0,245,155,0.15)]'
-          : 'bg-[#0F172A]/80 border-white/[0.08] hover:border-white/[0.15]'
+          ? 'bg-[#0F172A] border-white/20 shadow-[4px_4px_0px_#00F59B] hover:shadow-[6px_6px_0px_#00F59B] hover:-translate-x-0.5 hover:-translate-y-0.5'
+          : 'bg-[#0F172A] border-white/20 shadow-[4px_4px_0px_#1E293B] hover:border-[#00F59B] hover:shadow-[5px_5px_0px_#00F59B] hover:-translate-x-0.5 hover:-translate-y-0.5'
       }`}
     >
-      {/* Background glow decoration */}
-      {isAccent && (
-        <div className="absolute -right-8 -top-8 w-28 h-28 bg-[#00F59B]/10 rounded-full blur-2xl pointer-events-none" />
-      )}
-
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-400 tracking-wide uppercase">{title}</span>
-        <div className={`p-2 rounded-lg ${isAccent ? 'bg-[#00F59B]/10 text-[#00F59B]' : 'bg-slate-800 text-slate-300'}`}>
+        <span className="text-xs font-bold text-slate-300 tracking-wide uppercase">{title}</span>
+        <div
+          className={`p-2 rounded-xl border-2 ${
+            isAccent
+              ? 'bg-[#00F59B]/15 border-[#00F59B]/50 text-[#00F59B]'
+              : 'bg-slate-800 border-white/10 text-slate-300'
+          }`}
+        >
           {icon}
         </div>
       </div>
 
       <div className="mt-3 flex items-baseline gap-2">
-        <span className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{value}</span>
+        <span className="text-2xl sm:text-3xl font-black tracking-tight text-white">{value}</span>
       </div>
 
       <div className="mt-2 flex items-center gap-2 text-xs">
         {typeof change === 'number' && (
           <span
-            className={`inline-flex items-center font-medium ${
+            className={`inline-flex items-center font-bold px-2 py-0.5 rounded-md border text-[11px] ${
               isPositive
-                ? 'text-[#00F59B]'
+                ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
                 : isNegative
-                ? 'text-rose-400'
-                : 'text-slate-400'
+                ? 'bg-rose-500/15 border-rose-500/30 text-rose-300'
+                : 'bg-slate-800 border-white/10 text-slate-300'
             }`}
           >
-            {isPositive && <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" />}
-            {isNegative && <ArrowDownRight className="w-3.5 h-3.5 mr-0.5" />}
-            {!isPositive && !isNegative && <Minus className="w-3.5 h-3.5 mr-0.5" />}
+            {isPositive && <ArrowUpRight className="w-3 h-3 mr-0.5 stroke-[3]" />}
+            {isNegative && <ArrowDownRight className="w-3 h-3 mr-0.5 stroke-[3]" />}
+            {!isPositive && !isNegative && <Minus className="w-3 h-3 mr-0.5 stroke-[3]" />}
             {Math.abs(change)}%
           </span>
         )}
-        <span className="text-slate-500">{subtitle || changePeriod}</span>
+        <span className="text-slate-400 font-medium text-[11px]">{subtitle || changePeriod}</span>
       </div>
     </div>
   );
 }
-

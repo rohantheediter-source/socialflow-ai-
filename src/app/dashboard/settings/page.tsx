@@ -61,68 +61,71 @@ export default function SettingsPage() {
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/[0.06]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b-2 border-white/10">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Account & Integration Settings
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
+              App Settings
             </h1>
+            <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-[#00F59B] text-slate-950 border-2 border-black shadow-[2px_2px_0px_#fff]">
+              Preferences
+            </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Configure profile credentials, environment API keys, and notification triggers.
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+            Manage your personal profile, notification alerts, and optional custom AI keys.
           </p>
         </div>
 
         {savedSuccess && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 animate-in fade-in">
-            <Check className="w-4 h-4" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[2px_2px_0px_#fff] animate-in fade-in">
+            <Check className="w-4 h-4 stroke-[3]" />
             <span>Settings Saved!</span>
           </div>
         )}
       </div>
 
       {/* Demo Mode vs Live Account Toggle Banner */}
-      <div className="p-5 rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[5px_5px_0px_#00F59B] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#00F59B] animate-pulse" />
-            <h3 className="text-sm font-bold text-white">Demo Data Simulation Mode</h3>
+            <span className="w-3 h-3 rounded-full bg-[#00F59B] border border-black" />
+            <h3 className="text-sm font-black uppercase tracking-wider text-white">Preview Demo Data Mode</h3>
           </div>
-          <p className="text-xs text-slate-400 leading-relaxed max-w-xl">
-            When enabled, SocialPilot AI populates the dashboard with realistic cross-network follower growth, retention curves, and sample inbox threads for testing. Toggle off to connect fresh production accounts.
+          <p className="text-xs text-slate-300 leading-relaxed max-w-xl font-medium">
+            Turn this on to preview realistic analytics charts and pre-filled comments. Turn off whenever you want to work with fresh, clean accounts.
           </p>
         </div>
 
         <button
           onClick={toggleDemoMode}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition shrink-0 cursor-pointer ${
+          className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 transition shrink-0 cursor-pointer ${
             isDemoMode
-              ? 'bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.25)]'
-              : 'bg-slate-800 text-slate-300 hover:text-white'
+              ? 'bg-[#00F59B] text-slate-950 border-black shadow-[3px_3px_0px_#ffffff]'
+              : 'bg-slate-800 text-slate-200 border-white/20 hover:border-white/40'
           }`}
         >
-          {isDemoMode ? 'Demo Mode Active' : 'Enable Demo Mode'}
+          {isDemoMode ? '✓ Demo Mode Active' : 'Switch to Demo Mode'}
         </button>
       </div>
 
       {/* Profile Form */}
       <form onSubmit={handleSave} className="space-y-6">
-        <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] p-6 space-y-5">
-          <div className="flex items-center gap-2 pb-3 border-b border-white/[0.06]">
-            <User className="w-4 h-4 text-[#00F59B]" />
-            <h3 className="text-sm font-bold text-white">User Profile</h3>
+        <div className="rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#1E293B] p-6 space-y-5">
+          <div className="flex items-center gap-2 pb-3 border-b-2 border-white/10">
+            <User className="w-4 h-4 text-[#00F59B] stroke-[2.5]" />
+            <h3 className="text-sm font-black uppercase text-white">Your Profile</h3>
           </div>
 
           <div className="flex items-center gap-4">
             <img
               src={user.avatar}
               alt={user.name}
-              className="w-16 h-16 rounded-2xl object-cover ring-2 ring-[#00F59B]/40"
+              className="w-16 h-16 rounded-2xl object-cover border-2 border-black shadow-[2px_2px_0px_#fff]"
             />
             <div>
-              <p className="text-xs font-bold text-white">{user.name}</p>
-              <p className="text-xs text-slate-400">{user.email}</p>
-              <span className="inline-block mt-1 text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-[#00F59B] uppercase font-bold">
+              <p className="text-sm font-black text-white">{user.name}</p>
+              <p className="text-xs text-slate-400 font-mono">{user.email}</p>
+              <span className="inline-block mt-1 text-[10px] font-black px-2 py-0.5 rounded-md bg-[#00F59B] text-slate-950 uppercase border border-black">
                 {user.role}
               </span>
             </div>
@@ -130,82 +133,82 @@ export default function SettingsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
                 Full Name
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-[#00F59B]"
+                className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#00F59B]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
                 Email Address
               </label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-[#00F59B]"
+                className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#00F59B]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
-              Bio & Focus
+            <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+              Short Bio or Title
             </label>
             <input
               type="text"
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-[#00F59B]"
+              className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#00F59B]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
-              Timezone (For Content Calendar Scheduling)
+            <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+              Timezone (For Scheduling Posts)
             </label>
             <input
               type="text"
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-[#00F59B]"
+              className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#00F59B]"
             />
           </div>
         </div>
 
         {/* AI & Environment Integration Keys */}
-        <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] p-6 space-y-5">
-          <div className="flex items-center gap-2 pb-3 border-b border-white/[0.06]">
-            <Key className="w-4 h-4 text-cyan-400" />
-            <h3 className="text-sm font-bold text-white">AI Provider Keys (Optional Override)</h3>
+        <div className="rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#1E293B] p-6 space-y-5">
+          <div className="flex items-center gap-2 pb-3 border-b-2 border-white/10">
+            <Key className="w-4 h-4 text-sky-400 stroke-[2.5]" />
+            <h3 className="text-sm font-black uppercase text-white">Custom AI API Keys (Optional)</h3>
           </div>
 
-          <p className="text-xs text-slate-400">
-            By default, SocialPilot AI operates with built-in heuristic synthesis engines. If you supply custom API credentials via <code>.env.local</code> or below, direct Gemini 1.5 Flash or OpenAI GPT-4o calls are routed automatically.
+          <p className="text-xs text-slate-300 leading-relaxed font-medium">
+            SocialPilot AI includes built-in AI generators. If you want to use your personal Google Gemini or OpenAI accounts directly, enter your keys below.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
-                Gemini API Key
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+                Google Gemini API Key
               </label>
               <input
                 type="password"
                 placeholder="AIzaSy..."
                 value={geminiKey}
                 onChange={(e) => setGeminiKey(e.target.value)}
-                className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-[#00F59B]"
+                className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#00F59B]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
                 OpenAI API Key
               </label>
               <input
@@ -213,62 +216,62 @@ export default function SettingsPage() {
                 placeholder="sk-proj-..."
                 value={openaiKey}
                 onChange={(e) => setOpenaiKey(e.target.value)}
-                className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-[#00F59B]"
+                className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#00F59B]"
               />
             </div>
           </div>
         </div>
 
         {/* Notification Preferences */}
-        <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] p-6 space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-white/[0.06]">
-            <Bell className="w-4 h-4 text-purple-400" />
-            <h3 className="text-sm font-bold text-white">Notification Triggers</h3>
+        <div className="rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#1E293B] p-6 space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b-2 border-white/10">
+            <Bell className="w-4 h-4 text-purple-400 stroke-[2.5]" />
+            <h3 className="text-sm font-black uppercase text-white">Notification Alerts</h3>
           </div>
 
           <div className="space-y-3">
-            <label className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-white/[0.04] cursor-pointer">
+            <label className="flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border-2 border-white/10 cursor-pointer">
               <div>
                 <span className="text-xs font-bold text-white block">Publishing Failure Alerts</span>
-                <span className="text-[11px] text-slate-400">
-                  Immediate notification if an API token expires or aspect ratio is rejected
+                <span className="text-xs text-slate-400">
+                  Alert me immediately if a post fails to publish
                 </span>
               </div>
               <input
                 type="checkbox"
                 checked={publishingFailures}
                 onChange={(e) => setPublishingFailures(e.target.checked)}
-                className="rounded border-slate-700 text-[#00F59B] focus:ring-[#00F59B]"
+                className="w-4 h-4 rounded border-slate-700 text-[#00F59B] focus:ring-[#00F59B]"
               />
             </label>
 
-            <label className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-white/[0.04] cursor-pointer">
+            <label className="flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border-2 border-white/10 cursor-pointer">
               <div>
-                <span className="text-xs font-bold text-white block">Engagement Spike Alerts (200%+ outliers)</span>
-                <span className="text-[11px] text-slate-400">
-                  Real-time alerts when a post goes viral so you can engage commenters quickly
+                <span className="text-xs font-bold text-white block">Viral Post Alerts (200%+ Spike)</span>
+                <span className="text-xs text-slate-400">
+                  Notify me when a post gets unusual traffic so I can reply to comments
                 </span>
               </div>
               <input
                 type="checkbox"
                 checked={emailAlerts}
                 onChange={(e) => setEmailAlerts(e.target.checked)}
-                className="rounded border-slate-700 text-[#00F59B] focus:ring-[#00F59B]"
+                className="w-4 h-4 rounded border-slate-700 text-[#00F59B] focus:ring-[#00F59B]"
               />
             </label>
 
-            <label className="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-white/[0.04] cursor-pointer">
+            <label className="flex items-center justify-between p-3.5 rounded-xl bg-slate-950 border-2 border-white/10 cursor-pointer">
               <div>
-                <span className="text-xs font-bold text-white block">Weekly AI Growth Executive Briefing</span>
-                <span className="text-[11px] text-slate-400">
-                  Synthesized audit delivered every Monday at 8:00 AM EST
+                <span className="text-xs font-bold text-white block">Monday Morning Summary</span>
+                <span className="text-xs text-slate-400">
+                  Plain-English growth recap sent every Monday at 8:00 AM
                 </span>
               </div>
               <input
                 type="checkbox"
                 checked={weeklyGrowthBriefing}
                 onChange={(e) => setWeeklyGrowthBriefing(e.target.checked)}
-                className="rounded border-slate-700 text-[#00F59B] focus:ring-[#00F59B]"
+                className="w-4 h-4 rounded border-slate-700 text-[#00F59B] focus:ring-[#00F59B]"
               />
             </label>
           </div>
@@ -278,10 +281,10 @@ export default function SettingsPage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition cursor-pointer"
           >
-            <Save className="w-4 h-4" />
-            <span>Save Account Preferences</span>
+            <Save className="w-4 h-4 stroke-[2.5]" />
+            <span>Save Preferences</span>
           </button>
         </div>
       </form>

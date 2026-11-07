@@ -54,50 +54,50 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <div className="p-6 rounded-2xl bg-[#0F172A]/90 border border-white/[0.1] shadow-2xl space-y-5">
+        <div className="p-6 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[6px_6px_0px_#00F59B] space-y-5">
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-1.5">
                 Your Full Name
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] pl-10 pr-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
+                  className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/15 pl-10 pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
                   placeholder="Alex Rivera"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-1.5">
                 Brand or Agency Name
               </label>
               <div className="relative">
-                <Building className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                <Building className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="text"
                   required
                   value={workspaceName}
                   onChange={(e) => setWorkspaceName(e.target.value)}
-                  className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] pl-10 pr-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
+                  className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/15 pl-10 pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
                   placeholder="Acme Growth Studio"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-1.5">
                 Primary Industry
               </label>
               <select
                 value={industry}
                 onChange={(e) => setIndustry(e.target.value)}
-                className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-3.5 py-2.5 text-slate-100 focus:outline-none focus:border-[#00F59B]"
+                className="w-full text-xs font-bold rounded-xl bg-slate-950 border-2 border-white/15 px-3.5 py-3 text-slate-100 focus:outline-none focus:border-[#00F59B]"
               >
                 <option value="B2B SaaS & Tech">B2B SaaS & Tech</option>
                 <option value="Creator Economy & Media">Creator Economy & Media</option>
@@ -108,34 +108,34 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-1.5">
                 Work Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] pl-10 pr-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
+                  className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/15 pl-10 pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
                   placeholder="alex@company.com"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-1.5">
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] pl-10 pr-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
+                  className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/15 pl-10 pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
                   placeholder="Minimum 8 characters"
                 />
               </div>
@@ -144,10 +144,10 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl text-xs font-black uppercase bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <span>{isLoading ? 'Creating Workspace...' : 'Start 14-Day Free Pro Trial'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 stroke-[3]" />
             </button>
           </form>
 

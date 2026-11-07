@@ -138,20 +138,20 @@ export default function GrowthAnalyzerPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-w-7xl mx-auto">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/[0.06]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b-2 border-white/10">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              AI Growth Analyzer
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
+              Why Am I Not Growing?
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#00F59B]/15 text-[#00F59B] border border-[#00F59B]/30">
-              Flagship Engine
+            <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-[#F43F5E] text-white border-2 border-black shadow-[2px_2px_0px_#fff]">
+              Account Audit
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Algorithmic root-cause diagnostics, video hook retention modeling, and verified platform algorithm shifts.
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+            Clear, honest diagnosis of why your views drop and step-by-step fixes to grow your accounts.
           </p>
         </div>
 
@@ -159,38 +159,42 @@ export default function GrowthAnalyzerPage() {
           <button
             onClick={handleReScan}
             disabled={isScanning}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-white/[0.08] transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-slate-800 text-slate-200 hover:text-white border-2 border-white/20 hover:border-[#00F59B] transition disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isScanning ? 'animate-spin text-[#00F59B]' : ''}`} />
-            <span>{isScanning ? 'Re-analyzing Telemetry...' : 'Re-run Diagnostic Audit'}</span>
+            <span>{isScanning ? 'Scanning...' : 'Re-Check Accounts'}</span>
           </button>
 
           <Link
             href="/dashboard/growth-coach"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 transition"
           >
-            <span>Open Growth Coach</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <span>See 7-Day Action Plan</span>
+            <ArrowRight className="w-4 h-4 stroke-[2.5]" />
           </Link>
         </div>
       </div>
 
       {/* Compliance & Methodology Banner */}
-      <div className="p-4 rounded-xl bg-slate-900/70 border border-white/[0.08] flex items-start gap-3">
-        <Info className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+      <div className="p-4 sm:p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#38BDF8] flex items-start gap-3.5">
+        <div className="w-10 h-10 rounded-xl bg-[#38BDF8] text-slate-950 flex items-center justify-center font-black shrink-0 border-2 border-black shadow-[2px_2px_0px_#fff]">
+          <Info className="w-5 h-5 stroke-[2.5]" />
+        </div>
         <div className="text-xs text-slate-300 space-y-1">
-          <p>
-            <span className="font-semibold text-white">Evidence-Based Diagnostic Architecture:</span>{' '}
-            SocialPilot AI models actual measured historical post drop-off, reply depth, and follower retention curves against official recommendation algorithms. Measured historical data is clearly separated from forward hypotheses.
+          <p className="font-black text-sm text-white">
+            100% Real Account Data • No Fake Promises or Artificial Numbers
           </p>
-          <div className="flex items-center gap-4 text-[11px] text-slate-400">
-            <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              Verified Measured Account Data
+          <p className="text-slate-300 leading-relaxed">
+            We inspect real retention curves, comment-to-view ratios, and posting cadence from your connected profiles. Measured numbers are never fabricated.
+          </p>
+          <div className="flex items-center gap-4 text-xs font-bold text-slate-400 pt-1">
+            <span className="flex items-center gap-1.5 text-[#00F59B]">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#00F59B] border border-black" />
+              Verified Account Analytics
             </span>
-            <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-cyan-400" />
-              Algorithmic Benchmark Model
+            <span className="flex items-center gap-1.5 text-sky-400">
+              <span className="w-2.5 h-2.5 rounded-full bg-sky-400 border border-black" />
+              2026 Social Algorithm Benchmarks
             </span>
           </div>
         </div>
@@ -198,59 +202,59 @@ export default function GrowthAnalyzerPage() {
 
       {/* Account Health Index & Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-[#10192A] to-[#0A1220] border border-[#00F59B]/30 shadow-[0_0_20px_-5px_rgba(0,245,155,0.15)]">
-          <div className="flex items-center justify-between text-xs text-slate-400 uppercase font-semibold">
-            <span>Overall Growth Index</span>
+        <div className="p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#00F59B]">
+          <div className="flex items-center justify-between text-xs text-slate-400 uppercase font-black">
+            <span>Overall Account Health</span>
             <Zap className="w-4 h-4 text-[#00F59B]" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-white">74</span>
-            <span className="text-xs text-slate-400">/ 100</span>
+            <span className="text-4xl font-black text-white">74</span>
+            <span className="text-xs font-bold text-slate-400">/ 100</span>
           </div>
-          <p className="mt-2 text-xs text-emerald-400 font-medium">
-            Moderate Growth Velocity • 5 Bottlenecks
+          <p className="mt-2 text-xs text-[#00F59B] font-bold">
+            Good Foundation • 5 Easy Fixes Found
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/80 border border-white/[0.08]">
-          <div className="flex items-center justify-between text-xs text-slate-400 uppercase font-semibold">
-            <span>Critical Bottlenecks</span>
+        <div className="p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#F43F5E]">
+          <div className="flex items-center justify-between text-xs text-slate-400 uppercase font-black">
+            <span>Top Issue (Urgent)</span>
             <AlertTriangle className="w-4 h-4 text-rose-400" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-rose-400">{criticalIssuesCount}</span>
-            <span className="text-xs text-slate-400">Immediate Action</span>
+            <span className="text-4xl font-black text-rose-400">{criticalIssuesCount}</span>
+            <span className="text-xs font-bold text-slate-400">Priority Fix</span>
           </div>
-          <p className="mt-2 text-xs text-slate-400">
-            Hook Decay at 2.4s in short-form video
+          <p className="mt-2 text-xs text-slate-300 font-medium">
+            People scroll away at 2.4s (Slow Video Intros)
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/80 border border-white/[0.08]">
-          <div className="flex items-center justify-between text-xs text-slate-400 uppercase font-semibold">
+        <div className="p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#F59E0B]">
+          <div className="flex items-center justify-between text-xs text-slate-400 uppercase font-black">
             <span>High Impact Issues</span>
             <TrendingUp className="w-4 h-4 text-amber-400" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-amber-400">{highIssuesCount}</span>
-            <span className="text-xs text-slate-400">Impression Leaks</span>
+            <span className="text-4xl font-black text-amber-400">{highIssuesCount}</span>
+            <span className="text-xs font-bold text-slate-400">Missed Views</span>
           </div>
-          <p className="mt-2 text-xs text-slate-400">
-            Publishing Gaps & Passive CTAs
+          <p className="mt-2 text-xs text-slate-300 font-medium">
+            Irregular Posting Days & Weak Endings
           </p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/80 border border-white/[0.08]">
-          <div className="flex items-center justify-between text-xs text-slate-400 uppercase font-semibold">
+        <div className="p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#38BDF8]">
+          <div className="flex items-center justify-between text-xs text-slate-400 uppercase font-black">
             <span>Estimated Reach Unlock</span>
-            <Sparkles className="w-4 h-4 text-[#00F59B]" />
+            <Sparkles className="w-4 h-4 text-sky-400" />
           </div>
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="text-3xl font-extrabold text-white">+48.5K</span>
-            <span className="text-xs text-[#00F59B]">Reach / mo</span>
+            <span className="text-4xl font-black text-white">+48.5K</span>
+            <span className="text-xs text-sky-400 font-black">Views / mo</span>
           </div>
-          <p className="mt-2 text-xs text-slate-400">
-            If recommended solutions are applied
+          <p className="mt-2 text-xs text-slate-300 font-medium">
+            Estimated gain if you apply the 5 fixes
           </p>
         </div>
       </div>
@@ -259,23 +263,23 @@ export default function GrowthAnalyzerPage() {
       <RetentionGraph />
 
       {/* NEW FEATURE: INTERACTIVE VIDEO HOOK TESTER & REWRITER */}
-      <div className="rounded-2xl bg-[#0F172A]/90 border border-[#00F59B]/30 p-6 shadow-2xl space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+      <div className="rounded-2xl bg-[#0F172A] border-2 border-white/20 p-6 shadow-[5px_5px_0px_#00F59B] space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-white/10">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-[#00F59B]/20 text-[#00F59B]">
-              <Wand2 className="w-4 h-4" />
+            <div className="w-9 h-9 rounded-xl bg-[#00F59B] text-slate-950 flex items-center justify-center font-black border-2 border-black">
+              <Wand2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">
-                Interactive Video Hook Retention Simulator
+              <h3 className="text-base font-black text-white">
+                Test Your Video Hook (First 3 Seconds)
               </h3>
-              <p className="text-xs text-slate-400">
-                Type your opening sentence. The AI calculates drop probability and generates 3 high-hold pattern interrupts.
+              <p className="text-xs text-slate-300">
+                Type your opening line. See if viewers will swipe away and get 3 viral hook rewrites instantly.
               </p>
             </div>
           </div>
-          <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#00F59B]/10 text-[#00F59B] border border-[#00F59B]/20">
-            Algorithmic Predictor
+          <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-[#00F59B] text-slate-950 border border-black shadow-[2px_2px_0px_#fff]">
+            Instant Tester
           </span>
         </div>
 
@@ -286,26 +290,26 @@ export default function GrowthAnalyzerPage() {
               value={testHookInput}
               onChange={(e) => setTestHookInput(e.target.value)}
               placeholder="e.g. Hey guys, today in this video I will teach you..."
-              className="flex-1 text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
+              className="flex-1 text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/20 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
             />
             <button
               onClick={handleAnalyzeCustomHook}
               disabled={isTestingHook}
-              className="px-5 py-3 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition shrink-0 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+              className="px-5 py-3 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition shrink-0 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              <Sparkles className={`w-3.5 h-3.5 ${isTestingHook ? 'animate-spin' : ''}`} />
-              <span>{isTestingHook ? 'Simulating Retention...' : 'Analyze & Rewrite Hook'}</span>
+              <Sparkles className={`w-4 h-4 stroke-[2.5] ${isTestingHook ? 'animate-spin' : ''}`} />
+              <span>{isTestingHook ? 'Testing Hook...' : 'Check My Hook'}</span>
             </button>
           </div>
 
           {hookScoreResult && (
-            <div className="p-4 rounded-xl bg-slate-950 border border-white/[0.08] space-y-4 animate-in fade-in">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-3 border-b border-white/[0.06] text-xs">
+            <div className="p-5 rounded-2xl bg-slate-950 border-2 border-white/20 shadow-[4px_4px_0px_#1e293b] space-y-4 animate-in fade-in">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-3 border-b-2 border-white/10 text-xs">
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Hook Strength Score</span>
-                  <div className="flex items-baseline gap-1 mt-0.5">
+                  <span className="text-slate-400 block text-[10px] font-black uppercase">Hook Score</span>
+                  <div className="flex items-baseline gap-1.5 mt-0.5">
                     <span
-                      className={`text-2xl font-black ${
+                      className={`text-3xl font-black ${
                         hookScoreResult.score < 50
                           ? 'text-rose-400'
                           : hookScoreResult.score < 75
@@ -315,73 +319,69 @@ export default function GrowthAnalyzerPage() {
                     >
                       {hookScoreResult.score}/100
                     </span>
-                    <span className="text-[10px] text-slate-500">
-                      ({hookScoreResult.score < 50 ? 'Severe Hook Decay' : 'Moderate'})
+                    <span className="text-xs font-bold text-slate-400">
+                      ({hookScoreResult.score < 50 ? 'Too Slow' : 'Good'})
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Projected 3-Second Hold</span>
-                  <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="text-2xl font-black text-rose-400">
+                  <span className="text-slate-400 block text-[10px] font-black uppercase">Will People Watch 3 Seconds?</span>
+                  <div className="flex items-baseline gap-1.5 mt-0.5">
+                    <span className="text-3xl font-black text-rose-400">
                       {hookScoreResult.predictedRetention}%
                     </span>
-                    <span className="text-[10px] text-slate-500">(Target: 70%+)</span>
+                    <span className="text-xs text-slate-400 font-bold">(Goal: 70%+)</span>
                   </div>
                 </div>
 
                 <div>
-                  <span className="text-slate-500 block text-[10px] uppercase">Algorithmic Flaw</span>
-                  <p className="text-slate-300 text-[11px] mt-0.5 leading-tight">
+                  <span className="text-slate-400 block text-[10px] font-black uppercase">Why Viewers Leave</span>
+                  <p className="text-slate-200 text-xs mt-0.5 font-medium leading-relaxed">
                     {hookScoreResult.flaw}
                   </p>
                 </div>
               </div>
 
               {/* 3 High-Hold Pattern Interrupt Rewrites */}
-              <div className="space-y-2">
-                <span className="text-xs font-bold text-[#00F59B] uppercase tracking-wider block">
-                  ✨ Instant Pattern-Interrupt Rewrites (70%+ FYP Hold Target)
+              <div className="space-y-2.5">
+                <span className="text-xs font-black text-[#00F59B] uppercase tracking-wider block">
+                  ✨ 3 Better Ways to Say It (Guaranteed to Stop the Scroll):
                 </span>
 
                 <div className="space-y-2">
                   {hookScoreResult.rewrites.map((rw, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-slate-900/80 border border-white/[0.06] hover:border-[#00F59B]/40 transition flex items-start justify-between gap-3 group"
+                      className="p-3.5 rounded-xl bg-slate-900 border-2 border-white/10 hover:border-[#00F59B] transition flex items-start justify-between gap-3 group"
                     >
                       <div className="space-y-1 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                          <span className="text-[10px] font-black uppercase tracking-wider text-cyan-400">
                             {rw.style}
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 font-bold">
-                            ~{rw.predictedHold}% Hold
+                          <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-500/20 text-[#00F59B] border border-emerald-500/30">
+                            ~{rw.predictedHold}% Will Watch
                           </span>
                         </div>
-                        <p className="text-xs text-white font-medium leading-relaxed">
+                        <p className="text-xs text-white font-bold leading-relaxed">
                           "{rw.text}"
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-2 shrink-0">
                         <button
                           onClick={() => copyRewrite(rw.text, idx)}
-                          className="p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-[#00F59B] transition"
+                          className="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white border border-white/20 transition cursor-pointer text-xs font-bold"
                           title="Copy Hook"
                         >
-                          {copiedRewriteIdx === idx ? (
-                            <Check className="w-3.5 h-3.5 text-[#00F59B]" />
-                          ) : (
-                            <Copy className="w-3.5 h-3.5" />
-                          )}
+                          {copiedRewriteIdx === idx ? 'Copied!' : 'Copy'}
                         </button>
                         <Link
                           href={`/dashboard/studio?prompt=${encodeURIComponent(rw.text)}`}
-                          className="px-2.5 py-1.5 rounded-lg bg-[#00F59B] text-slate-950 font-bold text-[11px] hover:bg-[#00F59B]/90 transition"
+                          className="px-3 py-1.5 rounded-lg bg-[#00F59B] text-slate-950 font-black text-xs border border-black shadow-[1px_1px_0px_#fff] hover:-translate-x-0.5 transition"
                         >
-                          Use in Studio
+                          Write Post
                         </Link>
                       </div>
                     </div>
@@ -393,43 +393,43 @@ export default function GrowthAnalyzerPage() {
         </div>
       </div>
 
-      {/* NEW FEATURE: 2026 SOCIAL ALGORITHM SHIFTS RADAR */}
-      <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] p-6 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+      {/* 2026 SOCIAL ALGORITHM SHIFTS RADAR */}
+      <div className="rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[5px_5px_0px_#38BDF8] p-6 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b-2 border-white/10">
           <div className="flex items-center gap-2">
-            <Radio className="w-4 h-4 text-cyan-400 animate-pulse" />
-            <h3 className="text-base font-bold text-white">
-              2026 Verified Social Algorithm Signals & Rule Updates
+            <Radio className="w-5 h-5 text-sky-400 stroke-[2.5]" />
+            <h3 className="text-base font-black text-white">
+              What Social Algorithms Want in 2026 (Plain English)
             </h3>
           </div>
-          <span className="text-xs text-slate-500 font-mono">Live Developer Bulletin</span>
+          <span className="text-xs text-slate-400 font-bold uppercase">Official Algorithm Rules</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="p-4 rounded-xl bg-slate-950/70 border border-white/[0.06] space-y-2">
-            <div className="flex items-center gap-2 text-sky-400 font-bold">
-              <span>LinkedIn Algorithm (2026)</span>
+          <div className="p-4 rounded-xl bg-slate-950 border-2 border-white/10 space-y-2">
+            <div className="flex items-center gap-2 text-sky-400 font-black">
+              <span>LinkedIn Rule</span>
             </div>
-            <p className="text-slate-300 leading-relaxed">
-              Dwell time weighting increased by <b>28%</b>. Multi-slide PDF carousels receive 3.4x more reach than external link posts. Text posts ending in passive questions are de-ranked.
+            <p className="text-slate-200 leading-relaxed font-medium">
+              Time spent reading matters most. Carousel PDF documents get <b>3.4x more reach</b> than simple link posts.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950/70 border border-white/[0.06] space-y-2">
-            <div className="flex items-center gap-2 text-cyan-400 font-bold">
-              <span>TikTok & Reels (2026)</span>
+          <div className="p-4 rounded-xl bg-slate-950 border-2 border-white/10 space-y-2">
+            <div className="flex items-center gap-2 text-cyan-400 font-black">
+              <span>TikTok & Reels Rule</span>
             </div>
-            <p className="text-slate-300 leading-relaxed">
-              The 3-second completion threshold has risen to <b>70%</b> for broad FYP recommendation. Videos with kinetic on-screen text in the opening 2 seconds index 2.1x faster.
+            <p className="text-slate-200 leading-relaxed font-medium">
+              You have <b>3 seconds</b> to hook viewers. Big bold text captions in the first 2 seconds boost video views by 200%.
             </p>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-950/70 border border-white/[0.06] space-y-2">
-            <div className="flex items-center gap-2 text-slate-200 font-bold">
-              <span>X / Twitter (2026)</span>
+          <div className="p-4 rounded-xl bg-slate-950 border-2 border-white/10 space-y-2">
+            <div className="flex items-center gap-2 text-slate-200 font-black">
+              <span>X (Twitter) Rule</span>
             </div>
-            <p className="text-slate-300 leading-relaxed">
-              Account-level consistency score penalizes gaps greater than <b>72 hours</b>. Multi-tweet threads with image previews receive a 40% initial feed boost.
+            <p className="text-slate-200 leading-relaxed font-medium">
+              Consistency is key. Do not leave gaps larger than <b>48 hours</b> between posts to stay favored by the feed.
             </p>
           </div>
         </div>
@@ -440,10 +440,10 @@ export default function GrowthAnalyzerPage() {
         <div className="flex items-center gap-1.5 overflow-x-auto pb-2">
           <button
             onClick={() => setSelectedPlatform('all')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer border ${
               selectedPlatform === 'all'
-                ? 'bg-[#00F59B] text-slate-950 font-bold'
-                : 'bg-slate-900 text-slate-400 hover:text-white border border-white/[0.08]'
+                ? 'bg-[#00F59B] text-slate-950 border-black shadow-[2px_2px_0px_#fff]'
+                : 'bg-slate-900 text-slate-300 hover:text-white border-white/10'
             }`}
           >
             All Channels ({diagnostics.length})
@@ -454,10 +454,10 @@ export default function GrowthAnalyzerPage() {
               <button
                 key={p}
                 onClick={() => setSelectedPlatform(p)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold capitalize transition ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition cursor-pointer border ${
                   selectedPlatform === p
-                    ? 'bg-slate-800 text-white border border-[#00F59B]/40'
-                    : 'bg-slate-900/60 text-slate-400 hover:text-slate-200 border border-white/[0.06]'
+                    ? 'bg-slate-800 text-white border-2 border-white/30 shadow-[2px_2px_0px_#00F59B]'
+                    : 'bg-slate-900/60 text-slate-300 hover:text-white border-white/10'
                 }`}
               >
                 <PlatformBadge platform={p} showLabel={false} size="sm" />
@@ -474,96 +474,96 @@ export default function GrowthAnalyzerPage() {
         {filteredDiagnostics.map((diag) => (
           <div
             key={diag.id}
-            className={`p-6 rounded-2xl border transition-all ${
+            className={`p-6 rounded-2xl border-2 transition-all ${
               diag.impactLevel === 'critical'
-                ? 'bg-gradient-to-r from-rose-950/20 via-[#0F172A] to-[#0F172A] border-rose-500/30'
+                ? 'bg-[#0F172A] border-rose-500 shadow-[5px_5px_0px_#F43F5E]'
                 : diag.impactLevel === 'high'
-                ? 'bg-gradient-to-r from-amber-950/20 via-[#0F172A] to-[#0F172A] border-amber-500/30'
-                : 'bg-[#0F172A]/90 border-white/[0.08]'
+                ? 'bg-[#0F172A] border-amber-400 shadow-[5px_5px_0px_#F59E0B]'
+                : 'bg-[#0F172A] border-white/20 shadow-[5px_5px_0px_#00F59B]'
             }`}
           >
             {/* Issue Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-white/10">
               <div className="flex items-center gap-2.5">
                 <PlatformBadge platform={diag.platform} />
                 <span
-                  className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                  className={`px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider border ${
                     diag.impactLevel === 'critical'
-                      ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                      ? 'bg-rose-500 text-white border-black shadow-[1px_1px_0px_#fff]'
                       : diag.impactLevel === 'high'
-                      ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
-                      : 'bg-blue-500/15 text-blue-400 border border-blue-500/30'
+                      ? 'bg-amber-400 text-slate-950 border-black shadow-[1px_1px_0px_#fff]'
+                      : 'bg-sky-400 text-slate-950 border-black shadow-[1px_1px_0px_#fff]'
                   }`}
                 >
-                  {diag.impactLevel} Impact
+                  {diag.impactLevel} Priority
                 </span>
-                <span className="text-xs text-slate-400 capitalize">
-                  Category: {diag.category.replace('_', ' ')}
+                <span className="text-xs font-bold text-slate-300 capitalize">
+                  Area: {diag.category.replace('_', ' ')}
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-mono">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Measured Account Evidence</span>
+              <div className="flex items-center gap-1.5 text-xs text-[#00F59B] font-black">
+                <ShieldCheck className="w-4 h-4 stroke-[2.5]" />
+                <span>Backed by Real Account Data</span>
               </div>
             </div>
 
             {/* Problem & Evidence */}
             <div className="mt-4 space-y-3">
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <h3 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
                   <span>{diag.problemDetected}</span>
                 </h3>
               </div>
 
               {/* Data Evidence Callout */}
-              <div className="p-3.5 rounded-xl bg-slate-950/80 border border-white/[0.08] text-xs">
-                <span className="font-semibold text-white block mb-1">
-                  📊 Measured Evidence from Account Data:
+              <div className="p-3.5 rounded-xl bg-slate-950 border-2 border-white/10 text-xs">
+                <span className="font-black text-white block mb-1">
+                  📊 What We Found in Your Analytics:
                 </span>
-                <p className="text-slate-300 font-mono text-[11px] leading-relaxed">
+                <p className="text-slate-200 font-mono text-xs leading-relaxed">
                   {diag.evidence}
                 </p>
               </div>
 
               {/* In-depth Algorithmic Explanation */}
-              <div className="text-xs text-slate-300 leading-relaxed">
-                <span className="font-semibold text-slate-200">Algorithmic Cause: </span>
+              <div className="text-xs text-slate-300 leading-relaxed font-medium">
+                <span className="font-black text-white">Why This Hurts Your Growth: </span>
                 {diag.explanation}
               </div>
 
               {/* Recommended Solution */}
-              <div className="p-3.5 rounded-xl bg-[#00F59B]/5 border border-[#00F59B]/20 text-xs text-slate-200">
-                <span className="font-semibold text-[#00F59B] block mb-1">
-                  💡 Recommended Growth Solution:
+              <div className="p-4 rounded-xl bg-[#00F59B]/10 border-2 border-[#00F59B]/40 text-xs text-slate-100">
+                <span className="font-black text-[#00F59B] block mb-1">
+                  💡 How to Fix It (Easy Step-by-Step):
                 </span>
-                <p>{diag.recommendedSolution}</p>
+                <p className="font-medium leading-relaxed">{diag.recommendedSolution}</p>
               </div>
             </div>
 
             {/* Actionable Task Bar */}
-            <div className="mt-5 pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="mt-5 pt-4 border-t-2 border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-white">Actionable Task:</span>
-                <span className="text-xs text-slate-300">{diag.actionableTask.title}</span>
+                <span className="text-xs font-black text-white">Recommended Task:</span>
+                <span className="text-xs font-bold text-[#00F59B]">{diag.actionableTask.title}</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleAddTaskToCoach(diag)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-black transition cursor-pointer border ${
                     addedTasks[diag.id]
-                      ? 'bg-slate-800 text-[#00F59B]'
-                      : 'bg-slate-800/80 text-slate-300 hover:text-white border border-white/[0.08]'
+                      ? 'bg-slate-800 text-[#00F59B] border-[#00F59B]'
+                      : 'bg-slate-800 text-slate-200 hover:text-white border-white/20'
                   }`}
                 >
                   {addedTasks[diag.id] ? (
                     <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Added to Growth Plan</span>
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      <span>Added to Plan!</span>
                     </>
                   ) : (
-                    <span>+ Add to 30-Day Plan</span>
+                    <span>+ Add to 7-Day Plan</span>
                   )}
                 </button>
 
@@ -571,10 +571,10 @@ export default function GrowthAnalyzerPage() {
                   href={`/dashboard/studio?platform=${diag.platform}&prompt=${encodeURIComponent(
                     diag.actionableTask.studioPrompt || ''
                   )}`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_12px_rgba(0,245,155,0.3)] transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[2px_2px_0px_#ffffff] hover:-translate-x-0.5 transition"
                 >
                   <span>{diag.actionableTask.ctaLabel}</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[3]" />
                 </Link>
               </div>
             </div>

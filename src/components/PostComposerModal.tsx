@@ -133,35 +133,35 @@ export function PostComposerModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl rounded-2xl bg-[#0F172A] border border-white/[0.12] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[6px_6px_0px_#00F59B] overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] bg-slate-900/60">
-          <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#00F59B] animate-pulse" />
-            <h3 className="text-base font-semibold text-white">Create & Schedule Post</h3>
-            <span className="text-xs text-slate-400">({workspace.name})</span>
+        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-white/10 bg-slate-900/90">
+          <div className="flex items-center gap-2.5">
+            <div className="w-3 h-3 rounded-full bg-[#00F59B] border border-black" />
+            <h3 className="text-base font-black text-white">Create & Schedule Post</h3>
+            <span className="text-xs text-slate-300 font-bold">({workspace.name})</span>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="w-8 h-8 rounded-lg text-slate-300 hover:text-white bg-slate-800 border border-white/20 flex items-center justify-center transition cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5 stroke-[2.5]" />
           </button>
         </div>
 
         {/* Modal Body */}
         <div className="p-6 overflow-y-auto space-y-5">
           {errorMsg && (
-            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/20 text-xs text-rose-400 flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-rose-500/10 border-2 border-rose-500/30 text-xs text-rose-300 flex items-center gap-2 font-bold">
+              <AlertCircle className="w-4 h-4 shrink-0 stroke-[2.5]" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {/* Platform Selector */}
           <div>
-            <label className="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-2">
-              Target Channels
+            <label className="block text-xs font-black text-white uppercase tracking-wider mb-2">
+              Where to Post
             </label>
             <div className="flex flex-wrap gap-2">
               {(['instagram', 'linkedin', 'x', 'youtube', 'tiktok', 'facebook'] as Platform[]).map(
@@ -175,17 +175,17 @@ export function PostComposerModal({
                       key={p}
                       type="button"
                       onClick={() => togglePlatform(p)}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-xl border text-xs font-medium transition cursor-pointer ${
+                      className={`flex items-center gap-2 px-3 py-2 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${
                         isSelected
-                          ? `${meta.bg} ${meta.border} ${meta.color} ring-1 ring-[#00F59B]/50`
-                          : 'bg-slate-800/40 border-white/[0.06] text-slate-400 hover:text-slate-200'
+                          ? 'bg-[#00F59B] text-slate-950 border-black shadow-[2px_2px_0px_#fff]'
+                          : 'bg-slate-900 border-white/10 text-slate-300 hover:text-white'
                       }`}
                     >
                       {getPlatformIcon(p, 'w-4 h-4')}
                       <span>{meta.name}</span>
-                      {isSelected && <Check className="w-3.5 h-3.5 ml-1 text-[#00F59B]" />}
+                      {isSelected && <Check className="w-3.5 h-3.5 ml-0.5 stroke-[3]" />}
                       {!isConnected && (
-                        <span className="text-[10px] text-amber-400 font-normal">(Demo)</span>
+                        <span className="text-[10px] text-amber-300 font-bold">(Demo)</span>
                       )}
                     </button>
                   );
@@ -197,19 +197,19 @@ export function PostComposerModal({
           {/* Post Content Area */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-medium text-slate-300 uppercase tracking-wider">
-                Post Content & Copy
+              <label className="text-xs font-black text-white uppercase tracking-wider">
+                Post Caption & Text
               </label>
               <button
                 type="button"
                 onClick={handleAiEnhance}
                 disabled={isAiLoading}
-                className="inline-flex items-center gap-1.5 text-xs text-[#00F59B] hover:text-[#00F59B]/80 font-medium px-2.5 py-1 rounded-lg bg-[#00F59B]/10 border border-[#00F59B]/20 transition disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 text-xs text-slate-950 font-black px-3 py-1.5 rounded-xl bg-[#00F59B] border-2 border-black shadow-[2px_2px_0px_#fff] hover:-translate-x-0.5 transition cursor-pointer disabled:opacity-50"
               >
                 {isAiLoading ? (
                   <Sparkles className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Wand2 className="w-3.5 h-3.5" />
+                  <Wand2 className="w-3.5 h-3.5 stroke-[2.5]" />
                 )}
                 <span>Enhance with AI</span>
               </button>
@@ -218,36 +218,36 @@ export function PostComposerModal({
               rows={6}
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              placeholder="Write your post copy, hooks, or core idea here..."
-              className="w-full rounded-xl bg-slate-950/70 border border-white/[0.1] p-3.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B] transition"
+              placeholder="Type your post here, or type a rough idea and click 'Enhance with AI' above..."
+              className="w-full rounded-xl bg-slate-950 border-2 border-white/20 p-3.5 text-xs font-medium text-white placeholder-slate-500 focus:outline-none focus:border-[#00F59B] transition"
             />
             {/* Quick Hashtag Insertion Chips */}
-            <div className="flex items-center gap-1.5 overflow-x-auto py-1">
-              <span className="text-[10px] text-slate-500 uppercase font-mono shrink-0">+ Tags:</span>
+            <div className="flex items-center gap-1.5 overflow-x-auto py-1 mt-1">
+              <span className="text-[10px] text-slate-400 uppercase font-black shrink-0">+ Tags:</span>
               {['#SaaSGrowth', '#AITools', '#TechVanguard', '#MarketingAutomation', '#BuildInPublic', '#Leadership'].map((tag) => (
                 <button
                   key={tag}
                   type="button"
                   onClick={() => setContent((prev) => prev ? `${prev} ${tag}` : tag)}
-                  className="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-300 hover:text-[#00F59B] hover:bg-slate-750 transition shrink-0"
+                  className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-slate-900 text-slate-300 hover:text-[#00F59B] border border-white/10 hover:border-[#00F59B]/50 transition shrink-0 cursor-pointer"
                 >
                   {tag}
                 </button>
               ))}
             </div>
 
-            <div className="flex items-center justify-between mt-1 text-xs text-slate-500">
+            <div className="flex items-center justify-between mt-1.5 text-xs text-slate-400">
               <span className="flex items-center gap-1.5">
-                <span className="font-mono text-slate-300">{content.length}</span>
+                <span className="font-mono text-white font-bold">{content.length}</span>
                 <span>characters</span>
                 {selectedPlatforms.includes('x') && (
-                  <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded ${content.length > 280 ? 'bg-amber-500/10 text-amber-400' : 'bg-slate-800 text-slate-400'}`}>
+                  <span className={`font-mono text-[10px] font-bold px-1.5 py-0.2 rounded border ${content.length > 280 ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-slate-800 text-slate-300 border-white/10'}`}>
                     X Limit: {content.length}/280
                   </span>
                 )}
               </span>
               {selectedPlatforms.includes('x') && content.length > 280 && (
-                <span className="text-amber-400 text-[11px]">
+                <span className="text-amber-400 text-xs font-bold">
                   Exceeds 280 chars (will auto-thread)
                 </span>
               )}
@@ -255,22 +255,22 @@ export function PostComposerModal({
           </div>
 
           {/* Media Attachment Simulation */}
-          <div className="rounded-xl border border-white/[0.08] bg-slate-900/40 p-3.5">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-slate-300 flex items-center gap-1.5">
-                <ImageIcon className="w-3.5 h-3.5 text-[#00F59B]" />
+          <div className="rounded-xl border-2 border-white/15 bg-slate-950 p-4 space-y-2">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-black text-white flex items-center gap-1.5">
+                <ImageIcon className="w-4 h-4 text-[#00F59B]" />
                 Media Attachment (Optional)
               </span>
-              <div className="flex gap-2">
+              <div className="flex gap-1.5">
                 {(['none', 'image', 'video', 'carousel'] as MediaType[]).map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setMediaType(t)}
-                    className={`text-[11px] px-2 py-0.5 rounded capitalize ${
+                    className={`text-[11px] px-2.5 py-0.5 rounded-md capitalize font-bold border ${
                       mediaType === t
-                        ? 'bg-[#00F59B]/20 text-[#00F59B] font-semibold'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#00F59B] text-slate-950 border-black shadow-[1px_1px_0px_#fff]'
+                        : 'text-slate-400 hover:text-white bg-slate-900 border-white/10'
                     }`}
                   >
                     {t}
@@ -283,10 +283,10 @@ export function PostComposerModal({
               <div className="space-y-2 mt-2">
                 <input
                   type="text"
-                  placeholder="Paste image/video URL or use AI asset..."
+                  placeholder="Paste image/video URL or click a sample below..."
                   value={mediaUrl}
                   onChange={(e) => setMediaUrl(e.target.value)}
-                  className="w-full text-xs rounded-lg bg-slate-950 border border-white/[0.08] px-3 py-2 text-slate-200"
+                  className="w-full text-xs font-medium rounded-xl bg-slate-900 border-2 border-white/10 px-3.5 py-2 text-white"
                 />
                 <div className="flex gap-2 text-xs">
                   <button
@@ -296,7 +296,7 @@ export function PostComposerModal({
                         'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80'
                       )
                     }
-                    className="text-[11px] text-[#00F59B] underline"
+                    className="text-[11px] text-[#00F59B] font-bold underline cursor-pointer"
                   >
                     Load Sample Tech Visual
                   </button>
@@ -307,7 +307,7 @@ export function PostComposerModal({
                         'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80'
                       )
                     }
-                    className="text-[11px] text-[#00F59B] underline"
+                    className="text-[11px] text-[#00F59B] font-bold underline cursor-pointer"
                   >
                     Load Sample AI Graphic
                   </button>
@@ -319,33 +319,33 @@ export function PostComposerModal({
           {/* Schedule Date & Review Options */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-cyan-400" />
-                Schedule Timing
+              <label className="block text-xs font-black text-white uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                <Calendar className="w-3.5 h-3.5 text-sky-400" />
+                Schedule Date & Time
               </label>
               <input
                 type="datetime-local"
                 value={scheduledDate}
                 onChange={(e) => setScheduledDate(e.target.value)}
-                className="w-full text-xs rounded-xl bg-slate-950/70 border border-white/[0.1] px-3 py-2.5 text-slate-200 focus:outline-none focus:border-[#00F59B]"
+                className="w-full text-xs font-bold rounded-xl bg-slate-950 border-2 border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-[#00F59B]"
               />
             </div>
 
             <div className="flex flex-col justify-end">
-              <label className="flex items-center gap-2 cursor-pointer p-2.5 rounded-xl border border-white/[0.06] bg-slate-900/30 hover:bg-slate-900/60 transition">
+              <label className="flex items-center gap-2.5 cursor-pointer p-3 rounded-xl border-2 border-white/15 bg-slate-950 hover:border-white/30 transition">
                 <input
                   type="checkbox"
                   checked={requiresApproval}
                   onChange={(e) => setRequiresApproval(e.target.checked)}
-                  className="rounded border-slate-700 text-[#00F59B] focus:ring-[#00F59B]"
+                  className="w-4 h-4 rounded border-slate-700 text-[#00F59B] focus:ring-[#00F59B]"
                 />
                 <div className="text-xs">
-                  <span className="font-medium text-slate-200 flex items-center gap-1">
+                  <span className="font-bold text-white flex items-center gap-1">
                     <UserCheck className="w-3.5 h-3.5 text-amber-400" />
                     Require Team Approval
                   </span>
-                  <span className="text-[11px] text-slate-500 block">
-                    Sends to Reviewer queue before scheduling
+                  <span className="text-[11px] text-slate-400 block">
+                    Sends to Reviewer before publishing
                   </span>
                 </div>
               </label>
@@ -354,32 +354,32 @@ export function PostComposerModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-white/[0.08] bg-slate-900/80">
+        <div className="flex items-center justify-between px-6 py-4 border-t-2 border-white/10 bg-slate-900/90">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer"
           >
             Cancel
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => handleSave(false)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-white/[0.08] transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black bg-slate-800 text-white hover:bg-slate-750 border-2 border-white/20 shadow-[2px_2px_0px_#000] transition cursor-pointer"
             >
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
+              <Clock className="w-3.5 h-3.5 text-sky-400 stroke-[2.5]" />
               <span>{requiresApproval ? 'Submit for Review' : 'Schedule Post'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleSave(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition cursor-pointer"
             >
-              <Send className="w-3.5 h-3.5" />
-              <span>Publish Now</span>
+              <Send className="w-3.5 h-3.5 stroke-[2.5]" />
+              <span>Publish Immediately</span>
             </button>
           </div>
         </div>

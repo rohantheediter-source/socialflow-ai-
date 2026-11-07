@@ -58,33 +58,33 @@ export default function LoginPage() {
         </div>
 
         {/* Quick Demo Fill Buttons */}
-        <div className="p-3.5 rounded-xl bg-slate-900/60 border border-white/[0.08] space-y-2 text-xs">
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="font-semibold text-slate-300 flex items-center gap-1.5">
+        <div className="p-4 rounded-2xl bg-slate-900 border-2 border-white/15 shadow-[3px_3px_0px_#38BDF8] space-y-2 text-xs">
+          <div className="flex items-center justify-between text-slate-300">
+            <span className="font-black text-white uppercase flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5 text-[#00F59B]" />
-              Quick Demo Persona Fill:
+              Quick Demo 1-Click Login:
             </span>
-            <span className="text-[10px] text-slate-500 font-mono">1-click test</span>
+            <span className="text-[10px] text-[#00F59B] font-mono font-bold bg-[#00F59B]/15 px-2 py-0.5 rounded border border-[#00F59B]/30">No signup needed</span>
           </div>
-          <div className="grid grid-cols-3 gap-1.5">
+          <div className="grid grid-cols-3 gap-2 pt-1">
             <button
               type="button"
               onClick={() => fillQuickDemo('alex.rivera@socialpilot.ai')}
-              className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-white font-medium transition text-center"
+              className="px-2 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-white font-black uppercase border-2 border-white/15 shadow-[2px_2px_0px_#00F59B] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-center"
             >
-              Agency Owner
+              Owner
             </button>
             <button
               type="button"
               onClick={() => fillQuickDemo('elena.r@techvanguard.ai')}
-              className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-white font-medium transition text-center"
+              className="px-2 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-white font-black uppercase border-2 border-white/15 shadow-[2px_2px_0px_#38BDF8] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-center"
             >
-              Content Editor
+              Creator
             </button>
             <button
               type="button"
               onClick={() => fillQuickDemo('marcus.v@techvanguard.ai')}
-              className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-white font-medium transition text-center"
+              className="px-2 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-white font-black uppercase border-2 border-white/15 shadow-[2px_2px_0px_#A855F7] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition text-center"
             >
               Admin
             </button>
@@ -92,20 +92,20 @@ export default function LoginPage() {
         </div>
 
         {/* Form Card */}
-        <div className="p-6 rounded-2xl bg-[#0F172A]/90 border border-white/[0.1] shadow-2xl space-y-5">
+        <div className="p-6 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[6px_6px_0px_#00F59B] space-y-5">
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-black text-slate-300 uppercase tracking-wider mb-1.5">
                 Work Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] pl-10 pr-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
+                  className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/15 pl-10 pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
                   placeholder="name@company.com"
                 />
               </div>
@@ -113,24 +113,24 @@ export default function LoginPage() {
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                <label className="text-xs font-black text-slate-300 uppercase tracking-wider">
                   Password
                 </label>
                 <Link
                   href="/auth/reset-password"
-                  className="text-xs text-[#00F59B] hover:underline"
+                  className="text-xs font-bold text-[#00F59B] hover:underline"
                 >
                   Forgot password?
                 </Link>
               </div>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full text-xs rounded-xl bg-slate-950 border border-white/[0.1] pl-10 pr-4 py-2.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
+                  className="w-full text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/15 pl-10 pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
                   placeholder="••••••••••••"
                 />
               </div>
@@ -139,16 +139,16 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="w-full py-3.5 rounded-xl text-xs font-black uppercase bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#fff] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <span>{isLoading ? 'Signing In...' : 'Sign In to Dashboard'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 stroke-[3]" />
             </button>
           </form>
 
-          <div className="pt-3 border-t border-white/[0.08] text-center text-xs text-slate-400">
+          <div className="pt-3 border-t-2 border-white/10 text-center text-xs font-medium text-slate-400">
             Don't have a workspace yet?{' '}
-            <Link href="/auth/register" className="font-bold text-[#00F59B] hover:underline">
+            <Link href="/auth/register" className="font-black text-[#00F59B] hover:underline">
               Create an account
             </Link>
           </div>

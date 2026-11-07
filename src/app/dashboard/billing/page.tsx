@@ -35,143 +35,143 @@ export default function BillingPage() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/[0.06]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b-2 border-white/10">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Subscription & Usage Quotas
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
+              Plans & Billing
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#00F59B]/15 text-[#00F59B] border border-[#00F59B]/30">
-              Active Plan
+            <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-[#00F59B] text-slate-950 border-2 border-black shadow-[2px_2px_0px_#fff]">
+              Transparent Pricing
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Manage your plan tier, monitor resource consumption, and inspect payment gateway infrastructure.
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+            Manage your plan, check your monthly limits, and see past invoices.
           </p>
         </div>
 
         <button
           onClick={() => setIsUpgradeModalOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition cursor-pointer"
         >
-          <Sparkles className="w-4 h-4" />
+          <Sparkles className="w-4 h-4 stroke-[2.5]" />
           <span>Change Plan Tier</span>
         </button>
       </div>
 
       {/* Current Active Plan Overview Card */}
-      <div className="p-6 rounded-2xl bg-gradient-to-r from-[#101E2F] via-[#0E1A29] to-[#0A1220] border border-[#00F59B]/30 shadow-[0_0_25px_-5px_rgba(0,245,155,0.15)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="p-6 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[5px_5px_0px_#00F59B] flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-[#00F59B]/20 text-[#00F59B]">
-              <Zap className="w-5 h-5" />
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-xl bg-[#00F59B] text-slate-950 border-2 border-black shadow-[2px_2px_0px_#fff] flex items-center justify-center font-black">
+              <Zap className="w-6 h-6 stroke-[2.5]" />
             </div>
             <div>
-              <span className="text-xs text-slate-400 uppercase font-semibold">Current Active Plan</span>
-              <h3 className="text-xl font-extrabold text-white">{subscription.planName}</h3>
+              <span className="text-xs text-slate-400 uppercase font-black">Your Current Plan</span>
+              <h3 className="text-2xl font-black text-white">{subscription.planName}</h3>
             </div>
           </div>
-          <p className="text-xs text-slate-300">
-            Billing Frequency: <b className="capitalize text-white">{subscription.billingInterval}</b> • Renews on{' '}
+          <p className="text-xs text-slate-300 font-medium">
+            Billed: <b className="capitalize text-white">{subscription.billingInterval}</b> • Renews on{' '}
             <b className="text-[#00F59B]">{new Date(subscription.currentPeriodEnd).toLocaleDateString()}</b>
           </p>
         </div>
 
         <div className="flex items-baseline gap-1">
-          <span className="text-4xl font-black text-white">
+          <span className="text-5xl font-black text-white">
             ${subscription.billingInterval === 'monthly' ? subscription.priceMonthly : Math.round(subscription.priceYearly / 12)}
           </span>
-          <span className="text-xs text-slate-400 font-medium">/ month</span>
+          <span className="text-xs text-slate-400 font-bold">/ month</span>
         </div>
       </div>
 
       {/* Resource Consumption Meters */}
-      <div className="rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] p-6 space-y-6">
-        <div className="flex items-center justify-between">
+      <div className="rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[5px_5px_0px_#1E293B] p-6 space-y-6">
+        <div className="flex items-center justify-between pb-3 border-b-2 border-white/10">
           <div>
-            <h3 className="text-base font-bold text-white">Resource Consumption & Quotas</h3>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Current usage tracked across all workspaces and connected platforms.
+            <h3 className="text-base font-black text-white">Your Monthly Limits</h3>
+            <p className="text-xs text-slate-300 mt-0.5">
+              Clear breakdown of your account usage. No surprise overage charges.
             </p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Accounts */}
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-white/[0.06] space-y-2">
-            <div className="flex justify-between text-xs">
-              <span className="text-slate-400 font-medium">Connected Accounts</span>
-              <span className="text-white font-mono font-bold">
+          <div className="p-4 rounded-xl bg-slate-950 border-2 border-white/10 space-y-2">
+            <div className="flex justify-between text-xs font-bold">
+              <span className="text-slate-300">Connected Accounts</span>
+              <span className="text-[#00F59B] font-mono font-black">
                 {subscription.usage.accountsConnected} / {subscription.usage.accountsLimit}
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-slate-900 border border-white/10 overflow-hidden">
               <div
                 className="h-full bg-[#00F59B] rounded-full transition-all"
                 style={{ width: `${usagePercent.accounts}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-500 block">
-              {subscription.usage.accountsLimit - subscription.usage.accountsConnected} slots remaining
+            <span className="text-[11px] text-slate-400 block font-medium">
+              {subscription.usage.accountsLimit - subscription.usage.accountsConnected} channels available
             </span>
           </div>
 
           {/* AI Generations */}
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-white/[0.06] space-y-2">
-            <div className="flex justify-between text-xs">
-              <span className="text-slate-400 font-medium">AI Studio Generations</span>
-              <span className="text-white font-mono font-bold">
+          <div className="p-4 rounded-xl bg-slate-950 border-2 border-white/10 space-y-2">
+            <div className="flex justify-between text-xs font-bold">
+              <span className="text-slate-300">AI Post Generations</span>
+              <span className="text-sky-400 font-mono font-black">
                 {subscription.usage.aiGenerationsUsed} / {subscription.usage.aiGenerationsLimit}
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-slate-900 border border-white/10 overflow-hidden">
               <div
-                className="h-full bg-cyan-400 rounded-full transition-all"
+                className="h-full bg-sky-400 rounded-full transition-all"
                 style={{ width: `${usagePercent.ai}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-500 block">
-              Resets at beginning of billing cycle
+            <span className="text-[11px] text-slate-400 block font-medium">
+              Resets every 30 days
             </span>
           </div>
 
           {/* Brands */}
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-white/[0.06] space-y-2">
-            <div className="flex justify-between text-xs">
-              <span className="text-slate-400 font-medium">Brand Workspaces</span>
-              <span className="text-white font-mono font-bold">
+          <div className="p-4 rounded-xl bg-slate-950 border-2 border-white/10 space-y-2">
+            <div className="flex justify-between text-xs font-bold">
+              <span className="text-slate-300">Brand Workspaces</span>
+              <span className="text-purple-400 font-mono font-black">
                 {subscription.usage.brandsCount} / {subscription.usage.brandsLimit}
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-slate-900 border border-white/10 overflow-hidden">
               <div
                 className="h-full bg-purple-400 rounded-full transition-all"
                 style={{ width: `${usagePercent.brands}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-500 block">
-              {subscription.usage.brandsLimit - subscription.usage.brandsCount} brands available
+            <span className="text-[11px] text-slate-400 block font-medium">
+              {subscription.usage.brandsLimit - subscription.usage.brandsCount} brands remaining
             </span>
           </div>
 
           {/* Team Members */}
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-white/[0.06] space-y-2">
-            <div className="flex justify-between text-xs">
-              <span className="text-slate-400 font-medium">Team Member Seats</span>
-              <span className="text-white font-mono font-bold">
+          <div className="p-4 rounded-xl bg-slate-950 border-2 border-white/10 space-y-2">
+            <div className="flex justify-between text-xs font-bold">
+              <span className="text-slate-300">Team Seats</span>
+              <span className="text-amber-400 font-mono font-black">
                 {subscription.usage.teamMembersCount} / {subscription.usage.teamMembersLimit}
               </span>
             </div>
-            <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+            <div className="w-full h-2.5 rounded-full bg-slate-900 border border-white/10 overflow-hidden">
               <div
                 className="h-full bg-amber-400 rounded-full transition-all"
                 style={{ width: `${usagePercent.team}%` }}
               />
             </div>
-            <span className="text-[10px] text-slate-500 block">
-              {subscription.usage.teamMembersLimit - subscription.usage.teamMembersCount} seats available
+            <span className="text-[11px] text-slate-400 block font-medium">
+              {subscription.usage.teamMembersLimit - subscription.usage.teamMembersCount} seats remaining
             </span>
           </div>
         </div>

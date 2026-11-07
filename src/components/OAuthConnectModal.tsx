@@ -208,18 +208,18 @@ export function OAuthConnectModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl rounded-2xl bg-[#0F172A] border border-white/[0.12] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-2xl rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[6px_6px_0px_#00F59B] overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] bg-slate-900/60">
+        <div className="flex items-center justify-between px-6 py-4 border-b-2 border-white/10 bg-slate-900/90">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#00F59B]" />
-            <h3 className="text-base font-semibold text-white">Official Platform Integration</h3>
+            <ShieldCheck className="w-5 h-5 text-[#00F59B] stroke-[2.5]" />
+            <h3 className="text-base font-black text-white">Official Channel Connection</h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="w-8 h-8 rounded-lg text-slate-300 hover:text-white bg-slate-800 border border-white/20 flex items-center justify-center transition cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5 stroke-[2.5]" />
           </button>
         </div>
 
@@ -227,7 +227,7 @@ export function OAuthConnectModal({
         <div className="p-6 overflow-y-auto space-y-5">
           {/* Platform Tab Switcher */}
           <div>
-            <label className="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-black text-white uppercase tracking-wider mb-2">
               Select Social Network
             </label>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
@@ -242,10 +242,10 @@ export function OAuthConnectModal({
                         setPlatform(p);
                         setHandle(platformOAuthConfig[p].defaultHandle);
                       }}
-                      className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border text-xs transition cursor-pointer ${
+                      className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border-2 text-xs transition cursor-pointer ${
                         isCurrent
-                          ? `${meta.bg} ${meta.border} ${meta.color} font-bold ring-1 ring-[#00F59B]/40`
-                          : 'bg-slate-800/40 border-white/[0.06] text-slate-400 hover:text-slate-200'
+                          ? 'bg-[#00F59B] text-slate-950 border-black shadow-[2px_2px_0px_#fff] font-black'
+                          : 'bg-slate-900 border-white/10 text-slate-400 hover:text-white'
                       }`}
                     >
                       {getPlatformIcon(p, 'w-5 h-5 mb-1')}
@@ -258,43 +258,43 @@ export function OAuthConnectModal({
           </div>
 
           {/* Security Notice - Never asking for passwords */}
-          <div className="p-3.5 rounded-xl bg-[#00F59B]/10 border border-[#00F59B]/20 flex items-start gap-3">
-            <Lock className="w-4 h-4 text-[#00F59B] shrink-0 mt-0.5" />
-            <div className="text-xs text-slate-300">
-              <span className="font-semibold text-white block mb-0.5">
-                Official OAuth Protocol & Password-Free Security
+          <div className="p-4 rounded-xl bg-[#00F59B]/10 border-2 border-[#00F59B]/40 flex items-start gap-3">
+            <Lock className="w-5 h-5 text-[#00F59B] shrink-0 mt-0.5 stroke-[2.5]" />
+            <div className="text-xs text-slate-200">
+              <span className="font-black text-white block mb-0.5">
+                Official OAuth Security — No Passwords Ever Stored
               </span>
-              SocialPilot AI never accesses or requests your social media passwords. Authorization happens directly on the verified platform servers via secure tokens with granular permission scopes.
+              SocialPilot AI communicates exclusively with official provider APIs. You log in directly on the official platform servers. We only receive secure encrypted tokens to post on your behalf.
             </div>
           </div>
 
           {/* Account Handle Field */}
           <div>
-            <label className="block text-xs font-medium text-slate-300 uppercase tracking-wider mb-1.5">
-              Account Handle or Page ID
+            <label className="block text-xs font-black text-white uppercase tracking-wider mb-1.5">
+              Account Handle or Channel ID
             </label>
-            <div className="flex items-center rounded-xl bg-slate-950 border border-white/[0.1] px-3 py-2 text-sm text-slate-200">
-              <span className="text-slate-500 mr-1.5">{platform === 'x' || platform === 'instagram' || platform === 'tiktok' ? '@' : ''}</span>
+            <div className="flex items-center rounded-xl bg-slate-950 border-2 border-white/20 px-3 py-2 text-sm text-slate-200">
+              <span className="text-slate-400 mr-1.5 font-bold">{platform === 'x' || platform === 'instagram' || platform === 'tiktok' ? '@' : ''}</span>
               <input
                 type="text"
                 value={handle}
                 onChange={(e) => setHandle(e.target.value)}
                 placeholder="e.g. brand.official"
-                className="w-full bg-transparent focus:outline-none text-slate-100"
+                className="w-full bg-transparent focus:outline-none text-white font-medium text-xs"
               />
             </div>
           </div>
 
           {/* Requested Scopes */}
           <div>
-            <span className="text-xs font-medium text-slate-400 uppercase tracking-wider block mb-2">
-              Requested API Permission Scopes ({currentConfig.authProvider})
+            <span className="text-xs font-black text-white uppercase tracking-wider block mb-2">
+              Requested Permissions ({currentConfig.authProvider})
             </span>
             <div className="flex flex-wrap gap-1.5">
               {currentConfig.scopes.map((scope) => (
                 <span
                   key={scope}
-                  className="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 border border-slate-700 text-slate-300"
+                  className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-slate-950 border border-white/10 text-slate-300"
                 >
                   {scope}
                 </span>
@@ -304,30 +304,30 @@ export function OAuthConnectModal({
 
           {/* Supported vs Unsupported grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/20">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 mb-2">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Supported Capabilities</span>
+            <div className="p-3.5 rounded-xl bg-emerald-500/10 border-2 border-emerald-500/30">
+              <div className="flex items-center gap-1.5 text-xs font-black text-emerald-400 mb-2">
+                <CheckCircle2 className="w-4 h-4 stroke-[2.5]" />
+                <span>What SocialPilot Can Do</span>
               </div>
-              <ul className="space-y-1 text-[11px] text-slate-300">
+              <ul className="space-y-1 text-xs text-slate-200 font-medium">
                 {currentConfig.supportedFeatures.map((f, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="text-emerald-400 font-bold">•</span>
+                    <span className="text-emerald-400 font-black">•</span>
                     <span>{f}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/20">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400 mb-2">
-                <AlertTriangle className="w-3.5 h-3.5" />
-                <span>Platform Restrictions</span>
+            <div className="p-3.5 rounded-xl bg-amber-500/10 border-2 border-amber-500/30">
+              <div className="flex items-center gap-1.5 text-xs font-black text-amber-300 mb-2">
+                <AlertTriangle className="w-4 h-4 stroke-[2.5]" />
+                <span>Platform Constraints</span>
               </div>
-              <ul className="space-y-1 text-[11px] text-slate-300">
+              <ul className="space-y-1 text-xs text-slate-300 font-medium">
                 {currentConfig.unsupportedFeatures.map((f, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="text-amber-400 font-bold">•</span>
+                    <span className="text-amber-400 font-black">•</span>
                     <span>{f}</span>
                   </li>
                 ))}
@@ -337,11 +337,11 @@ export function OAuthConnectModal({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-white/[0.08] bg-slate-900/80">
+        <div className="flex items-center justify-between px-6 py-4 border-t-2 border-white/10 bg-slate-900/90">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer"
           >
             Cancel
           </button>
@@ -350,22 +350,22 @@ export function OAuthConnectModal({
             type="button"
             onClick={handleOAuthConnect}
             disabled={isAuthorizing || isSuccess}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition disabled:opacity-50 cursor-pointer"
           >
             {isAuthorizing ? (
               <>
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                <span>Authorizing with {currentConfig.title}...</span>
+                <span>Connecting to {currentConfig.title}...</span>
               </>
             ) : isSuccess ? (
               <>
-                <CheckCircle2 className="w-3.5 h-3.5" />
+                <CheckCircle2 className="w-4 h-4 stroke-[3]" />
                 <span>Connected Successfully!</span>
               </>
             ) : (
               <>
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Authorize & Connect Account</span>
+                <ExternalLink className="w-4 h-4 stroke-[2.5]" />
+                <span>Connect via Official OAuth</span>
               </>
             )}
           </button>

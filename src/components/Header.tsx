@@ -62,12 +62,12 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-20 h-16 bg-[#0B0F17]/90 backdrop-blur-md border-b border-white/[0.08] px-4 sm:px-6 flex items-center justify-between">
+      <header className="sticky top-0 z-20 h-16 bg-[#080D1A]/95 backdrop-blur-md border-b-2 border-white/15 px-4 sm:px-6 flex items-center justify-between">
         {/* Left: Mobile Menu Toggle & Workspace Switcher */}
         <div className="flex items-center gap-3">
           <button
             onClick={onOpenMobileMenu}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 lg:hidden transition"
+            className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 lg:hidden transition border-2 border-white/20"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -76,16 +76,16 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
           <div className="relative">
             <button
               onClick={() => setIsWorkspaceMenuOpen((prev) => !prev)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/[0.08] bg-slate-900/80 hover:bg-slate-850 hover:border-white/[0.15] text-xs font-semibold text-white transition cursor-pointer"
+              className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl border-2 border-white/20 bg-[#0F172A] hover:border-[#00F59B] shadow-[3px_3px_0px_#00F59B] text-xs font-black text-white transition cursor-pointer"
             >
-              <div className="w-2 h-2 rounded-full bg-[#00F59B]" />
+              <div className="w-2.5 h-2.5 rounded-full bg-[#00F59B] border border-black" />
               <span className="truncate max-w-[130px] sm:max-w-[200px]">{workspace.name}</span>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#00F59B]" />
             </button>
 
             {isWorkspaceMenuOpen && (
-              <div className="absolute left-0 mt-2 w-64 rounded-xl bg-[#0F172A] border border-white/[0.12] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="absolute left-0 mt-2 w-64 rounded-xl bg-[#0F172A] border-2 border-white/20 shadow-[6px_6px_0px_#00F59B] p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="px-2.5 py-1.5 text-[10px] font-black uppercase tracking-wider text-slate-400">
                   Switch Brand Workspace
                 </div>
                 <div className="space-y-1">
@@ -96,30 +96,30 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
                         switchWorkspace(w.id);
                         setIsWorkspaceMenuOpen(false);
                       }}
-                      className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition text-left ${
+                      className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-bold transition text-left ${
                         w.id === workspace.id
-                          ? 'bg-[#00F59B]/15 text-[#00F59B] font-bold'
-                          : 'text-slate-300 hover:bg-slate-800'
+                          ? 'bg-[#00F59B] text-slate-950 border border-black shadow-[2px_2px_0px_#fff]'
+                          : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                       }`}
                     >
                       <div className="flex items-center gap-2 truncate">
                         <Building className="w-3.5 h-3.5 shrink-0" />
                         <span className="truncate">{w.name}</span>
                       </div>
-                      {w.id === workspace.id && <Check className="w-3.5 h-3.5 text-[#00F59B]" />}
+                      {w.id === workspace.id && <Check className="w-3.5 h-3.5 text-slate-950 font-black" />}
                     </button>
                   ))}
                 </div>
 
-                <div className="border-t border-white/[0.08] mt-2 pt-2">
+                <div className="border-t-2 border-white/10 mt-2 pt-2">
                   <button
                     onClick={() => {
                       setIsNewWorkspaceModalOpen(true);
                       setIsWorkspaceMenuOpen(false);
                     }}
-                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-[#00F59B] hover:bg-[#00F59B]/10 transition"
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-black text-[#00F59B] hover:bg-[#00F59B]/10 transition"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                    <Plus className="w-3.5 h-3.5 stroke-[3]" />
                     <span>+ Add New Brand Workspace</span>
                   </button>
                 </div>
@@ -134,26 +134,26 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
           <button
             onClick={toggleDemoMode}
             title="Toggle between realistic preview demo data and clean state"
-            className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border transition cursor-pointer ${
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider border-2 transition cursor-pointer ${
               isDemoMode
-                ? 'bg-[#00F59B]/10 text-[#00F59B] border-[#00F59B]/30 hover:bg-[#00F59B]/20'
-                : 'bg-slate-800 text-slate-400 border-white/[0.08]'
+                ? 'bg-[#00F59B] text-slate-950 border-black shadow-[2px_2px_0px_#ffffff]'
+                : 'bg-slate-800 text-slate-300 border-white/20'
             }`}
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full ${
-                isDemoMode ? 'bg-[#00F59B] animate-pulse' : 'bg-slate-500'
+              className={`w-2 h-2 rounded-full ${
+                isDemoMode ? 'bg-slate-950' : 'bg-slate-500'
               }`}
             />
-            <span>{isDemoMode ? 'Demo Mode Active' : 'Live Data Mode'}</span>
+            <span>{isDemoMode ? 'Demo Preview' : 'Live Data'}</span>
           </button>
 
           {/* Quick Create Post CTA */}
           <button
             onClick={() => setIsPostComposerOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5 stroke-[3]" />
+            <Plus className="w-4 h-4 stroke-[3]" />
             <span className="hidden sm:inline">Create Post</span>
             <span className="sm:hidden">Post</span>
           </button>
@@ -162,21 +162,21 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
           <div className="relative">
             <button
               onClick={() => setIsNotificationsOpen((prev) => !prev)}
-              className="relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition"
+              className="relative p-2 rounded-xl text-slate-200 hover:text-white bg-slate-900 border-2 border-white/20 hover:border-[#00F59B] transition"
             >
               <Bell className="w-4 h-4" />
               {unreadCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#00F59B] shadow-[0_0_6px_#00F59B]" />
+                <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#00F59B] border border-black" />
               )}
             </button>
 
             {isNotificationsOpen && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[#0F172A] border border-white/[0.12] shadow-2xl p-4 z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[6px_6px_0px_#00F59B] p-4 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="flex items-center justify-between pb-3 border-b-2 border-white/10">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-white">Notifications</span>
+                    <span className="text-xs font-black uppercase text-white">Notifications</span>
                     {unreadCount > 0 && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-[#00F59B]/20 text-[#00F59B]">
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#00F59B] text-slate-950 border border-black">
                         {unreadCount} new
                       </span>
                     )}
@@ -184,9 +184,9 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
                   {unreadCount > 0 && (
                     <button
                       onClick={markAllNotificationsAsRead}
-                      className="text-[11px] text-slate-400 hover:text-[#00F59B] transition"
+                      className="text-xs font-bold text-slate-400 hover:text-[#00F59B] transition"
                     >
-                      Mark all as read
+                      Mark all read
                     </button>
                   )}
                 </div>

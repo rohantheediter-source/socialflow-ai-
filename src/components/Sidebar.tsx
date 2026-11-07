@@ -50,10 +50,10 @@ export function Sidebar({ isOpenMobile, onCloseMobile }: SidebarProps) {
 
   const navGroups: NavGroup[] = [
     {
-      group: 'Overview',
+      group: 'Quick Start',
       items: [
-        { href: '/dashboard', label: 'Main Dashboard', icon: LayoutDashboard },
-        { href: '/dashboard/accounts', label: 'Connected Channels', icon: Share2 },
+        { href: '/dashboard', label: 'Dashboard Home', icon: LayoutDashboard },
+        { href: '/dashboard/accounts', label: 'Connected Accounts', icon: Share2 },
       ],
     },
     {
@@ -61,57 +61,57 @@ export function Sidebar({ isOpenMobile, onCloseMobile }: SidebarProps) {
       items: [
         {
           href: '/dashboard/growth-analyzer',
-          label: 'AI Growth Analyzer',
+          label: 'Why Am I Not Growing?',
           icon: TrendingUp,
-          badge: 'Flagship',
+          badge: 'Fix Views',
           isAccent: true,
         },
-        { href: '/dashboard/growth-coach', label: 'AI Growth Coach', icon: Compass },
-        { href: '/dashboard/competitors', label: 'Competitor Radar', icon: Users },
+        { href: '/dashboard/growth-coach', label: '7-Day Growth Plan', icon: Compass },
+        { href: '/dashboard/competitors', label: 'Spy on Competitors', icon: Users },
       ],
     },
     {
-      group: 'Content & Publishing',
+      group: 'Create & Schedule',
       items: [
-        { href: '/dashboard/studio', label: 'AI Content Studio', icon: Sparkles },
-        { href: '/dashboard/media-studio', label: 'Image & Video Studio', icon: Video },
+        { href: '/dashboard/studio', label: 'AI Post Writer', icon: Sparkles, isAccent: true },
+        { href: '/dashboard/media-studio', label: 'Video Scripts & Reels', icon: Video },
         { href: '/dashboard/calendar', label: 'Content Calendar', icon: Calendar },
         {
           href: '/dashboard/inbox',
-          label: 'Unified Inbox',
+          label: 'Messages & Comments',
           icon: MessageSquare,
           count: unreadInboxCount,
         },
       ],
     },
     {
-      group: 'Intelligence & Management',
+      group: 'Workspace & Setup',
       items: [
-        { href: '/dashboard/analytics', label: 'Reports & Analytics', icon: BarChart3 },
-        { href: '/dashboard/team', label: 'Team & Workspaces', icon: Users2 },
-        { href: '/dashboard/billing', label: 'Subscription', icon: CreditCard },
-        { href: '/dashboard/admin', label: 'Admin Oversight', icon: Shield },
-        { href: '/dashboard/settings', label: 'Settings & APIs', icon: Settings },
+        { href: '/dashboard/analytics', label: 'Reports & Stats', icon: BarChart3 },
+        { href: '/dashboard/team', label: 'Team Members', icon: Users2 },
+        { href: '/dashboard/billing', label: 'Plans & Billing', icon: CreditCard },
+        { href: '/dashboard/settings', label: 'App Settings', icon: Settings },
+        { href: '/dashboard/admin', label: 'Admin Panel', icon: Shield },
       ],
     },
   ];
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#0B0F17] border-r border-white/[0.08] text-slate-300 w-64 select-none">
+    <div className="flex flex-col h-full bg-[#080D1A] border-r-2 border-white/15 text-slate-200 w-64 select-none">
       {/* Brand Logo Header */}
-      <div className="p-5 border-b border-white/[0.08] flex items-center justify-between">
+      <div className="p-4 border-b-2 border-white/10 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#00F59B] to-[#10B981] flex items-center justify-center text-slate-950 font-black text-lg shadow-[0_0_15px_rgba(0,245,155,0.4)] group-hover:scale-105 transition-transform">
-            S
+          <div className="w-9 h-9 rounded-xl bg-[#00F59B] flex items-center justify-center text-slate-950 font-black text-xl border-2 border-black shadow-[3px_3px_0px_#ffffff] group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+            ⚡
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-white text-base tracking-tight">SocialPilot</span>
-              <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#00F59B]/15 text-[#00F59B] border border-[#00F59B]/30">
+              <span className="font-black text-white text-base tracking-tight">SocialPilot</span>
+              <span className="text-[10px] font-black uppercase px-1.5 py-0.5 rounded-md bg-[#00F59B] text-slate-950 border border-black shadow-[1px_1px_0px_#fff]">
                 AI
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 font-mono tracking-tight truncate max-w-[140px]">
+            <p className="text-[11px] text-[#00F59B] font-bold tracking-tight truncate max-w-[130px]">
               {workspace.name}
             </p>
           </div>
@@ -121,8 +121,8 @@ export function Sidebar({ isOpenMobile, onCloseMobile }: SidebarProps) {
       {/* Navigation List */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
         {navGroups.map((group, gIdx) => (
-          <div key={gIdx} className="space-y-1">
-            <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          <div key={gIdx} className="space-y-1.5">
+            <div className="px-3 text-[10px] font-black uppercase tracking-wider text-slate-400">
               {group.group}
             </div>
             {group.items.map((item) => {
@@ -137,12 +137,12 @@ export function Sidebar({ isOpenMobile, onCloseMobile }: SidebarProps) {
                   key={item.href}
                   href={item.href}
                   onClick={onCloseMobile}
-                  className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all group ${
+                  className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all group ${
                     isActive
                       ? item.isAccent
-                        ? 'bg-[#00F59B]/15 text-[#00F59B] border border-[#00F59B]/30 shadow-[0_0_15px_rgba(0,245,155,0.15)] font-semibold'
-                        : 'bg-slate-800/90 text-white border border-white/[0.1] font-semibold'
-                      : 'text-slate-400 hover:text-slate-100 hover:bg-slate-900/60'
+                        ? 'bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff]'
+                        : 'bg-slate-800 text-white border-2 border-white/30 shadow-[3px_3px_0px_#00F59B]'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent hover:border-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -150,9 +150,9 @@ export function Sidebar({ isOpenMobile, onCloseMobile }: SidebarProps) {
                       className={`w-4 h-4 transition-colors ${
                         isActive
                           ? item.isAccent
-                            ? 'text-[#00F59B]'
-                            : 'text-white'
-                          : 'text-slate-400 group-hover:text-slate-200'
+                            ? 'text-slate-950 stroke-[2.5]'
+                            : 'text-[#00F59B] stroke-[2.5]'
+                          : 'text-slate-400 group-hover:text-white'
                       }`}
                     />
                     <span>{item.label}</span>
@@ -160,17 +160,23 @@ export function Sidebar({ isOpenMobile, onCloseMobile }: SidebarProps) {
 
                   <div className="flex items-center gap-1.5">
                     {item.badge && (
-                      <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-full bg-[#00F59B] text-slate-950">
+                      <span
+                        className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-md border ${
+                          isActive && item.isAccent
+                            ? 'bg-black text-white border-black'
+                            : 'bg-[#00F59B] text-slate-950 border-black shadow-[1px_1px_0px_#000]'
+                        }`}
+                      >
                         {item.badge}
                       </span>
                     )}
                     {typeof item.count === 'number' && item.count > 0 && (
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-purple-500 text-white border border-black shadow-[1px_1px_0px_#fff]">
                         {item.count}
                       </span>
                     )}
                     {isActive && !item.badge && !item.count && (
-                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 opacity-60" />
+                      <ChevronRight className={`w-3.5 h-3.5 ${item.isAccent ? 'text-slate-950' : 'text-[#00F59B]'}`} />
                     )}
                   </div>
                 </Link>
@@ -181,29 +187,29 @@ export function Sidebar({ isOpenMobile, onCloseMobile }: SidebarProps) {
       </div>
 
       {/* Plan Usage Meter Footer */}
-      <div className="p-3 border-t border-white/[0.08] bg-slate-950/50">
+      <div className="p-3 border-t-2 border-white/10 bg-slate-950/80">
         <Link
           href="/dashboard/billing"
-          className="block p-3 rounded-xl bg-slate-900/90 border border-white/[0.06] hover:border-[#00F59B]/30 transition group"
+          className="block p-3 rounded-xl bg-[#0F172A] border-2 border-white/20 shadow-[3px_3px_0px_#00F59B] hover:shadow-[4px_4px_0px_#00F59B] transition group"
         >
           <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
+            <div className="flex items-center gap-1.5 text-xs font-black text-white">
               <Zap className="w-3.5 h-3.5 text-[#00F59B]" />
-              <span className="capitalize">{subscription.planName}</span>
+              <span className="capitalize">{subscription.planName} Plan</span>
             </div>
-            <span className="text-[10px] text-[#00F59B] font-bold group-hover:underline">
-              Manage
+            <span className="text-[10px] text-slate-950 font-black px-1.5 py-0.5 rounded bg-[#00F59B] border border-black">
+              Upgrade
             </span>
           </div>
 
-          <div className="space-y-1.5 text-[11px] text-slate-400">
-            <div className="flex justify-between">
+          <div className="space-y-1.5 text-[11px] text-slate-300">
+            <div className="flex justify-between font-bold">
               <span>Connected Channels</span>
-              <span className="text-slate-200 font-mono">
+              <span className="text-[#00F59B] font-black">
                 {subscription.usage.accountsConnected} / {subscription.usage.accountsLimit}
               </span>
             </div>
-            <div className="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-slate-900 border border-white/10 overflow-hidden">
               <div
                 className="h-full bg-[#00F59B] rounded-full transition-all"
                 style={{

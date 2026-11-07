@@ -114,50 +114,54 @@ export default function CompetitorsPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/[0.06]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b-2 border-white/10">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Competitor Benchmark Radar
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
+              Competitor Radar
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/15 text-purple-400 border border-purple-500/30">
-              Intelligence Suite
+            <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-[#A855F7] text-white border-2 border-black shadow-[2px_2px_0px_#fff]">
+              Public Insights
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Head-to-head benchmarking, public content gap radar, and automated counter-strategy generation.
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+            See what other brands in your space are posting, find topics they ignore, and beat them.
           </p>
         </div>
 
         <button
           onClick={() => setIsAddModalOpen(true)}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition cursor-pointer"
         >
           <Plus className="w-4 h-4 stroke-[3]" />
-          <span>Track New Competitor</span>
+          <span>+ Track Another Brand</span>
         </button>
       </div>
 
       {/* Ethical Compliance Disclaimer */}
-      <div className="p-4 rounded-xl bg-slate-900/70 border border-white/[0.08] flex items-start gap-3">
-        <ShieldCheck className="w-5 h-5 text-[#00F59B] shrink-0 mt-0.5" />
-        <div className="text-xs text-slate-300">
-          <span className="font-semibold text-white block mb-0.5">
-            Strict Ethical Intelligence Protocol
-          </span>
-          SocialPilot AI evaluates publicly broadcast posts, published timestamps, and public profile metrics via standard web APIs. We strictly prohibit unauthorized scraping, password bypasses, or accessing private accounts.
+      <div className="p-4 sm:p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#A855F7] flex items-start gap-3.5">
+        <div className="w-10 h-10 rounded-xl bg-purple-500 text-white flex items-center justify-center font-black shrink-0 border-2 border-black shadow-[2px_2px_0px_#fff]">
+          <ShieldCheck className="w-5 h-5 stroke-[2.5]" />
+        </div>
+        <div className="text-xs text-slate-300 space-y-1">
+          <p className="font-black text-sm text-white">
+            100% Legal & Ethical Intelligence Guarantee
+          </p>
+          <p className="text-slate-300 leading-relaxed">
+            We only scan public profiles, public follower counts, and public engagement metrics via official platform APIs. We never hack, scrape private accounts, or violate terms of service.
+          </p>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 border-b border-white/[0.08] pb-1 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b-2 border-white/10 pb-3 overflow-x-auto">
         {[
-          { id: 'cards', label: `Tracked Profiles (${competitors.length})`, icon: Users },
+          { id: 'cards', label: `Tracked Competitors (${competitors.length})`, icon: Users },
           { id: 'head_to_head', label: 'Head-to-Head Comparison', icon: BarChart3 },
-          { id: 'white_space', label: 'White-Space Opportunity Radar', icon: Target },
-          { id: 'post_teardowns', label: 'Public Posts Teardown Feed', icon: Sparkles },
+          { id: 'white_space', label: 'Topics They Missed (Opportunities)', icon: Target },
+          { id: 'post_teardowns', label: 'Public Post Breakdowns', icon: Sparkles },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -165,13 +169,13 @@ export default function CompetitorsPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition cursor-pointer whitespace-nowrap border ${
                 isActive
-                  ? 'bg-slate-800 text-[#00F59B] border border-[#00F59B]/30 shadow-[0_0_12px_rgba(0,245,155,0.15)] font-bold'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-900/60'
+                  ? 'bg-[#00F59B] text-slate-950 border-black shadow-[3px_3px_0px_#ffffff]'
+                  : 'text-slate-400 hover:text-white bg-slate-900 border-white/10'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4 stroke-[2.5]" />
               <span>{tab.label}</span>
             </button>
           );
@@ -184,20 +188,20 @@ export default function CompetitorsPage() {
           {competitors.map((comp) => (
             <div
               key={comp.id}
-              className="p-5 rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] hover:border-[#00F59B]/30 transition space-y-4 flex flex-col justify-between"
+              className="p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#A855F7] hover:shadow-[6px_6px_0px_#A855F7] hover:-translate-x-0.5 hover:-translate-y-0.5 transition space-y-4 flex flex-col justify-between"
             >
               <div>
                 {/* Header */}
-                <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+                <div className="flex items-center justify-between pb-3 border-b-2 border-white/10">
                   <div className="flex items-center gap-2.5">
                     <img
                       src={comp.avatar}
                       alt={comp.name}
-                      className="w-9 h-9 rounded-full object-cover ring-1 ring-white/10"
+                      className="w-10 h-10 rounded-xl object-cover border-2 border-black shadow-[1px_1px_0px_#fff]"
                     />
                     <div>
-                      <h4 className="text-sm font-bold text-white">{comp.name}</h4>
-                      <p className="text-[11px] text-slate-400">{comp.handle}</p>
+                      <h4 className="text-sm font-black text-white">{comp.name}</h4>
+                      <p className="text-xs text-[#00F59B] font-mono font-bold">{comp.handle}</p>
                     </div>
                   </div>
 
@@ -205,32 +209,32 @@ export default function CompetitorsPage() {
                     <PlatformBadge platform={comp.platform} showLabel={false} size="sm" />
                     <button
                       onClick={() => removeCompetitor(comp.id)}
-                      className="text-slate-500 hover:text-rose-400 p-1 transition"
+                      className="text-slate-400 hover:text-rose-400 p-1 transition cursor-pointer"
                       title="Remove Competitor"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
 
                 {/* Metrics Grid */}
                 <div className="grid grid-cols-2 gap-2 my-4 text-xs">
-                  <div className="p-2.5 rounded-xl bg-slate-950/70 border border-white/[0.04]">
-                    <span className="text-slate-500 block text-[10px] uppercase">Followers</span>
-                    <span className="text-base font-bold text-white">
+                  <div className="p-3 rounded-xl bg-slate-950 border-2 border-white/10">
+                    <span className="text-slate-400 block text-[10px] font-black uppercase">Followers</span>
+                    <span className="text-lg font-black text-white">
                       {comp.followerCount >= 1000000
                         ? `${(comp.followerCount / 1000000).toFixed(1)}M`
                         : `${(comp.followerCount / 1000).toFixed(0)}k`}
                     </span>
-                    <span className="text-[10px] text-emerald-400 block font-semibold">
+                    <span className="text-[10px] text-[#00F59B] block font-bold mt-0.5">
                       +{comp.followerGrowthRate}% growth
                     </span>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-slate-950/70 border border-white/[0.04]">
-                    <span className="text-slate-500 block text-[10px] uppercase">Avg Engagement</span>
-                    <span className="text-base font-bold text-white">{comp.avgEngagementRate}%</span>
-                    <span className="text-[10px] text-slate-400 block">
+                  <div className="p-3 rounded-xl bg-slate-950 border-2 border-white/10">
+                    <span className="text-slate-400 block text-[10px] font-black uppercase">Avg Engagement</span>
+                    <span className="text-lg font-black text-white">{comp.avgEngagementRate}%</span>
+                    <span className="text-[10px] text-slate-300 block font-medium mt-0.5">
                       {comp.postingFrequencyWeekly} posts / wk
                     </span>
                   </div>

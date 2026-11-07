@@ -130,20 +130,20 @@ export default function MediaStudioPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/[0.06]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b-2 border-white/10">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              AI Image & Video Assistant
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
+              Video & Reel Studio
             </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#00F59B]/15 text-[#00F59B] border border-[#00F59B]/30">
-              Creative Studio
+            <span className="px-3 py-1 rounded-lg text-xs font-black uppercase bg-[#00F59B] text-slate-950 border-2 border-black shadow-[2px_2px_0px_#fff]">
+              Creative AI
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            Scene-by-scene Reel planning, thumbnail psychology, and prompt engineering for Midjourney v6, DALL-E 3, and Flux.
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+            Turn your ideas into complete scene-by-scene Reel scripts, viral video hooks, and thumbnail concepts.
           </p>
         </div>
       </div>
@@ -153,26 +153,26 @@ export default function MediaStudioPage() {
         {[
           {
             id: 'scene_plan',
-            label: 'Reel & Shorts Planner',
-            desc: 'Scene-by-scene pacing',
+            label: 'Reel & Shorts Script',
+            desc: 'Scene-by-scene script & actions',
             icon: Clapperboard,
           },
           {
             id: 'thumbnail_concept',
-            label: 'Thumbnail Architect',
-            desc: 'High-CTR visual hierarchy',
+            label: 'Thumbnail Ideas',
+            desc: 'Eye-catching cover concepts',
             icon: Camera,
           },
           {
             id: 'image_prompt',
             label: 'AI Image Prompts',
-            desc: 'Midjourney & DALL-E 3',
+            desc: 'Ready for Midjourney & DALL-E',
             icon: ImageIcon,
           },
           {
             id: 'visual_post',
             label: 'Carousel Blueprint',
-            desc: 'Multi-slide design system',
+            desc: 'Multi-slide LinkedIn & IG posts',
             icon: Layers,
           },
         ].map((item) => {
@@ -182,43 +182,43 @@ export default function MediaStudioPage() {
             <button
               key={item.id}
               onClick={() => setMode(item.id as AssistantMode)}
-              className={`p-4 rounded-xl border text-left transition-all cursor-pointer ${
+              className={`p-4 rounded-xl border-2 text-left transition-all cursor-pointer ${
                 isCurrent
-                  ? 'bg-[#10192A] border-[#00F59B] shadow-[0_0_15px_-4px_rgba(0,245,155,0.25)]'
-                  : 'bg-slate-900/50 border-white/[0.08] hover:border-white/[0.15]'
+                  ? 'bg-[#00F59B] text-slate-950 border-black shadow-[3px_3px_0px_#ffffff]'
+                  : 'bg-[#0F172A] border-white/15 text-slate-300 hover:border-white/30'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <Icon className={`w-5 h-5 ${isCurrent ? 'text-[#00F59B]' : 'text-slate-400'}`} />
-                {isCurrent && <span className="w-2 h-2 rounded-full bg-[#00F59B]" />}
+                <Icon className={`w-5 h-5 ${isCurrent ? 'text-slate-950 stroke-[2.5]' : 'text-slate-400'}`} />
+                {isCurrent && <span className="w-2.5 h-2.5 rounded-full bg-slate-950" />}
               </div>
-              <h4 className="text-xs font-bold text-white">{item.label}</h4>
-              <p className="text-[11px] text-slate-400 mt-0.5">{item.desc}</p>
+              <h4 className={`text-xs font-black ${isCurrent ? 'text-slate-950' : 'text-white'}`}>{item.label}</h4>
+              <p className={`text-[11px] mt-0.5 ${isCurrent ? 'text-slate-900 font-bold' : 'text-slate-400'}`}>{item.desc}</p>
             </button>
           );
         })}
       </div>
 
       {/* Concept Input Bar */}
-      <div className="p-5 rounded-2xl bg-[#0F172A]/90 border border-white/[0.08] space-y-3">
-        <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
-          Creative Subject or Core Idea
+      <div className="p-5 rounded-2xl bg-[#0F172A] border-2 border-white/20 shadow-[4px_4px_0px_#00F59B] space-y-3">
+        <label className="block text-xs font-black text-white uppercase tracking-wider">
+          What is your video or image idea?
         </label>
         <div className="flex flex-col sm:flex-row gap-3">
           <input
             type="text"
             value={concept}
             onChange={(e) => setConcept(e.target.value)}
-            placeholder="e.g. 5 AI tools scaling marketing agencies or 3-second hook framework"
-            className="flex-1 text-xs rounded-xl bg-slate-950 border border-white/[0.1] px-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
+            placeholder="e.g. 3 tools that save me 10 hours a week or how to start an online store"
+            className="flex-1 text-xs font-medium rounded-xl bg-slate-950 border-2 border-white/20 px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-[#00F59B]"
           />
           <button
             onClick={handleGenerate}
             disabled={isLoading}
-            className="shrink-0 px-6 py-3 rounded-xl text-xs font-bold bg-[#00F59B] text-slate-950 hover:bg-[#00F59B]/90 shadow-[0_0_15px_rgba(0,245,155,0.3)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="shrink-0 px-6 py-3 rounded-xl text-xs font-black bg-[#00F59B] text-slate-950 border-2 border-black shadow-[3px_3px_0px_#ffffff] hover:shadow-[4px_4px_0px_#ffffff] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
-            <Wand2 className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
-            <span>{isLoading ? 'Generating Plan...' : 'Generate Creative Blueprint'}</span>
+            <Wand2 className={`w-4 h-4 stroke-[2.5] ${isLoading ? 'animate-spin' : ''}`} />
+            <span>{isLoading ? 'Creating Plan...' : 'Generate Video Plan'}</span>
           </button>
         </div>
       </div>
