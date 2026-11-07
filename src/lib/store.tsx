@@ -574,8 +574,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const upgradeSubscription = (planId: 'free' | 'pro' | 'agency', interval: 'monthly' | 'yearly') => {
     setSubscription((prev) => {
-      const priceMonthly = planId === 'free' ? 0 : planId === 'pro' ? 29 : 99;
-      const priceYearly = planId === 'free' ? 0 : planId === 'pro' ? 278 : 948;
+      const priceMonthly = planId === 'free' ? 0 : planId === 'pro' ? 499 : 999;
+      const priceYearly = planId === 'free' ? 0 : planId === 'pro' ? 4790 : 9590;
       const planName =
         planId === 'free' ? 'Starter Free' : planId === 'pro' ? 'Growth Pro' : 'Agency Scale';
       const accountsLimit = planId === 'free' ? 2 : planId === 'pro' ? 5 : 15;

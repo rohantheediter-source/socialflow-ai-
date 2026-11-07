@@ -390,7 +390,7 @@ export default function LandingPage() {
               <div className="space-y-3">
                 <span className="text-xs font-black text-[#00F59B] uppercase">Growth Pro</span>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-black text-white">$29</span>
+                  <span className="text-3xl font-black text-white">$499</span>
                   <span className="text-xs text-slate-400 font-bold">/ month</span>
                 </div>
                 <p className="text-xs text-slate-300 font-medium">For creators and businesses wanting serious reach.</p>
@@ -432,7 +432,7 @@ export default function LandingPage() {
               <div className="space-y-3">
                 <span className="text-xs font-black text-purple-400 uppercase">Agency Scale</span>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-black text-white">$99</span>
+                  <span className="text-3xl font-black text-white">$999</span>
                   <span className="text-xs text-slate-400 font-bold">/ month</span>
                 </div>
                 <p className="text-xs text-slate-300 font-medium">For agencies managing client social media.</p>

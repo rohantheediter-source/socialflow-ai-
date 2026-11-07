@@ -79,7 +79,7 @@ export default function AdminPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
           title="Monthly Recurring Revenue (MRR)"
-          value="$42,850"
+          value="$382,450"
           change={14.8}
           changePeriod="vs last month"
           icon={<DollarSign className="w-4 h-4 text-[#00F59B]" />}

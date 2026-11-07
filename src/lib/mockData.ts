@@ -671,8 +671,8 @@ export const currentSubscription: SubscriptionInfo = {
   status: 'active',
   billingInterval: 'yearly',
   currentPeriodEnd: '2027-02-15T00:00:00Z',
-  priceMonthly: 99,
-  priceYearly: 948,
+  priceMonthly: 999,
+  priceYearly: 9590,
   features: [
     'Up to 15 Connected Social Accounts',
     'Unlimited AI Content Studio Generations',

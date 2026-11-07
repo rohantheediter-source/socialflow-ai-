@@ -29,9 +29,9 @@ export default function BillingPage() {
   };
 
   const invoiceHistory = [
-    { id: 'INV-2026-004', date: 'Oct 15, 2026', amount: '$948.00', status: 'Paid', plan: 'Agency Scale (Annual)' },
-    { id: 'INV-2025-003', date: 'Oct 15, 2025', amount: '$948.00', status: 'Paid', plan: 'Agency Scale (Annual)' },
-    { id: 'INV-2025-002', date: 'Aug 10, 2025', amount: '$29.00', status: 'Paid', plan: 'Growth Pro (Monthly)' },
+    { id: 'INV-2026-004', date: 'Oct 15, 2026', amount: '$9,590.00', status: 'Paid', plan: 'Agency Scale (Annual)' },
+    { id: 'INV-2025-003', date: 'Oct 15, 2025', amount: '$9,590.00', status: 'Paid', plan: 'Agency Scale (Annual)' },
+    { id: 'INV-2025-002', date: 'Aug 10, 2025', amount: '$499.00', status: 'Paid', plan: 'Growth Pro (Monthly)' },
   ];
 
   return (

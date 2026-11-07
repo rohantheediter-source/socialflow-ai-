@@ -63,8 +63,8 @@ export function UpgradePlanModal({
       name: 'Growth Pro',
       badge: 'Most Popular',
       icon: <Zap className="w-5 h-5 text-[#00F59B]" />,
-      monthlyPrice: 29,
-      yearlyPrice: 278, // ~ $23/mo billed annually
+      monthlyPrice: 499,
+      yearlyPrice: 4790, // ~ $399/mo billed annually
       description: 'Built for growth hackers, power creators, and scaling businesses.',
       features: [
         'Up to 5 Connected Accounts',
@@ -87,8 +87,8 @@ export function UpgradePlanModal({
       name: 'Agency Scale',
       badge: 'Best Value',
       icon: <Building className="w-5 h-5 text-purple-400" />,
-      monthlyPrice: 99,
-      yearlyPrice: 948, // ~ $79/mo billed annually
+      monthlyPrice: 999,
+      yearlyPrice: 9590, // ~ $799/mo billed annually
       description: 'For digital agencies, management firms, and marketing teams managing multiple brands.',
       features: [
         'Up to 15 Connected Accounts',
@@ -302,11 +302,11 @@ export function UpgradePlanModal({
                       ? 0
                       : interval === 'monthly'
                       ? selectedPlan === 'pro'
-                        ? 29
-                        : 99
+                        ? 499
+                        : 999
                       : selectedPlan === 'pro'
-                      ? 278
-                      : 948}
+                      ? 4790
+                      : 9590}
                   </span>
                 </div>
               </div>
