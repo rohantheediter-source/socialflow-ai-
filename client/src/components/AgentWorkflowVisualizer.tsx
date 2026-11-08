@@ -15,7 +15,9 @@ import {
   Hash,
   Calendar,
   Send,
-  ExternalLink
+  ExternalLink,
+  Zap,
+  Sparkles
 } from 'lucide-react';
 import { AgentExecution } from '../types';
 
@@ -43,11 +45,13 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
 }) => {
   if (!execution) {
     return (
-      <div className="bg-sf-surface border border-sf-border rounded-lg p-8 text-center text-sf-muted">
-        <Bot className="w-8 h-8 text-sf-dim mx-auto mb-2" />
-        <h4 className="text-sm font-semibold text-white">No active autonomous workflow</h4>
-        <p className="text-xs text-sf-dim mt-1 max-w-sm mx-auto">
-          Enter an instruction above or click "Run Autonomous Swarm" to dispatch the 10-agent orchestration loop.
+      <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-8 text-center text-slate-300 shadow-[4px_4px_0px_#1E293B]">
+        <div className="w-12 h-12 rounded-xl bg-[#00F59B]/20 text-[#00F59B] flex items-center justify-center mx-auto mb-3 border-2 border-[#00F59B]">
+          <Zap className="w-6 h-6" />
+        </div>
+        <h4 className="text-base font-black text-white">AI Assistant Standing By</h4>
+        <p className="text-xs text-slate-400 mt-1 max-w-md mx-auto">
+          Type what you want to create above (e.g. <em>"Make today's Instagram video"</em>) and tap <strong>Generate</strong>.
         </p>
       </div>
     );
@@ -59,35 +63,35 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
   const isFailed = execution.status === 'failed';
 
   return (
-    <div className="bg-sf-surface border border-sf-border rounded-lg overflow-hidden space-y-6 p-6">
+    <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl overflow-hidden space-y-6 p-6 shadow-[5px_5px_0px_#00F59B]">
       {/* Execution Summary Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sf-border pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#1E293B] pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-semibold uppercase ${
+            <span className={`text-[10px] font-black px-2.5 py-0.5 rounded border border-black uppercase ${
               isAwaitingApproval
-                ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                ? 'bg-[#F59E0B] text-black shadow-[1px_1px_0px_#FFF]'
                 : isCompleted
-                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                ? 'bg-[#00F59B] text-black shadow-[1px_1px_0px_#FFF]'
                 : isFailed
-                ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+                ? 'bg-[#F43F5E] text-white shadow-[1px_1px_0px_#000]'
+                : 'bg-[#38BDF8] text-black shadow-[1px_1px_0px_#FFF]'
             }`}>
-              {execution.status.replace('_', ' ')}
+              {isAwaitingApproval ? 'Ready for Your Approval' : execution.status.replace('_', ' ')}
             </span>
-            <span className="text-xs text-sf-dim font-mono">ID: {execution.id}</span>
+            <span className="text-xs text-slate-400 font-mono">Job #{execution.id.slice(0, 8)}</span>
           </div>
-          <h3 className="text-base font-semibold text-white mt-1">"{execution.command}"</h3>
+          <h3 className="text-lg font-black text-white mt-1.5">"{execution.command}"</h3>
         </div>
 
         {isAwaitingApproval && execution.artifacts.scheduledPost && (
           <div className="flex items-center gap-2">
             <button
               onClick={() => onApprovePost && onApprovePost(execution.artifacts.scheduledPost!.id)}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-lg shadow-emerald-600/20"
+              className="px-5 py-2.5 bg-[#00F59B] text-black font-black rounded-xl text-xs flex items-center gap-2 border-2 border-black shadow-[3px_3px_0px_#FFFFFF] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] transition-all"
             >
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              Approve & Dispatch Post
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Looks Great! Approve & Schedule</span>
             </button>
           </div>
         )}
@@ -95,8 +99,9 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
 
       {/* 10 Agent Swarm Steps Progress Grid */}
       <div>
-        <div className="text-xs font-semibold text-sf-muted uppercase tracking-wider mb-3">
-          Swarm Execution Pipeline (10 Agents)
+        <div className="text-xs font-black text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+          <Zap className="w-4 h-4 text-[#00F59B]" />
+          <span>Automated Progress (10 Steps)</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
@@ -104,13 +109,13 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
             '1. Research',
             '2. Analytics',
             '3. Strategy',
-            '4. Script',
+            '4. Story Script',
             '5. Animation',
             '6. Video Edit',
             '7. Thumbnail',
-            '8. SEO & Copy',
-            '9. Schedule',
-            '10. Publish'
+            '8. Captions & SEO',
+            '9. Best Time Slot',
+            '10. Broadcast'
           ].map((agentLabel, idx) => {
             const stepNum = idx + 1;
             const isStepDone = currentStep > stepNum || (currentStep === stepNum && (isCompleted || isAwaitingApproval));
@@ -120,25 +125,25 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
             return (
               <div
                 key={agentLabel}
-                className={`p-2.5 rounded-lg border transition-all ${
+                className={`p-3 rounded-xl border-2 transition-all ${
                   isStepDone
-                    ? 'bg-sf-subtle/80 border-emerald-500/30 text-white'
+                    ? 'bg-[#141E34] border-[#00F59B] text-white shadow-[2px_2px_0px_#00F59B]'
                     : isStepActive
-                    ? 'bg-blue-500/10 border-blue-500/40 text-blue-400 ring-1 ring-blue-500/30'
-                    : 'bg-sf-bg/50 border-sf-border text-sf-dim'
+                    ? 'bg-[#141E34] border-[#38BDF8] text-[#38BDF8] shadow-[2px_2px_0px_#38BDF8]'
+                    : 'bg-[#0B1120] border-[#1E293B] text-slate-500'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <Icon className={`w-3.5 h-3.5 ${isStepDone ? 'text-emerald-400' : isStepActive ? 'text-blue-400' : 'text-sf-dim'}`} />
+                <div className="flex items-center justify-between mb-1.5">
+                  <Icon className={`w-4 h-4 ${isStepDone ? 'text-[#00F59B]' : isStepActive ? 'text-[#38BDF8]' : 'text-slate-500'}`} />
                   {isStepDone ? (
-                    <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#00F59B]" />
                   ) : isStepActive ? (
-                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#38BDF8] animate-ping"></span>
                   ) : (
-                    <Clock className="w-3 h-3 text-sf-dim" />
+                    <Clock className="w-3.5 h-3.5 text-slate-600" />
                   )}
                 </div>
-                <div className="text-[11px] font-medium truncate">{agentLabel}</div>
+                <div className="text-[11px] font-black truncate">{agentLabel}</div>
               </div>
             );
           })}
@@ -150,19 +155,19 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Artifact: Script Preview */}
           {execution.artifacts.script && (
-            <div className="bg-sf-subtle border border-sf-border rounded-lg p-3.5">
-              <div className="flex items-center justify-between text-xs text-sf-muted font-medium mb-2">
+            <div className="bg-[#141E34] border-2 border-[#1E293B] rounded-xl p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs text-slate-300 font-bold border-b border-[#1E293B] pb-2">
                 <span className="flex items-center gap-1.5 text-white">
-                  <FileText className="w-3.5 h-3.5 text-blue-400" />
-                  Script Generated ({execution.artifacts.script.scenes.length} Scenes)
+                  <FileText className="w-4 h-4 text-[#00F59B]" />
+                  Video Storyboard ({execution.artifacts.script.scenes.length} Scenes)
                 </span>
-                <span className="text-[11px] text-sf-dim">{execution.artifacts.script.estimatedDurationSec}s estimated</span>
+                <span className="text-[11px] text-slate-400 font-mono">{execution.artifacts.script.estimatedDurationSec}s video</span>
               </div>
-              <p className="text-xs font-semibold text-white mb-1">{execution.artifacts.script.title}</p>
-              <div className="p-2 bg-sf-bg rounded border border-sf-border text-[11px] text-sf-muted italic mb-2">
-                Hook: "{execution.artifacts.script.hook}"
+              <p className="text-xs font-black text-white">{execution.artifacts.script.title}</p>
+              <div className="p-2.5 bg-[#0F172A] rounded-lg border-2 border-[#1E293B] text-xs text-white italic">
+                Opening Hook: "{execution.artifacts.script.hook}"
               </div>
-              <p className="text-[11px] text-sf-dim line-clamp-3">
+              <p className="text-[11px] text-slate-300 line-clamp-3 leading-relaxed">
                 {execution.artifacts.script.fullNarration}
               </p>
             </div>
@@ -170,20 +175,20 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
 
           {/* Artifact: SEO & Caption */}
           {execution.artifacts.seo && (
-            <div className="bg-sf-subtle border border-sf-border rounded-lg p-3.5">
-              <div className="flex items-center justify-between text-xs text-sf-muted font-medium mb-2">
+            <div className="bg-[#141E34] border-2 border-[#1E293B] rounded-xl p-4 space-y-2">
+              <div className="flex items-center justify-between text-xs text-slate-300 font-bold border-b border-[#1E293B] pb-2">
                 <span className="flex items-center gap-1.5 text-white">
-                  <Hash className="w-3.5 h-3.5 text-blue-400" />
-                  SEO Caption & Tags
+                  <Hash className="w-4 h-4 text-[#38BDF8]" />
+                  Caption & Hashtags (Ready to Post)
                 </span>
-                <span className="text-[11px] text-blue-400 font-mono">High CTR</span>
+                <span className="text-[11px] text-[#00F59B] font-mono font-bold">Optimized</span>
               </div>
-              <p className="text-[11px] text-white line-clamp-3 mb-2 leading-relaxed">
+              <p className="text-xs text-slate-200 line-clamp-3 leading-relaxed font-medium">
                 {execution.artifacts.seo.caption}
               </p>
-              <div className="flex flex-wrap gap-1">
+              <div className="flex flex-wrap gap-1.5 pt-1">
                 {execution.artifacts.seo.hashtags.map((tag) => (
-                  <span key={tag} className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                  <span key={tag} className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/40">
                     {tag}
                   </span>
                 ))}
@@ -193,23 +198,23 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
         </div>
       )}
 
-      {/* Real-Time Execution Logs Terminal */}
+      {/* Activity Log Terminal */}
       <div>
-        <div className="text-xs font-semibold text-sf-muted uppercase tracking-wider mb-2 flex items-center justify-between">
-          <span>Agent Console Stream</span>
-          <span className="font-mono text-[10px] text-sf-dim">{execution.logs.length} events logged</span>
+        <div className="text-xs font-black text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
+          <span>Swarm Activity Log</span>
+          <span className="font-mono text-[10px] text-slate-400">{execution.logs.length} events completed</span>
         </div>
 
-        <div className="bg-[#050608] border border-sf-border rounded-lg p-3 font-mono text-xs max-h-56 overflow-y-auto space-y-1.5">
+        <div className="bg-[#070B14] border-2 border-[#1E293B] rounded-xl p-3 font-mono text-xs max-h-52 overflow-y-auto space-y-1.5">
           {execution.logs.map((l, i) => (
             <div key={i} className="flex items-start gap-2 leading-relaxed">
-              <span className="text-sf-dim text-[10px] whitespace-nowrap">
+              <span className="text-slate-500 text-[10px] whitespace-nowrap">
                 {new Date(l.timestamp).toLocaleTimeString()}
               </span>
-              <span className="text-blue-400 font-semibold text-[11px] whitespace-nowrap">
+              <span className="text-[#00F59B] font-bold text-[11px] whitespace-nowrap">
                 [{l.agentName}]
               </span>
-              <span className={l.status === 'failed' ? 'text-rose-400' : 'text-slate-300'}>
+              <span className={l.status === 'failed' ? 'text-[#F43F5E] font-bold' : 'text-slate-200'}>
                 {l.message}
               </span>
             </div>
@@ -219,4 +224,3 @@ export const AgentWorkflowVisualizer: React.FC<AgentWorkflowVisualizerProps> = (
     </div>
   );
 };
-

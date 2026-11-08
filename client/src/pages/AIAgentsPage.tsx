@@ -9,7 +9,8 @@ import {
   CheckCircle2,
   AlertCircle,
   Terminal,
-  Zap
+  Zap,
+  ArrowRight
 } from 'lucide-react';
 import { AgentWorkflowVisualizer } from '../components/AgentWorkflowVisualizer';
 import { ApiClient } from '../api/client';
@@ -74,7 +75,7 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
   const handleApprovePost = async (postId: string) => {
     try {
       await ApiClient.approvePost(postId);
-      alert('Post approved and dispatched to publishing pipeline!');
+      alert('Post approved and scheduled for publishing!');
       loadExecutions();
     } catch (err: any) {
       alert(err.message || 'Approval failed');
@@ -85,59 +86,63 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-white">Central Autonomous AI Orchestrator</h2>
-        <p className="text-xs text-sf-muted mt-0.5">
-          Execute multi-agent autonomous coordination loops. Give 1 natural language instruction to coordinate 10 specialized subagents.
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#00F59B] text-black font-extrabold text-[11px] border border-black shadow-[1px_1px_0px_#FFF] mb-2">
+          <Zap className="w-3.5 h-3.5 fill-current" />
+          <span>ZERO EDITING SKILLS NEEDED</span>
+        </div>
+        <h2 className="text-2xl font-black tracking-tight text-white">One-Click AI Magic</h2>
+        <p className="text-xs text-slate-300 font-medium mt-0.5">
+          Tell AI what to create in plain words. 10 specialized agents handle topic research, script writing, 2D animation, and automatic posting.
         </p>
       </div>
 
-      {/* Autonomous Dispatch Box */}
-      <div className="bg-sf-surface border border-sf-border rounded-lg p-5 space-y-4">
+      {/* Autonomous Dispatch Box (Neo-Brutalist) */}
+      <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-6 shadow-[5px_5px_0px_#00F59B] space-y-4">
         <form onSubmit={handleDispatch} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-white mb-1.5 flex items-center justify-between">
+            <label className="block text-xs font-black text-white mb-2 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <Bot className="w-4 h-4 text-blue-400" />
-                Natural Language Command Instruction
+                <Bot className="w-4 h-4 text-[#00F59B]" />
+                What do you want to create today?
               </span>
-              <span className="text-[11px] text-sf-dim font-mono">10 Autonomous Agents Swarm</span>
+              <span className="text-[11px] text-[#00F59B] font-mono font-bold">10-AGENT SWARM ACTIVE</span>
             </label>
 
-            <div className="flex flex-col sm:flex-row gap-2">
+            <div className="flex flex-col sm:flex-row gap-3">
               <input
                 type="text"
                 required
                 value={commandInput}
                 onChange={(e) => setCommandInput(e.target.value)}
-                placeholder="e.g. 'Create and publish today\'s Instagram animation'"
-                className="flex-1 bg-sf-bg border border-sf-border rounded-md px-3.5 py-2 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
+                placeholder="e.g. 'Create today's Instagram animation' or 'Explain AI agents in a YouTube video'"
+                className="flex-1 bg-[#0B1120] border-2 border-[#1E293B] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#00F59B] font-bold placeholder-slate-500"
               />
 
               <button
                 type="submit"
                 disabled={isRunning}
-                className="px-5 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-lg shadow-blue-600/20"
+                className="px-6 py-2.5 bg-[#00F59B] text-black font-black rounded-xl text-xs flex items-center justify-center gap-2 border-2 border-black shadow-[3px_3px_0px_#FFFFFF] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
               >
-                <Zap className="w-3.5 h-3.5 fill-current" />
-                <span>{isRunning ? 'Swarm Coordinating...' : 'Dispatch Swarm'}</span>
+                <Sparkles className="w-4 h-4 fill-current" />
+                <span>{isRunning ? 'Creating Video...' : 'Run Swarm'}</span>
               </button>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sf-border text-xs">
-            {/* Quick Command Presets */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-sf-dim text-[11px]">Presets:</span>
+          {/* Quick Presets for Non-Tech Users */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-2 border-[#1E293B] text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-slate-400 font-bold text-[11px]">1-Tap Presets:</span>
               {[
                 "Create and publish today's Instagram animation",
                 "Create a 16:9 YouTube breakdown on AI Swarms",
-                "Generate an architectural LinkedIn teardown"
+                "Write an architectural post for LinkedIn"
               ].map((preset) => (
                 <button
                   key={preset}
                   type="button"
                   onClick={() => setCommandInput(preset)}
-                  className="px-2 py-0.5 rounded bg-sf-bg hover:bg-sf-subtle text-[11px] text-sf-muted hover:text-white border border-sf-border transition-colors truncate max-w-[240px]"
+                  className="px-3 py-1 rounded-lg bg-[#141E34] hover:bg-[#1E293B] text-[11px] text-slate-200 font-bold border-2 border-[#1E293B] hover:border-[#00F59B] transition-all truncate max-w-[260px]"
                 >
                   {preset}
                 </button>
@@ -151,10 +156,10 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
                 id="orchApproval"
                 checked={requireApproval}
                 onChange={(e) => setRequireApproval(e.target.checked)}
-                className="w-4 h-4 rounded text-blue-600 accent-blue-600"
+                className="w-4 h-4 rounded text-[#00F59B] accent-[#00F59B] cursor-pointer"
               />
-              <label htmlFor="orchApproval" className="text-xs text-sf-text select-none cursor-pointer">
-                Pause for human approval before publishing
+              <label htmlFor="orchApproval" className="text-xs text-slate-300 font-bold select-none cursor-pointer">
+                Let me review the video before publishing
               </label>
             </div>
           </div>
@@ -169,27 +174,29 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
 
       {/* Execution History */}
       {executions.length > 0 && (
-        <div className="bg-sf-surface border border-sf-border rounded-lg p-5 space-y-3">
-          <h3 className="text-xs font-semibold text-white uppercase tracking-wider">
-            Past Swarm Executions ({executions.length})
+        <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0px_#1E293B]">
+          <h3 className="text-xs font-black text-white uppercase tracking-wider">
+            Previous AI Generations ({executions.length})
           </h3>
 
-          <div className="divide-y divide-sf-border/60">
+          <div className="divide-y-2 divide-[#1E293B]">
             {executions.map((e) => (
               <div
                 key={e.id}
                 onClick={() => setActiveExecution(e)}
-                className={`py-3 flex items-center justify-between cursor-pointer text-xs transition-colors px-2 rounded ${
-                  activeExecution?.id === e.id ? 'bg-sf-subtle font-semibold text-white' : 'text-sf-muted hover:bg-sf-hover/60 hover:text-white'
+                className={`py-3 flex items-center justify-between cursor-pointer text-xs transition-all px-3 rounded-xl ${
+                  activeExecution?.id === e.id
+                    ? 'bg-[#141E34] font-black text-white border-2 border-[#00F59B]'
+                    : 'text-slate-300 hover:bg-[#1E293B]'
                 }`}
               >
                 <div className="flex items-center gap-3 truncate">
-                  <Bot className="w-4 h-4 text-blue-400 flex-shrink-0" />
+                  <Bot className="w-4 h-4 text-[#00F59B] flex-shrink-0" />
                   <span className="truncate">"{e.command}"</span>
                 </div>
 
-                <div className="flex items-center gap-3 text-sf-dim font-mono text-[11px] flex-shrink-0">
-                  <span className="capitalize">{e.status.replace('_', ' ')}</span>
+                <div className="flex items-center gap-3 text-slate-400 font-mono text-[11px] flex-shrink-0">
+                  <span className="font-bold text-[#00F59B] capitalize">{e.status.replace('_', ' ')}</span>
                   <span>{new Date(e.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
               </div>
@@ -200,4 +207,3 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
     </div>
   );
 };
-

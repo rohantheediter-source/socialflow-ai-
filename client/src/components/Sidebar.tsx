@@ -17,7 +17,7 @@ import {
   Settings,
   CreditCard,
   Sparkles,
-  ChevronRight
+  Zap
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -70,75 +70,70 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const navigationGroups: NavGroup[] = [
     {
-      group: 'Core Platform',
+      group: 'Home',
       items: [
-        { id: 'overview' as PageId, label: 'Overview', icon: LayoutDashboard },
-        { id: 'agents' as PageId, label: 'AI Agents', icon: Bot, badge: '10 Core', highlight: true },
-        { id: 'accounts' as PageId, label: 'Connected Accounts', icon: Share2 }
+        { id: 'overview', label: 'Dashboard', icon: LayoutDashboard }
       ]
     },
     {
-      group: 'Content & Animation',
+      group: 'Create with AI',
       items: [
-        { id: 'research' as PageId, label: 'Content Research', icon: Search },
-        { id: 'story' as PageId, label: 'AI Story Generator', icon: BookOpen },
-        { id: 'animation' as PageId, label: 'Animation Studio', icon: Film, badge: 'Remotion' },
-        { id: 'editor' as PageId, label: 'Video Editor', icon: Scissors, badge: 'FFmpeg' },
-        { id: 'thumbnail' as PageId, label: 'Thumbnail Studio', icon: Image }
+        { id: 'agents', label: 'One-Click AI Magic', icon: Zap, badge: 'AUTO', highlight: true },
+        { id: 'animation', label: 'Video Maker', icon: Film, badge: '2D Video' },
+        { id: 'story', label: 'Story & Script Writer', icon: BookOpen },
+        { id: 'thumbnail', label: 'Thumbnail Designer', icon: Image },
+        { id: 'editor', label: 'Easy Video Editor', icon: Scissors },
+        { id: 'research', label: 'Trending Ideas', icon: Search }
       ]
     },
     {
-      group: 'Publishing & Calendar',
+      group: 'Publish & Schedule',
       items: [
-        { id: 'calendar' as PageId, label: 'Content Calendar', icon: Calendar },
-        { id: 'scheduled' as PageId, label: 'Scheduled Posts', icon: Clock, count: pendingApprovals },
-        { id: 'published' as PageId, label: 'Published Posts', icon: CheckCircle2 }
+        { id: 'calendar', label: 'Post Calendar', icon: Calendar },
+        { id: 'scheduled', label: 'Upcoming Posts', icon: Clock, count: pendingApprovals },
+        { id: 'published', label: 'Published Posts', icon: CheckCircle2 },
+        { id: 'accounts', label: 'My Channels', icon: Share2 }
       ]
     },
     {
-      group: 'Analytics & Insights',
+      group: 'Results & Growth',
       items: [
-        { id: 'analytics' as PageId, label: 'Analytics', icon: BarChart3 },
-        { id: 'insights' as PageId, label: 'AI Insights', icon: Lightbulb, badge: 'Audit' }
-      ]
-    },
-    {
-      group: 'Management',
-      items: [
-        { id: 'notifications' as PageId, label: 'Notifications', icon: Bell, count: unreadCount },
-        { id: 'settings' as PageId, label: 'Settings', icon: Settings },
-        { id: 'billing' as PageId, label: 'Billing', icon: CreditCard }
+        { id: 'analytics', label: 'Views & Growth', icon: BarChart3 },
+        { id: 'insights', label: 'AI Growth Tips', icon: Lightbulb, badge: 'TIPS' },
+        { id: 'notifications', label: 'Alerts', icon: Bell, count: unreadCount },
+        { id: 'settings', label: 'Settings', icon: Settings },
+        { id: 'billing', label: 'Plan & Billing', icon: CreditCard }
       ]
     }
   ];
 
   return (
-    <aside className="w-64 flex-shrink-0 bg-sf-surface border-r border-sf-border flex flex-col h-screen select-none">
+    <aside className="w-64 flex-shrink-0 bg-[#0B1120] border-r-2 border-[#1E293B] flex flex-col h-screen select-none">
       {/* Brand Header */}
-      <div className="h-14 px-4 flex items-center justify-between border-b border-sf-border">
+      <div className="h-16 px-4 flex items-center justify-between border-b-2 border-[#1E293B]">
         <div className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-md bg-blue-600 flex items-center justify-center font-bold text-white text-sm shadow-sm">
+          <div className="w-8 h-8 rounded-lg bg-[#00F59B] border-2 border-black flex items-center justify-center font-black text-black text-sm shadow-[2px_2px_0px_#FFFFFF]">
             SF
           </div>
           <div className="flex flex-col">
-            <span className="font-semibold text-sm tracking-tight text-white flex items-center gap-1.5">
-              SocialFlow AI
-              <span className="text-[10px] font-mono px-1 py-0.2 bg-blue-500/10 text-blue-400 rounded border border-blue-500/20">
-                PRO
+            <span className="font-extrabold text-sm tracking-tight text-white flex items-center gap-1.5">
+              SocialFlow
+              <span className="text-[10px] font-black px-1.5 py-0.2 bg-[#00F59B] text-black rounded border border-black shadow-[1px_1px_0px_#FFF]">
+                AI
               </span>
             </span>
-            <span className="text-[11px] text-sf-muted truncate max-w-[130px]">
-              {workspace?.name || 'Autonomous Studio'}
+            <span className="text-[11px] text-slate-400 font-medium truncate max-w-[130px]">
+              {workspace?.name || 'My Studio'}
             </span>
           </div>
         </div>
       </div>
 
       {/* Nav List */}
-      <div className="flex-1 overflow-y-auto px-2 py-3 space-y-5">
+      <div className="flex-1 overflow-y-auto px-2.5 py-3 space-y-4">
         {navigationGroups.map((grp) => (
-          <div key={grp.group} className="space-y-0.5">
-            <div className="px-2 text-[10px] font-semibold text-sf-dim uppercase tracking-wider mb-1">
+          <div key={grp.group} className="space-y-1">
+            <div className="px-2 text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-1">
               {grp.group}
             </div>
             {grp.items.map((item) => {
@@ -149,27 +144,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   key={item.id}
                   onClick={() => onSelectPage(item.id)}
-                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold transition-all ${
                     isActive
-                      ? 'bg-sf-subtle text-white font-semibold border border-sf-border'
-                      : 'text-sf-muted hover:text-white hover:bg-sf-hover/60'
+                      ? 'bg-[#0F172A] text-white border-2 border-[#00F59B] shadow-[3px_3px_0px_#00F59B] translate-x-[-1px]'
+                      : 'text-slate-300 hover:text-white hover:bg-[#1E293B]/70'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 truncate">
-                    <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-blue-400' : 'text-sf-dim'}`} />
+                    <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-[#00F59B]' : 'text-slate-400'}`} />
                     <span className="truncate">{item.label}</span>
                   </div>
 
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1.5">
                     {item.badge && (
-                      <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono ${
-                        item.highlight ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30' : 'bg-sf-bg text-sf-dim border border-sf-border'
+                      <span className={`text-[9px] font-black px-1.5 py-0.5 rounded border ${
+                        item.highlight
+                          ? 'bg-[#00F59B] text-black border-black shadow-[1px_1px_0px_#FFF]'
+                          : 'bg-[#1E293B] text-slate-300 border-slate-600'
                       }`}>
                         {item.badge}
                       </span>
                     )}
                     {item.count !== undefined && item.count > 0 && (
-                      <span className="text-[10px] px-1.5 py-0.2 bg-rose-500/20 text-rose-400 rounded-full font-semibold">
+                      <span className="text-[10px] font-black px-1.5 py-0.2 bg-[#F43F5E] text-white rounded border border-black shadow-[1px_1px_0px_#000]">
                         {item.count}
                       </span>
                     )}
@@ -181,14 +178,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
         ))}
       </div>
 
-      {/* Quick Status Footer */}
-      <div className="p-3 border-t border-sf-border bg-sf-bg/50">
-        <div className="flex items-center justify-between text-[11px] text-sf-muted">
+      {/* Simple Status Footer */}
+      <div className="p-3 border-t-2 border-[#1E293B] bg-[#090D16]">
+        <div className="flex items-center justify-between text-[11px] font-semibold text-slate-300">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-subtle"></span>
-            <span>Swarm Autonomous</span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#00F59B] border border-black"></span>
+            <span>AI Ready • Connected</span>
           </div>
-          <span className="font-mono text-sf-dim">v1.0</span>
+          <span className="text-[10px] font-mono text-[#00F59B] font-bold">LIVE</span>
         </div>
       </div>
     </aside>

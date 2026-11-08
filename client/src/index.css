@@ -5,36 +5,171 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --background: #090D16;
+    --foreground: #F8FAFC;
+    --card: #0F172A;
+    --accent: #00F59B;
+    --accent-sky: #38BDF8;
+    --accent-amber: #F59E0B;
   }
+
   body {
-    background-color: #090A0D;
-    color: #F1F3F5;
+    background-color: #090D16;
+    color: #F8FAFC;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
   }
 }
 
-/* Custom subtle scrollbars */
+/* Custom scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D0F14;
+  background: #090D16;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232833;
-  border-radius: 3px;
+  background: #1E293B;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #333948;
+  background: #00F59B;
 }
 
-/* Restrained animations */
-@keyframes pulseSubtle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
-}
-.animate-pulse-subtle {
-  animation: pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* ==========================================================
+   NEO-BRUTALIST CORE UTILITIES (Bold borders & hard shadows)
+   ========================================================== */
+.brutal-card {
+  background: #0F172A;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 4px 4px 0px #00F59B;
+  border-radius: 12px;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.brutal-card:hover {
+  border-color: #00F59B;
+  box-shadow: 6px 6px 0px #00F59B;
+  transform: translate(-1px, -1px);
+}
+
+.brutal-card-sky {
+  background: #0F172A;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 4px 4px 0px #38BDF8;
+  border-radius: 12px;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-card-sky:hover {
+  border-color: #38BDF8;
+  box-shadow: 6px 6px 0px #38BDF8;
+  transform: translate(-1px, -1px);
+}
+
+.brutal-card-amber {
+  background: #0F172A;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 4px 4px 0px #F59E0B;
+  border-radius: 12px;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-card-amber:hover {
+  border-color: #F59E0B;
+  box-shadow: 6px 6px 0px #F59E0B;
+  transform: translate(-1px, -1px);
+}
+
+.brutal-card-dark {
+  background: #0B1120;
+  border: 2px solid #1E293B;
+  box-shadow: 4px 4px 0px #1E293B;
+  border-radius: 12px;
+}
+
+/* Neo-Brutalist Buttons */
+.brutal-btn-green {
+  background: #00F59B;
+  color: #050D18;
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0px #FFFFFF;
+  font-weight: 800;
+  border-radius: 10px;
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-btn-green:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #FFFFFF;
+}
+
+.brutal-btn-green:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #FFFFFF;
+}
+
+.brutal-btn-sky {
+  background: #38BDF8;
+  color: #050D18;
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0px #FFFFFF;
+  font-weight: 800;
+  border-radius: 10px;
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-btn-sky:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #FFFFFF;
+}
+
+.brutal-btn-sky:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #FFFFFF;
+}
+
+.brutal-btn-dark {
+  background: #1E293B;
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 3px 3px 0px #00F59B;
+  font-weight: 700;
+  border-radius: 10px;
+  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-btn-dark:hover {
+  border-color: #00F59B;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #00F59B;
+}
+
+.brutal-btn-dark:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #00F59B;
+}
+
+.brutal-badge {
+  border: 1.5px solid currentColor;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+}
+
+.brutal-input {
+  background: #0B1120;
+  border: 2px solid #1E293B;
+  color: #FFFFFF;
+  border-radius: 8px;
+  transition: border-color 0.15s ease;
+}
+
+.brutal-input:focus {
+  outline: none;
+  border-color: #00F59B;
+  box-shadow: 2px 2px 0px #00F59B;
+}

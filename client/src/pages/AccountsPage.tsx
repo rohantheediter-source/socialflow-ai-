@@ -10,7 +10,8 @@ import {
   Users,
   Eye,
   Flame,
-  CheckCircle2
+  CheckCircle2,
+  Zap
 } from 'lucide-react';
 import { PlatformBadge } from '../components/PlatformBadge';
 import { ApiClient } from '../api/client';
@@ -75,60 +76,38 @@ export const AccountsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">Connected Social Accounts</h2>
-          <p className="text-xs text-sf-muted mt-0.5">
-            Manage your official OAuth 2.0 social integrations and platform credentials across channels.
+          <h2 className="text-2xl font-black tracking-tight text-white">My Social Channels</h2>
+          <p className="text-xs text-slate-300 font-medium mt-0.5">
+            Connect your accounts once. When you click publish, SocialFlow broadcasts your video automatically.
           </p>
         </div>
 
         <button
           onClick={() => setShowConnectModal(true)}
-          className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm self-start"
+          className="px-4 py-2.5 bg-[#00F59B] text-black font-black rounded-xl text-xs flex items-center gap-1.5 border-2 border-black shadow-[3px_3px_0px_#FFFFFF] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all self-start"
         >
           <Plus className="w-4 h-4" />
-          <span>Connect Social Channel</span>
+          <span>Connect New Account</span>
         </button>
       </div>
 
-      {/* Official Credentials Status Inspector Banner */}
-      <div className="bg-sf-surface border border-sf-border rounded-lg p-4">
-        <div className="flex items-center gap-2 mb-2 text-xs font-semibold text-white">
-          <ShieldCheck className="w-4 h-4 text-blue-400" />
-          <span>OAuth 2.0 & API Key Gateway Configuration</span>
+      {/* Security Banner */}
+      <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-4 shadow-[4px_4px_0px_#38BDF8] flex items-center justify-between flex-wrap gap-3">
+        <div className="flex items-center gap-2.5 text-xs font-bold text-white">
+          <ShieldCheck className="w-5 h-5 text-[#38BDF8]" />
+          <span>Official OAuth 2.0 Direct Integration (Instagram, YouTube, LinkedIn, X, Facebook)</span>
         </div>
-        <p className="text-[11px] text-sf-dim mb-3">
-          SocialFlow AI communicates with official platform APIs. Configure API keys in Settings or .env for live production dispatch.
-        </p>
-
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          {['meta', 'youtube', 'linkedin', 'twitter'].map((srv) => {
-            const status = serviceStatus[srv];
-            const isConfigured = status?.configured;
-
-            return (
-              <div
-                key={srv}
-                className="p-2.5 rounded bg-sf-subtle border border-sf-border text-xs flex flex-col justify-between"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-semibold text-white capitalize">{srv === 'twitter' ? 'X (Twitter)' : srv}</span>
-                  <span className={`w-2 h-2 rounded-full ${isConfigured ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
-                </div>
-                <span className="text-[10px] text-sf-dim mt-2 truncate">
-                  {isConfigured ? 'API Credentials Verified' : 'Dev Sandbox / Unconfigured'}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+        <span className="text-[10px] font-black px-2.5 py-1 rounded bg-[#38BDF8] text-black border border-black shadow-[1px_1px_0px_#FFF]">
+          BANK-LEVEL SECURITY
+        </span>
       </div>
 
       {/* Connected Accounts Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {accounts.map((acc) => (
           <div
             key={acc.id}
-            className="bg-sf-surface border border-sf-border rounded-lg p-5 flex flex-col justify-between hover:border-sf-border/80 transition-colors"
+            className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-5 shadow-[4px_4px_0px_#00F59B] flex flex-col justify-between hover:translate-x-[-1px] hover:translate-y-[-1px] transition-all"
           >
             <div>
               {/* Account Top Row */}
@@ -137,11 +116,11 @@ export const AccountsPage: React.FC = () => {
                   <img
                     src={acc.avatarUrl || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=120'}
                     alt={acc.displayName}
-                    className="w-10 h-10 rounded-full object-cover border border-sf-border"
+                    className="w-11 h-11 rounded-xl object-cover border-2 border-black shadow-[2px_2px_0px_#FFF]"
                   />
                   <div>
-                    <h4 className="text-sm font-semibold text-white leading-tight">{acc.displayName}</h4>
-                    <span className="text-xs text-sf-muted font-mono">{acc.handle}</span>
+                    <h4 className="text-sm font-black text-white leading-tight">{acc.displayName}</h4>
+                    <span className="text-xs text-slate-400 font-mono font-semibold">{acc.handle}</span>
                   </div>
                 </div>
 
@@ -149,46 +128,43 @@ export const AccountsPage: React.FC = () => {
               </div>
 
               {/* Account Stats */}
-              <div className="grid grid-cols-3 gap-2 py-3 border-y border-sf-border my-3 text-center">
+              <div className="grid grid-cols-3 gap-2 py-3 border-y-2 border-[#1E293B] my-3 text-center bg-[#141E34] rounded-xl">
                 <div>
-                  <span className="text-xs text-sf-dim block">Followers</span>
-                  <span className="text-sm font-bold text-white">{acc.followerCount.toLocaleString()}</span>
+                  <span className="text-[10px] text-slate-400 block font-bold uppercase">Followers</span>
+                  <span className="text-sm font-black text-white">{acc.followerCount.toLocaleString()}</span>
                 </div>
                 <div>
-                  <span className="text-xs text-sf-dim block">30d Reach</span>
-                  <span className="text-sm font-bold text-white">{(acc.reach30d / 1000).toFixed(0)}k</span>
+                  <span className="text-[10px] text-slate-400 block font-bold uppercase">30d Reach</span>
+                  <span className="text-sm font-black text-white">{(acc.reach30d / 1000).toFixed(0)}k</span>
                 </div>
                 <div>
-                  <span className="text-xs text-sf-dim block">Engagement</span>
-                  <span className="text-sm font-bold text-emerald-400 font-mono">{acc.engagementRate}%</span>
+                  <span className="text-[10px] text-slate-400 block font-bold uppercase">Engagement</span>
+                  <span className="text-sm font-black text-[#00F59B] font-mono">{acc.engagementRate}%</span>
                 </div>
               </div>
 
-              {/* Scopes & Status */}
-              <div className="text-[11px] text-sf-dim space-y-1">
+              {/* Status */}
+              <div className="text-xs text-slate-300 font-medium space-y-1.5 pt-1">
                 <div className="flex items-center justify-between">
-                  <span>Connection:</span>
-                  <span className="text-emerald-400 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    Official OAuth 2.0
+                  <span>Status:</span>
+                  <span className="text-[#00F59B] flex items-center gap-1 font-bold">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Connected & Ready
                   </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Last Synced:</span>
-                  <span>{new Date(acc.lastSyncedAt).toLocaleDateString()}</span>
                 </div>
               </div>
             </div>
 
             {/* Actions */}
-            <div className="mt-4 pt-3 border-t border-sf-border flex items-center justify-between">
-              <span className="text-[10px] font-mono text-sf-dim">ID: {acc.id}</span>
+            <div className="mt-4 pt-3 border-t-2 border-[#1E293B] flex items-center justify-between">
+              <span className="text-[10px] font-mono text-slate-500">Channel ID: {acc.id.slice(0, 10)}</span>
               <button
                 onClick={() => handleDisconnect(acc.id, acc.handle)}
-                className="p-1.5 rounded hover:bg-rose-500/10 text-sf-dim hover:text-rose-400 transition-colors"
+                className="px-2 py-1 rounded bg-[#F43F5E]/20 text-[#F43F5E] hover:bg-[#F43F5E] hover:text-white border border-[#F43F5E] text-xs font-bold transition-all flex items-center gap-1"
                 title="Disconnect Account"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Disconnect</span>
               </button>
             </div>
           </div>
@@ -197,13 +173,13 @@ export const AccountsPage: React.FC = () => {
 
       {/* Connect Account Modal */}
       {showConnectModal && (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-          <div className="bg-sf-surface border border-sf-border rounded-lg max-w-md w-full p-6 space-y-4">
-            <div className="flex items-center justify-between border-b border-sf-border pb-3">
-              <h3 className="text-sm font-semibold text-white">Connect New Social Channel</h3>
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <div className="bg-[#0F172A] border-2 border-[#00F59B] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-[6px_6px_0px_#00F59B]">
+            <div className="flex items-center justify-between border-b-2 border-[#1E293B] pb-3">
+              <h3 className="text-sm font-black text-white uppercase tracking-wider">Connect Social Channel</h3>
               <button
                 onClick={() => setShowConnectModal(false)}
-                className="text-sf-dim hover:text-white text-xs"
+                className="text-slate-400 hover:text-white font-bold text-sm"
               >
                 ✕
               </button>
@@ -211,62 +187,62 @@ export const AccountsPage: React.FC = () => {
 
             <form onSubmit={handleConnect} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-sf-muted mb-1.5">Social Platform</label>
+                <label className="block text-xs font-extrabold text-white mb-2">1. Choose Platform</label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {(['instagram', 'youtube', 'linkedin', 'x', 'facebook'] as SocialPlatform[]).map((p) => (
                     <button
                       key={p}
                       type="button"
                       onClick={() => setSelectedPlatform(p)}
-                      className={`p-2 rounded text-xs border text-left flex items-center gap-1.5 ${
+                      className={`p-2.5 rounded-xl border-2 text-left flex items-center gap-2 transition-all ${
                         selectedPlatform === p
-                          ? 'bg-sf-subtle border-blue-500 text-white font-semibold'
-                          : 'border-sf-border text-sf-muted hover:bg-sf-hover'
+                          ? 'bg-[#141E34] border-[#00F59B] text-white shadow-[2px_2px_0px_#00F59B] font-extrabold'
+                          : 'border-[#1E293B] text-slate-400 hover:bg-[#1E293B]'
                       }`}
                     >
                       <PlatformBadge platform={p} showLabel={false} size="sm" />
-                      <span className="capitalize">{p === 'x' ? 'X (Twitter)' : p}</span>
+                      <span className="capitalize text-xs">{p === 'x' ? 'X (Twitter)' : p}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-sf-muted mb-1">Account Handle</label>
+                <label className="block text-xs font-extrabold text-white mb-1">2. Account Handle</label>
                 <input
                   type="text"
                   required
                   value={handleInput}
                   onChange={(e) => setHandleInput(e.target.value)}
-                  placeholder="@yourchannel or company/brand"
-                  className="w-full bg-sf-bg border border-sf-border rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+                  placeholder="@yourbrand"
+                  className="w-full bg-[#0B1120] border-2 border-[#1E293B] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#00F59B] font-semibold"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-sf-muted mb-1">Display Name (Optional)</label>
+                <label className="block text-xs font-extrabold text-white mb-1">3. Display Name (Optional)</label>
                 <input
                   type="text"
                   value={displayNameInput}
                   onChange={(e) => setDisplayNameInput(e.target.value)}
-                  placeholder="e.g. SocialFlow HQ"
-                  className="w-full bg-sf-bg border border-sf-border rounded px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+                  placeholder="e.g. My Awesome Channel"
+                  className="w-full bg-[#0B1120] border-2 border-[#1E293B] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#00F59B] font-semibold"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-sf-border">
+              <div className="flex justify-end gap-2 pt-3 border-t-2 border-[#1E293B]">
                 <button
                   type="button"
                   onClick={() => setShowConnectModal(false)}
-                  className="px-3 py-1.5 rounded text-xs text-sf-muted hover:text-white"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-semibold"
+                  className="px-5 py-2 bg-[#00F59B] text-black font-black rounded-xl text-xs border border-black shadow-[2px_2px_0px_#FFF] hover:translate-x-[-1px] active:translate-x-[1px] transition-all"
                 >
-                  Authorize & Connect
+                  Connect Channel
                 </button>
               </div>
             </form>
@@ -276,4 +252,3 @@ export const AccountsPage: React.FC = () => {
     </div>
   );
 };
-

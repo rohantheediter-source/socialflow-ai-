@@ -7,10 +7,9 @@ import {
   TrendingUp,
   CheckCircle2,
   RefreshCw,
-  Film,
-  Hash,
-  Clock,
-  Target
+  Target,
+  Zap,
+  HelpCircle
 } from 'lucide-react';
 import { ApiClient } from '../api/client';
 import { GrowthInsight } from '../types';
@@ -54,38 +53,37 @@ export const InsightsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">AI Growth Insights & Diagnostics</h2>
-          <p className="text-xs text-sf-muted mt-0.5">
-            Personalized algorithmic analysis explaining reach fluctuations, format fatigue, and actionable fixes.
+          <h2 className="text-2xl font-black tracking-tight text-white">AI Growth Tips & Secrets</h2>
+          <p className="text-xs text-slate-300 font-medium mt-0.5">
+            Clear, honest analysis of your account. Understand why views change and what simple tweaks will double your reach.
           </p>
         </div>
 
         <button
           onClick={handleRunAudit}
           disabled={isAuditing}
-          className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm self-start"
+          className="px-4 py-2.5 bg-[#00F59B] text-black font-black rounded-xl text-xs flex items-center gap-2 border-2 border-black shadow-[3px_3px_0px_#FFFFFF] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] transition-all self-start"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${isAuditing ? 'animate-spin' : ''}`} />
-          <span>{isAuditing ? 'Auditing Channels...' : 'Run Live AI Audit'}</span>
+          <RefreshCw className={`w-4 h-4 ${isAuditing ? 'animate-spin' : ''}`} />
+          <span>{isAuditing ? 'Analyzing Your Accounts...' : 'Refresh AI Tips'}</span>
         </button>
       </div>
 
-      {/* Categorized Filter Chips */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      {/* Filter Chips */}
+      <div className="flex flex-wrap items-center gap-2">
         {[
-          { id: 'all', label: 'All Diagnoses' },
-          { id: 'reach_decline', label: 'Why Reach Is Decreasing' },
-          { id: 'best_performing', label: 'Top Performing Content' },
-          { id: 'series_growth', label: 'Growing Animation Series' },
-          { id: 'mistakes', label: 'Account Mistakes & Traps' }
+          { id: 'all', label: 'All Growth Tips' },
+          { id: 'reach_decline', label: 'Why Views Drop' },
+          { id: 'best_performing', label: 'What Works Best' },
+          { id: 'mistakes', label: 'Mistakes to Fix' }
         ].map((cat) => (
           <button
             key={cat.id}
             onClick={() => setActiveCategory(cat.id)}
-            className={`px-3 py-1.5 rounded-md text-xs transition-colors border ${
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border-2 ${
               activeCategory === cat.id
-                ? 'bg-sf-subtle border-blue-500/50 text-white font-medium'
-                : 'border-sf-border text-sf-muted hover:bg-sf-hover/60 hover:text-white'
+                ? 'bg-[#00F59B] text-black border-black shadow-[2px_2px_0px_#FFF]'
+                : 'bg-[#0F172A] border-[#1E293B] text-slate-300 hover:border-slate-500'
             }`}
           >
             {cat.label}
@@ -94,72 +92,75 @@ export const InsightsPage: React.FC = () => {
       </div>
 
       {/* Insights Cards List */}
-      <div className="space-y-4">
+      <div className="space-y-5">
         {filteredInsights.map((ins) => (
           <div
             key={ins.id}
-            className="bg-sf-surface border border-sf-border rounded-lg p-5 space-y-4 hover:border-sf-border/90 transition-colors"
+            className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-6 space-y-4 shadow-[4px_4px_0px_#1E293B] hover:shadow-[4px_4px_0px_#00F59B] hover:border-[#00F59B] transition-all"
           >
             {/* Insight Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sf-border pb-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#1E293B] pb-3">
               <div className="flex items-center gap-2">
                 <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded font-semibold uppercase ${
+                  className={`text-[10px] font-black px-2.5 py-0.5 rounded border border-black uppercase ${
                     ins.impactLevel === 'critical'
-                      ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                      ? 'bg-[#F43F5E] text-white shadow-[1px_1px_0px_#000]'
                       : ins.impactLevel === 'high'
-                      ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
-                      : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+                      ? 'bg-[#F59E0B] text-black shadow-[1px_1px_0px_#FFF]'
+                      : 'bg-[#38BDF8] text-black shadow-[1px_1px_0px_#FFF]'
                   }`}
                 >
-                  {ins.impactLevel} Impact
+                  {ins.impactLevel === 'critical' ? 'Urgent Fix' : ins.impactLevel === 'high' ? 'High Opportunity' : 'Recommendation'}
                 </span>
-                <span className="text-xs text-sf-dim font-mono">
-                  Category: {ins.category.replace('_', ' ')}
+                <span className="text-xs text-slate-400 font-bold">
+                  {ins.category.replace('_', ' ').toUpperCase()}
                 </span>
               </div>
-              <span className="text-xs text-sf-dim">
+              <span className="text-xs text-slate-400 font-medium">
                 {new Date(ins.createdAt).toLocaleDateString()}
               </span>
             </div>
 
             {/* Title & Problem */}
             <div>
-              <h3 className="text-base font-semibold text-white">{ins.title}</h3>
-              <p className="text-xs text-rose-300/90 mt-1 font-medium bg-rose-500/10 border border-rose-500/20 p-2.5 rounded">
-                ⚠️ Problem Detected: {ins.problemDetected}
-              </p>
+              <h3 className="text-lg font-black text-white">{ins.title}</h3>
+              <div className="mt-2 p-3 bg-[#F43F5E]/15 border-2 border-[#F43F5E]/30 rounded-xl text-xs text-[#F43F5E] font-bold flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                <span>What's happening: {ins.problemDetected}</span>
+              </div>
             </div>
 
-            {/* Explanation & Evidence */}
+            {/* Simple Explanation */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="bg-sf-subtle border border-sf-border rounded-lg p-3">
-                <span className="text-sf-dim font-semibold block mb-1">Analytical Evidence:</span>
-                <p className="text-sf-muted leading-relaxed">{ins.evidence}</p>
+              <div className="bg-[#141E34] border-2 border-[#1E293B] rounded-xl p-4">
+                <span className="text-slate-400 font-extrabold uppercase text-[10px] block mb-1">What the data shows:</span>
+                <p className="text-slate-200 font-medium leading-relaxed">{ins.evidence}</p>
               </div>
 
-              <div className="bg-sf-subtle border border-sf-border rounded-lg p-3">
-                <span className="text-sf-dim font-semibold block mb-1">Algorithmic Explanation:</span>
-                <p className="text-sf-muted leading-relaxed">{ins.explanation}</p>
+              <div className="bg-[#141E34] border-2 border-[#1E293B] rounded-xl p-4">
+                <span className="text-slate-400 font-extrabold uppercase text-[10px] block mb-1">Why this happens:</span>
+                <p className="text-slate-200 font-medium leading-relaxed">{ins.explanation}</p>
               </div>
             </div>
 
-            {/* Actionable Solution & Steps */}
-            <div className="bg-sf-bg border border-sf-border rounded-lg p-3.5 space-y-2">
-              <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
-                <Target className="w-3.5 h-3.5" />
-                Recommended Solution:
+            {/* What to do next - Non-Tech Action Steps */}
+            <div className="bg-[#0B1120] border-2 border-[#00F59B] rounded-xl p-4 space-y-2.5 shadow-[3px_3px_0px_#00F59B]">
+              <span className="text-xs font-black text-[#00F59B] flex items-center gap-1.5 uppercase tracking-wider">
+                <Target className="w-4 h-4" />
+                Simple Solution:
               </span>
-              <p className="text-xs text-white leading-relaxed">{ins.recommendedSolution}</p>
+              <p className="text-xs text-white font-bold leading-relaxed">{ins.recommendedSolution}</p>
 
-              <div className="pt-2 border-t border-sf-border/60">
-                <span className="text-[11px] font-semibold text-sf-dim uppercase tracking-wider block mb-1.5">
-                  Actionable Steps to Execute:
+              <div className="pt-2 border-t border-white/10">
+                <span className="text-[10px] font-black text-slate-400 uppercase tracking-wider block mb-1.5">
+                  Checklist: Do these 3 things
                 </span>
-                <ul className="space-y-1">
+                <ul className="space-y-1.5">
                   {ins.actionableSteps.map((step, idx) => (
-                    <li key={idx} className="text-xs text-sf-muted flex items-start gap-2">
-                      <span className="text-emerald-400 font-bold">•</span>
+                    <li key={idx} className="text-xs text-slate-200 font-medium flex items-start gap-2">
+                      <span className="w-4 h-4 rounded-full bg-[#00F59B] text-black font-black text-[10px] flex items-center justify-center flex-shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
                       <span>{step}</span>
                     </li>
                   ))}
@@ -172,4 +173,3 @@ export const InsightsPage: React.FC = () => {
     </div>
   );
 };
-
