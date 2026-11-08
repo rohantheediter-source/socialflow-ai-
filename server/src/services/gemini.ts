@@ -322,3 +322,4 @@ Return ONLY valid JSON:
 }
 
 export const geminiService = new GeminiService();
+

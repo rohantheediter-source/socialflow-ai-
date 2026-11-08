@@ -138,3 +138,4 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onSelectPa
     </div>
   );
 };
+

@@ -43,3 +43,4 @@ export function requireAuth(req: AuthenticatedRequest, res: Response, next: Next
     return res.status(401).json({ error: err.message || 'Invalid or expired token' });
   }
 }
+

@@ -84,3 +84,4 @@ export class ApiClient {
   public static getNotifications = () => this.request('/notifications');
   public static markNotificationRead = (id: string) => this.request(`/notifications/${id}/read`, { method: 'PUT' });
 }
+

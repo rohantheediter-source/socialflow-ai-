@@ -199,3 +199,4 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
     </div>
   );
 };
+

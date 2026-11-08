@@ -18,6 +18,23 @@
       "targetAudience": "Content Creators, SaaS Founders, Digital Marketers, Video Producers",
       "createdAt": "2026-09-09T07:48:22.633Z",
       "updatedAt": "2026-11-08T07:48:22.634Z"
+    },
+    {
+      "id": "ws-ef8b3a5a",
+      "name": "Priya's Media Network",
+      "slug": "priya-s-media-network",
+      "ownerId": "0db56fd5-304b-4581-95ba-05009b938fe4",
+      "industry": "Technology & Content Creation",
+      "brandVoice": "Authoritative, engaging, concise",
+      "primaryColor": "#3B82F6",
+      "defaultHashtags": [
+        "#SocialFlowAI",
+        "#AITools",
+        "#TechContent"
+      ],
+      "targetAudience": "Content creators, founders, growth marketers",
+      "createdAt": "2026-11-08T08:06:26.136Z",
+      "updatedAt": "2026-11-08T08:06:26.136Z"
     }
   ],
   "users": [
@@ -31,6 +48,17 @@
       "role": "owner",
       "createdAt": "2026-09-09T07:48:22.634Z",
       "updatedAt": "2026-11-08T07:48:22.634Z"
+    },
+    {
+      "id": "0db56fd5-304b-4581-95ba-05009b938fe4",
+      "workspaceId": "ws-ef8b3a5a",
+      "email": "producer_1794125181@socialflow.ai",
+      "passwordHash": "$2b$10$S4eRDf.1ip2z5IT1yw4XZ.UKMf7Pj8QO69ThN5fG2z9uIc49ppTrG",
+      "fullName": "Priya Sharma",
+      "role": "owner",
+      "avatarUrl": "https://api.dicebear.com/7.x/shapes/svg?seed=Priya%20Sharma",
+      "createdAt": "2026-11-08T08:06:26.141Z",
+      "updatedAt": "2026-11-08T08:06:26.141Z"
     }
   ],
   "socialAccounts": [
@@ -1593,6 +1621,17 @@
       "currentPeriodEnd": "2026-12-02T07:48:22.634Z",
       "aiGenerationsLimit": 500,
       "aiGenerationsUsed": 84,
+      "connectedAccountsLimit": 10
+    },
+    {
+      "id": "sub-de5e69ab",
+      "workspaceId": "ws-ef8b3a5a",
+      "planId": "pro",
+      "status": "active",
+      "billingInterval": "monthly",
+      "currentPeriodEnd": "2026-12-08T08:06:26.143Z",
+      "aiGenerationsLimit": 500,
+      "aiGenerationsUsed": 0,
       "connectedAccountsLimit": 10
     }
   ]

@@ -138,3 +138,4 @@ router.post('/upgrade', requireAuth, (req: AuthenticatedRequest, res: Response) 
 });
 
 export default router;
+

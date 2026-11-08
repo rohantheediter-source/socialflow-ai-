@@ -238,3 +238,4 @@ export interface ServiceStatus {
   configured: boolean;
   notes?: string;
 }
+

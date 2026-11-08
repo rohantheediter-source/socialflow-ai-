@@ -32,3 +32,4 @@ router.put('/', requireAuth, (req: AuthenticatedRequest, res: Response) => {
 });
 
 export default router;
+

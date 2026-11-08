@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User, Workspace } from '../types';
 import { ApiClient } from '../api/client';
+import { supabase } from '../lib/supabase';
 
 interface AuthContextType {
   user: User | null;
@@ -26,8 +27,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setWorkspace(data.workspace);
     } catch (err) {
       console.warn('Auth session expired or unauthenticated:', err);
-      // Auto login to default demo workspace in dev mode if empty
       localStorage.removeItem('socialflow_token');
+      localStorage.removeItem('supabase_token');
     } finally {
       setLoading(false);
     }
@@ -35,11 +36,27 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     refreshProfile();
+
+    // Supabase Auth listener
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (session) {
+        localStorage.setItem('supabase_token', session.access_token);
+      } else if (event === 'SIGNED_OUT') {
+        localStorage.removeItem('supabase_token');
+      }
+    });
+
+    return () => {
+      authListener.subscription.unsubscribe();
+    };
   }, []);
 
   const login = async (email: string, pass: string) => {
     const res = await ApiClient.login({ email, password: pass });
     localStorage.setItem('socialflow_token', res.token);
+    if (res.supabaseToken) {
+      localStorage.setItem('supabase_token', res.supabaseToken);
+    }
     setUser(res.user);
     setWorkspace(res.workspace);
   };
@@ -47,12 +64,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const register = async (email: string, pass: string, name: string, wsName?: string) => {
     const res = await ApiClient.register({ email, password: pass, fullName: name, workspaceName: wsName });
     localStorage.setItem('socialflow_token', res.token);
+    if (res.supabaseToken) {
+      localStorage.setItem('supabase_token', res.supabaseToken);
+    }
     setUser(res.user);
     setWorkspace(res.workspace);
   };
 
-  const logout = () => {
+  const logout = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch (err) {
+      // Ignore
+    }
     localStorage.removeItem('socialflow_token');
+    localStorage.removeItem('supabase_token');
     setUser(null);
     setWorkspace(null);
   };

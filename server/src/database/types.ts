@@ -255,3 +255,4 @@ export interface Subscription {
   aiGenerationsUsed: number;
   connectedAccountsLimit: number;
 }
+

@@ -107,3 +107,4 @@ Default pre-filled demo login:
 - **Strict Tenant Isolation**: Workspaces and data access are isolated per account with Row-Level Security rules.
 - **No Guaranteed Virality**: Research outputs detect audience interest signals without making false virality claims.
 - **Human Approval Gate**: Post orchestrator defaults to pausing before publishing until verified by an operator.
+

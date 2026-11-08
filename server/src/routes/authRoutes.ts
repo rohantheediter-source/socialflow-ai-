@@ -63,3 +63,4 @@ router.get('/me', requireAuth, (req: AuthenticatedRequest, res: Response) => {
 });
 
 export default router;
+

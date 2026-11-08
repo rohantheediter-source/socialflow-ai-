@@ -16,3 +16,4 @@ router.put('/:id/read', requireAuth, (req: AuthenticatedRequest, res: Response) 
 });
 
 export default router;
+

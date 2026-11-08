@@ -71,3 +71,4 @@ export const PlatformBadge: React.FC<PlatformBadgeProps> = ({ platform, showLabe
     </span>
   );
 };
+

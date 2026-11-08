@@ -46,3 +46,4 @@ router.post('/dispatch', requireAuth, async (req: AuthenticatedRequest, res: Res
 });
 
 export default router;
+

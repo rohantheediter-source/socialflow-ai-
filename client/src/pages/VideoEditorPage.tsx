@@ -237,3 +237,4 @@ export const VideoEditorPage: React.FC = () => {
     </div>
   );
 };
+

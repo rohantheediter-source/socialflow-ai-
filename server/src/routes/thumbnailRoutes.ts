@@ -43,3 +43,4 @@ router.post('/generate', requireAuth, (req: AuthenticatedRequest, res: Response)
 });
 
 export default router;
+

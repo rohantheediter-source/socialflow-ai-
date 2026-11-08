@@ -262,3 +262,4 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
     </div>
   );
 };
+

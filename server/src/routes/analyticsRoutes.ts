@@ -90,3 +90,4 @@ router.post('/diagnose', requireAuth, async (req: AuthenticatedRequest, res: Res
 });
 
 export default router;
+
