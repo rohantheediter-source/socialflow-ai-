@@ -5,15 +5,12 @@ import {
   Flame,
   TrendingUp,
   Sparkles,
-  Play,
-  ArrowRight,
   Clock,
   CheckCircle2,
   Calendar,
   Zap,
   Film,
-  PlusCircle,
-  Share2
+  PlusCircle
 } from 'lucide-react';
 import { MetricCard } from '../components/MetricCard';
 import { PlatformBadge } from '../components/PlatformBadge';
@@ -33,7 +30,6 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   const [metrics, setMetrics] = useState<any>(null);
   const [accounts, setAccounts] = useState<SocialAccount[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     loadData();
@@ -51,52 +47,51 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       setPosts(postsData.posts || []);
     } catch (err) {
       console.error('Error loading overview data:', err);
-    } finally {
-      setLoading(false);
     }
   };
 
   const scheduledPosts = posts.filter((p) => p.status === 'scheduled' || p.status === 'pending_approval');
-  const publishedPosts = posts.filter((p) => p.status === 'published');
 
   return (
     <div className="space-y-6">
-      {/* Neo-Brutalist Hero Banner - Super Easy for Non-Tech Users */}
-      <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-6 shadow-[5px_5px_0px_#00F59B] flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-        <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#00F59B] text-black font-extrabold text-[11px] border border-black shadow-[1px_1px_0px_#FFF]">
+      {/* High-End AI SaaS Hero Banner */}
+      <div className="bg-gradient-to-r from-[#1B283F] to-[#151F30] border border-[#1F2E47] rounded-2xl p-6 shadow-glass-card flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative overflow-hidden">
+        <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#477BFF]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div className="space-y-2 z-10">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#26D9E8]/20 to-[#477BFF]/20 border border-[#26D9E8]/40 text-[#26D9E8] font-bold text-[11px]">
             <Zap className="w-3.5 h-3.5 fill-current" />
             <span>AUTONOMOUS SOCIAL MANAGER</span>
           </div>
-          <h2 className="text-2xl font-black tracking-tight text-white">
-            Grow your audience without the grind.
+          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[#F5F7FF]">
+            Grow your audience with AI precision.
           </h2>
-          <p className="text-xs text-slate-300 font-medium max-w-xl">
-            One tap and AI handles everything: trending ideas, animation, voiceover, and automatic posting to your channels.
+          <p className="text-xs text-[#94A3B8] font-normal max-w-xl leading-relaxed">
+            Autonomous multi-agent swarms handle trending discovery, copy generation, 2D GPU video rendering, and scheduled publishing across your channels.
           </p>
         </div>
 
         {/* 1-Click Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 z-10">
           <button
             onClick={() => onRunAutonomousCommand("Create and publish today's Instagram animation")}
-            className="px-4 py-2.5 bg-[#00F59B] text-black font-black rounded-xl text-xs flex items-center gap-2 border-2 border-black shadow-[3px_3px_0px_#FFFFFF] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+            className="px-4 py-2.5 bg-gradient-to-r from-[#477BFF] to-[#9B6DFF] text-white font-bold rounded-xl text-xs flex items-center gap-2 shadow-glow-primary hover:brightness-110 active:scale-95 transition-all"
           >
             <Sparkles className="w-4 h-4 fill-current" />
-            <span>Make Today's Video</span>
+            <span>Generate Today's Content</span>
           </button>
 
           <button
             onClick={() => onSelectPage('calendar')}
-            className="px-4 py-2.5 bg-[#1E293B] hover:bg-[#283548] text-white font-extrabold rounded-xl text-xs flex items-center gap-2 border-2 border-white/20 shadow-[3px_3px_0px_#38BDF8] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] transition-all"
+            className="px-4 py-2.5 bg-[#151F30] hover:bg-[#1B283F] text-[#F5F7FF] font-semibold rounded-xl text-xs flex items-center gap-2 border border-[#1F2E47] hover:border-[#477BFF]/40 transition-all"
           >
-            <Calendar className="w-4 h-4 text-[#38BDF8]" />
-            <span>Open Calendar</span>
+            <Calendar className="w-4 h-4 text-[#26D9E8]" />
+            <span>Smart Calendar</span>
           </button>
         </div>
       </div>
 
-      {/* Primary KPI Grid (Brutalist Cards) */}
+      {/* Primary KPI Grid (Glass Cards) */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <MetricCard
           label="Total Impressions"
@@ -129,65 +124,65 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
         />
       </div>
 
-      {/* Quick Launchpad Tiles for Non-Tech Guy */}
-      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+      {/* Quick Launchpad Tiles */}
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3.5">
         <button
           onClick={() => onSelectPage('animation')}
-          className="p-4 rounded-xl bg-[#0F172A] border-2 border-[#1E293B] hover:border-[#00F59B] shadow-[3px_3px_0px_#1E293B] hover:shadow-[3px_3px_0px_#00F59B] text-left transition-all group"
+          className="p-4 rounded-2xl bg-gradient-to-b from-[#1B283F]/70 to-[#151F30]/70 border border-[#1F2E47] hover:border-[#477BFF]/50 shadow-card-subtle text-left transition-all group hover:-translate-y-0.5"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#00F59B]/20 text-[#00F59B] flex items-center justify-center font-bold mb-2.5 border border-[#00F59B]/40">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#477BFF]/20 to-[#9B6DFF]/20 text-[#26D9E8] flex items-center justify-center font-bold mb-2.5 border border-[#477BFF]/30">
             <Film className="w-5 h-5" />
           </div>
-          <h4 className="text-sm font-extrabold text-white group-hover:text-[#00F59B] transition-colors">
+          <h4 className="text-sm font-bold text-[#F5F7FF] group-hover:text-[#26D9E8] transition-colors">
             Video Maker
           </h4>
-          <p className="text-[11px] text-slate-400 font-medium mt-0.5">
-            Create 2D animated videos in 30 seconds.
+          <p className="text-[11px] text-[#94A3B8] font-normal mt-0.5">
+            2D animated GPU videos in seconds.
           </p>
         </button>
 
         <button
           onClick={() => onSelectPage('story')}
-          className="p-4 rounded-xl bg-[#0F172A] border-2 border-[#1E293B] hover:border-[#38BDF8] shadow-[3px_3px_0px_#1E293B] hover:shadow-[3px_3px_0px_#38BDF8] text-left transition-all group"
+          className="p-4 rounded-2xl bg-gradient-to-b from-[#1B283F]/70 to-[#151F30]/70 border border-[#1F2E47] hover:border-[#477BFF]/50 shadow-card-subtle text-left transition-all group hover:-translate-y-0.5"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center font-bold mb-2.5 border border-[#38BDF8]/40">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#477BFF]/20 to-[#9B6DFF]/20 text-[#477BFF] flex items-center justify-center font-bold mb-2.5 border border-[#477BFF]/30">
             <Sparkles className="w-5 h-5" />
           </div>
-          <h4 className="text-sm font-extrabold text-white group-hover:text-[#38BDF8] transition-colors">
+          <h4 className="text-sm font-bold text-[#F5F7FF] group-hover:text-[#477BFF] transition-colors">
             Script Writer
           </h4>
-          <p className="text-[11px] text-slate-400 font-medium mt-0.5">
-            Write viral hooks and storytelling scenes.
+          <p className="text-[11px] text-[#94A3B8] font-normal mt-0.5">
+            Hooks, storyboards & copy generation.
           </p>
         </button>
 
         <button
           onClick={() => onSelectPage('thumbnail')}
-          className="p-4 rounded-xl bg-[#0F172A] border-2 border-[#1E293B] hover:border-[#F59E0B] shadow-[3px_3px_0px_#1E293B] hover:shadow-[3px_3px_0px_#F59E0B] text-left transition-all group"
+          className="p-4 rounded-2xl bg-gradient-to-b from-[#1B283F]/70 to-[#151F30]/70 border border-[#1F2E47] hover:border-[#F59E0B]/50 shadow-card-subtle text-left transition-all group hover:-translate-y-0.5"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#F59E0B]/20 text-[#F59E0B] flex items-center justify-center font-bold mb-2.5 border border-[#F59E0B]/40">
+          <div className="w-9 h-9 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] flex items-center justify-center font-bold mb-2.5 border border-[#F59E0B]/30">
             <PlusCircle className="w-5 h-5" />
           </div>
-          <h4 className="text-sm font-extrabold text-white group-hover:text-[#F59E0B] transition-colors">
-            Thumbnail Designer
+          <h4 className="text-sm font-bold text-[#F5F7FF] group-hover:text-[#F59E0B] transition-colors">
+            Thumbnail Studio
           </h4>
-          <p className="text-[11px] text-slate-400 font-medium mt-0.5">
-            High-click YouTube & social covers.
+          <p className="text-[11px] text-[#94A3B8] font-normal mt-0.5">
+            High CTR YouTube & social covers.
           </p>
         </button>
 
         <button
           onClick={() => onSelectPage('insights')}
-          className="p-4 rounded-xl bg-[#0F172A] border-2 border-[#1E293B] hover:border-[#A855F7] shadow-[3px_3px_0px_#1E293B] hover:shadow-[3px_3px_0px_#A855F7] text-left transition-all group"
+          className="p-4 rounded-2xl bg-gradient-to-b from-[#1B283F]/70 to-[#151F30]/70 border border-[#1F2E47] hover:border-[#9B6DFF]/50 shadow-card-subtle text-left transition-all group hover:-translate-y-0.5"
         >
-          <div className="w-9 h-9 rounded-lg bg-[#A855F7]/20 text-[#A855F7] flex items-center justify-center font-bold mb-2.5 border border-[#A855F7]/40">
+          <div className="w-9 h-9 rounded-xl bg-[#9B6DFF]/15 text-[#9B6DFF] flex items-center justify-center font-bold mb-2.5 border border-[#9B6DFF]/30">
             <Zap className="w-5 h-5" />
           </div>
-          <h4 className="text-sm font-extrabold text-white group-hover:text-[#A855F7] transition-colors">
-            Growth Secrets
+          <h4 className="text-sm font-bold text-[#F5F7FF] group-hover:text-[#9B6DFF] transition-colors">
+            Growth AI Insights
           </h4>
-          <p className="text-[11px] text-slate-400 font-medium mt-0.5">
-            See why views change and what to fix.
+          <p className="text-[11px] text-[#94A3B8] font-normal mt-0.5">
+            Identify engagement bottlenecks.
           </p>
         </button>
       </div>
@@ -195,58 +190,87 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
       {/* Connected Channels & Upcoming Queue */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Connected Channels */}
-        <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-5 shadow-[4px_4px_0px_#1E293B] flex flex-col justify-between">
+        <div className="bg-gradient-to-b from-[#1B283F]/80 to-[#151F30]/80 border border-[#1F2E47] rounded-2xl p-5 shadow-glass-card flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between mb-3 border-b-2 border-[#1E293B] pb-3">
-              <h3 className="text-sm font-black text-white uppercase tracking-wider">My Social Channels</h3>
+            <div className="flex items-center justify-between mb-3 border-b border-[#1F2E47] pb-3">
+              <div className="flex items-center gap-2">
+                <h3 className="text-xs font-bold text-[#F5F7FF] uppercase tracking-wider">Connected Channels</h3>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#477BFF]/15 text-[#26D9E8] border border-[#477BFF]/30">
+                  {accounts.length}
+                </span>
+              </div>
               <button
                 onClick={() => onSelectPage('accounts')}
-                className="text-xs font-bold text-[#00F59B] hover:underline"
+                className="text-xs font-semibold text-[#26D9E8] hover:underline"
               >
-                Manage
+                Manage All
               </button>
             </div>
 
-            <div className="space-y-2.5">
-              {accounts.map((acc) => (
-                <div
-                  key={acc.id}
-                  className="p-3 rounded-xl bg-[#141E34] border-2 border-[#1E293B] flex items-center justify-between text-xs hover:border-[#00F59B] transition-all"
+            {accounts.length === 0 ? (
+              <div className="text-center py-6 space-y-2">
+                <p className="text-xs text-[#94A3B8]">No social channels connected yet.</p>
+                <button
+                  onClick={() => onSelectPage('accounts')}
+                  className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#477BFF] to-[#9B6DFF] text-white font-bold text-xs inline-flex items-center gap-1.5"
                 >
-                  <div className="flex items-center gap-2.5">
-                    <PlatformBadge platform={acc.platform} showLabel={false} size="sm" />
-                    <div>
-                      <span className="font-extrabold text-white block leading-tight">{acc.handle}</span>
-                      <span className="text-[11px] text-slate-400 font-medium">{acc.followerCount.toLocaleString()} followers</span>
+                  <PlusCircle className="w-3.5 h-3.5" />
+                  <span>Connect Channel</span>
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {accounts.map((acc) => (
+                  <div
+                    key={acc.id}
+                    className="p-3 rounded-xl bg-[#101827] border border-[#1F2E47] flex items-center justify-between text-xs hover:border-[#477BFF]/40 transition-all"
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <PlatformBadge platform={acc.platform} showLabel={false} size="sm" />
+                      <div>
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-bold text-[#F5F7FF] leading-tight">{acc.handle}</span>
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              acc.status === 'connected' ? 'bg-[#10B981]' : 'bg-[#F59E0B]'
+                            }`}
+                            title={acc.status === 'connected' ? 'Connected' : 'Needs Reconnect'}
+                          />
+                        </div>
+                        <span className="text-[11px] text-[#94A3B8] font-medium">{acc.followerCount.toLocaleString()} followers</span>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[11px] font-bold text-[#26D9E8] font-mono">{acc.engagementRate}%</span>
+                      <span className="text-[9px] text-[#64748B] block font-medium">Engagement</span>
                     </div>
                   </div>
-                  <div className="text-right">
-                    <span className="text-[11px] font-black text-[#00F59B] font-mono">{acc.engagementRate}%</span>
-                    <span className="text-[9px] text-slate-400 block font-semibold">Engagement</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="mt-4 pt-3 border-t-2 border-[#1E293B] flex items-center justify-between text-xs text-slate-400">
-            <span>OAuth 2.0 Security</span>
-            <span className="text-[#00F59B] font-bold">● Active & Synced</span>
+          <div className="mt-4 pt-3 border-t border-[#1F2E47] flex items-center justify-between text-xs text-[#94A3B8]">
+            <span>OAuth 2.0 Vault</span>
+            <span className="text-[#10B981] font-semibold flex items-center gap-1.5 text-[11px]">
+              <span className="w-2 h-2 rounded-full bg-[#10B981]"></span>
+              AES-256 Encrypted
+            </span>
           </div>
         </div>
 
         {/* Upcoming Posts Pipeline */}
-        <div className="lg:col-span-2 bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-5 shadow-[4px_4px_0px_#1E293B]">
-          <div className="flex items-center justify-between mb-4 border-b-2 border-[#1E293B] pb-3">
-            <div className="flex items-center gap-2">
-              <h3 className="text-sm font-black text-white uppercase tracking-wider">Upcoming Posts Ready to Go</h3>
-              <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#F59E0B] text-black border border-black shadow-[1px_1px_0px_#FFF]">
+        <div className="lg:col-span-2 bg-gradient-to-b from-[#1B283F]/80 to-[#151F30]/80 border border-[#1F2E47] rounded-2xl p-5 shadow-glass-card">
+          <div className="flex items-center justify-between mb-4 border-b border-[#1F2E47] pb-3">
+            <div className="flex items-center gap-2.5">
+              <h3 className="text-xs font-bold text-[#F5F7FF] uppercase tracking-wider">Upcoming Scheduled Content</h3>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30">
                 {scheduledPosts.length} QUEUED
               </span>
             </div>
             <button
               onClick={() => onSelectPage('scheduled')}
-              className="text-xs font-bold text-[#00F59B] hover:underline"
+              className="text-xs font-semibold text-[#26D9E8] hover:underline"
             >
               View Full Queue
             </button>
@@ -256,15 +280,15 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             {scheduledPosts.slice(0, 3).map((post) => (
               <div
                 key={post.id}
-                className="p-3.5 rounded-xl bg-[#141E34] border-2 border-[#1E293B] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:border-[#38BDF8] transition-all"
+                className="p-3.5 rounded-xl bg-[#101827] border border-[#1F2E47] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs hover:border-[#477BFF]/40 transition-all"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     {post.platforms.map((p) => (
                       <PlatformBadge key={p} platform={p} size="sm" />
                     ))}
-                    <span className="text-[11px] text-slate-400 font-semibold flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#38BDF8]" />
+                    <span className="text-[11px] text-[#64748B] font-medium flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5 text-[#26D9E8]" />
                       {new Date(post.scheduledFor || post.createdAt).toLocaleString([], {
                         month: 'short',
                         day: 'numeric',
@@ -273,19 +297,19 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                       })}
                     </span>
                   </div>
-                  <p className="font-extrabold text-white truncate max-w-md">{post.title || post.content}</p>
+                  <p className="font-bold text-[#F5F7FF] truncate max-w-md">{post.title || post.content}</p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   {post.status === 'pending_approval' ? (
                     <button
                       onClick={() => onSelectPage('scheduled')}
-                      className="px-3 py-1.5 bg-[#F59E0B] text-black font-extrabold rounded-lg text-xs border border-black shadow-[2px_2px_0px_#FFF] hover:translate-x-[-1px] active:translate-x-[1px] transition-all"
+                      className="px-3 py-1.5 bg-[#F59E0B] text-black font-bold rounded-lg text-xs shadow-md hover:brightness-105 active:scale-95 transition-all"
                     >
                       Approve Post
                     </button>
                   ) : (
-                    <span className="text-xs text-[#00F59B] flex items-center gap-1 font-bold">
+                    <span className="text-xs text-[#10B981] flex items-center gap-1 font-semibold">
                       <CheckCircle2 className="w-4 h-4" />
                       Auto-Scheduled
                     </span>

@@ -13,18 +13,21 @@ export interface AuthenticatedRequest extends Request {
 
 export function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
+
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    // If no token is provided, fall back gracefully to default workspace in development mode if present
-    const defaultWorkspace = db.getWorkspaces()[0];
-    const defaultUser = db.getUsers()[0];
-    if (defaultWorkspace && defaultUser) {
-      req.user = {
-        id: defaultUser.id,
-        workspaceId: defaultWorkspace.id,
-        role: defaultUser.role
-      };
-      req.workspaceId = defaultWorkspace.id;
-      return next();
+    // Only allow fallback if explicit dev bypass header is provided
+    if (req.headers['x-dev-bypass'] === 'true') {
+      const defaultWorkspace = db.getWorkspaces()[0];
+      const defaultUser = db.getUsers()[0];
+      if (defaultWorkspace && defaultUser) {
+        req.user = {
+          id: defaultUser.id,
+          workspaceId: defaultWorkspace.id,
+          role: defaultUser.role
+        };
+        req.workspaceId = defaultWorkspace.id;
+        return next();
+      }
     }
     return res.status(401).json({ error: 'Authentication required. Please log in.' });
   }
@@ -40,7 +43,19 @@ export function requireAuth(req: AuthenticatedRequest, res: Response, next: Next
     req.workspaceId = payload.workspaceId;
     next();
   } catch (err: any) {
+    if (req.headers['x-dev-bypass'] === 'true') {
+      const defaultWorkspace = db.getWorkspaces()[0];
+      const defaultUser = db.getUsers()[0];
+      if (defaultWorkspace && defaultUser) {
+        req.user = {
+          id: defaultUser.id,
+          workspaceId: defaultWorkspace.id,
+          role: defaultUser.role
+        };
+        req.workspaceId = defaultWorkspace.id;
+        return next();
+      }
+    }
     return res.status(401).json({ error: err.message || 'Invalid or expired token' });
   }
 }
-

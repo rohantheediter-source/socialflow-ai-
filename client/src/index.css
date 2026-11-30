@@ -5,171 +5,186 @@
 @layer base {
   :root {
     color-scheme: dark;
-    --background: #090D16;
-    --foreground: #F8FAFC;
-    --card: #0F172A;
-    --accent: #00F59B;
-    --accent-sky: #38BDF8;
-    --accent-amber: #F59E0B;
+    --background: #080D18;
+    --foreground: #F5F7FF;
+    --surface: #101827;
+    --card: #151F30;
+    --primary: #477BFF;
+    --secondary: #9B6DFF;
+    --highlight: #26D9E8;
+    --muted: #94A3B8;
   }
 
   body {
-    background-color: #090D16;
-    color: #F8FAFC;
+    background-color: #080D18;
+    color: #F5F7FF;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
   }
 }
 
-/* Custom scrollbars */
+/* Custom High-Tech Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090D16;
+  background: #080D18;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 4px;
+  background: #1F2E47;
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00F59B;
+  background: #477BFF;
 }
 
 /* ==========================================================
-   NEO-BRUTALIST CORE UTILITIES (Bold borders & hard shadows)
+   HIGH-END AI SAAS GLASS-STYLE CARDS & PANELS
    ========================================================== */
-.brutal-card {
-  background: #0F172A;
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 4px 4px 0px #00F59B;
-  border-radius: 12px;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+.glass-panel {
+  background: linear-gradient(180deg, rgba(27, 40, 63, 0.95) 0%, rgba(21, 31, 48, 0.85) 100%);
+  border: 1px solid rgba(31, 46, 71, 0.9);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
 }
 
-.brutal-card:hover {
-  border-color: #00F59B;
-  box-shadow: 6px 6px 0px #00F59B;
-  transform: translate(-1px, -1px);
+.glass-card {
+  background: linear-gradient(180deg, rgba(27, 40, 63, 0.95) 0%, rgba(21, 31, 48, 0.85) 100%);
+  border: 1px solid rgba(31, 46, 71, 0.85);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  border-radius: 16px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(71, 123, 255, 0.4);
+  box-shadow: 0 8px 28px rgba(71, 123, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+/* Smoothly Mapped Card Classes for Full Compatibility */
+.brutal-card,
+.brutal-card-dark {
+  background: linear-gradient(180deg, rgba(27, 40, 63, 0.95) 0%, rgba(21, 31, 48, 0.85) 100%);
+  border: 1px solid rgba(31, 46, 71, 0.9);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border-radius: 16px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-card:hover,
+.brutal-card-dark:hover {
+  border-color: rgba(71, 123, 255, 0.45);
+  box-shadow: 0 10px 30px rgba(71, 123, 255, 0.18);
+  transform: translateY(-2px);
 }
 
 .brutal-card-sky {
-  background: #0F172A;
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 4px 4px 0px #38BDF8;
-  border-radius: 12px;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(180deg, rgba(27, 40, 63, 0.95) 0%, rgba(21, 31, 48, 0.85) 100%);
+  border: 1px solid rgba(71, 123, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(71, 123, 255, 0.12);
+  border-radius: 16px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .brutal-card-sky:hover {
-  border-color: #38BDF8;
-  box-shadow: 6px 6px 0px #38BDF8;
-  transform: translate(-1px, -1px);
+  border-color: rgba(38, 217, 232, 0.5);
+  box-shadow: 0 10px 30px rgba(38, 217, 232, 0.2);
+  transform: translateY(-2px);
 }
 
 .brutal-card-amber {
-  background: #0F172A;
-  border: 2px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 4px 4px 0px #F59E0B;
-  border-radius: 12px;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(180deg, rgba(27, 40, 63, 0.95) 0%, rgba(21, 31, 48, 0.85) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.12);
+  border-radius: 16px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .brutal-card-amber:hover {
-  border-color: #F59E0B;
-  box-shadow: 6px 6px 0px #F59E0B;
-  transform: translate(-1px, -1px);
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.22);
+  transform: translateY(-2px);
 }
 
-.brutal-card-dark {
-  background: #0B1120;
-  border: 2px solid #1E293B;
-  box-shadow: 4px 4px 0px #1E293B;
+/* ==========================================================
+   PREMIUM BUTTONS & INPUTS
+   ========================================================== */
+.brutal-btn-green,
+.gradient-btn-primary {
+  background: linear-gradient(135deg, #477BFF 0%, #9B6DFF 100%);
+  color: #F5F7FF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 18px rgba(71, 123, 255, 0.35);
+  font-weight: 700;
   border-radius: 12px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Neo-Brutalist Buttons */
-.brutal-btn-green {
-  background: #00F59B;
-  color: #050D18;
-  border: 2px solid #000000;
-  box-shadow: 3px 3px 0px #FFFFFF;
-  font-weight: 800;
-  border-radius: 10px;
-  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+.brutal-btn-green:hover,
+.gradient-btn-primary:hover {
+  box-shadow: 0 6px 24px rgba(155, 109, 255, 0.5);
+  transform: translateY(-1px);
+  filter: brightness(1.06);
 }
 
-.brutal-btn-green:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #FFFFFF;
-}
-
-.brutal-btn-green:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px #FFFFFF;
+.brutal-btn-green:active,
+.gradient-btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(71, 123, 255, 0.3);
 }
 
 .brutal-btn-sky {
-  background: #38BDF8;
-  color: #050D18;
-  border: 2px solid #000000;
-  box-shadow: 3px 3px 0px #FFFFFF;
+  background: linear-gradient(135deg, #26D9E8 0%, #477BFF 100%);
+  color: #080D18;
+  border: 1px solid rgba(38, 217, 232, 0.4);
+  box-shadow: 0 4px 18px rgba(38, 217, 232, 0.3);
   font-weight: 800;
-  border-radius: 10px;
-  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 12px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .brutal-btn-sky:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #FFFFFF;
-}
-
-.brutal-btn-sky:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px #FFFFFF;
+  box-shadow: 0 6px 24px rgba(38, 217, 232, 0.45);
+  transform: translateY(-1px);
 }
 
 .brutal-btn-dark {
-  background: #1E293B;
-  color: #FFFFFF;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 3px 3px 0px #00F59B;
-  font-weight: 700;
-  border-radius: 10px;
-  transition: all 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #151F30;
+  color: #F5F7FF;
+  border: 1px solid #1F2E47;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.18s ease;
 }
 
 .brutal-btn-dark:hover {
-  border-color: #00F59B;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #00F59B;
-}
-
-.brutal-btn-dark:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px #00F59B;
+  background: #1B283F;
+  border-color: rgba(71, 123, 255, 0.4);
+  color: #FFFFFF;
 }
 
 .brutal-badge {
-  border: 1.5px solid currentColor;
-  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
-  font-weight: 800;
+  border: 1px solid currentColor;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: 6px;
+  letter-spacing: 0.04em;
+  border-radius: 9999px;
+  padding: 2px 8px;
 }
 
 .brutal-input {
-  background: #0B1120;
-  border: 2px solid #1E293B;
-  color: #FFFFFF;
-  border-radius: 8px;
-  transition: border-color 0.15s ease;
+  background: #101827;
+  border: 1px solid #1F2E47;
+  color: #F5F7FF;
+  border-radius: 12px;
+  transition: all 0.18s ease;
 }
 
 .brutal-input:focus {
   outline: none;
-  border-color: #00F59B;
-  box-shadow: 2px 2px 0px #00F59B;
+  border-color: #477BFF;
+  box-shadow: 0 0 0 3px rgba(71, 123, 255, 0.25);
 }

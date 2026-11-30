@@ -3,9 +3,6 @@ import {
   Search,
   Sparkles,
   TrendingUp,
-  Target,
-  ExternalLink,
-  Bot,
   ArrowRight,
   ShieldAlert,
   Compass
@@ -28,7 +25,7 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [category, setCategory] = useState('Technology & AI');
   const [isSearching, setIsSearching] = useState(false);
-  const [sources, setSources] = useState<{ title: string; url: string; snippet: string }[]>([]);
+  const [, setSources] = useState<{ title: string; url: string; snippet: string }[]>([]);
   const [competitorGaps, setCompetitorGaps] = useState<string[]>([]);
 
   useEffect(() => {
@@ -65,69 +62,69 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">Autonomous AI Content Research</h2>
-          <p className="text-xs text-sf-muted mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-white">Autonomous AI Content Research</h2>
+          <p className="text-xs text-secondary-slate mt-1">
             Identify high-velocity topics, uncover legitimate competitor gaps, and generate narrative angles.
           </p>
         </div>
 
-        {/* Prominent Non-Guarantee Disclaimer as strictly requested in Section 4 */}
-        <div className="flex items-center gap-2 px-3 py-1.5 bg-sf-subtle border border-sf-border rounded-md text-[11px] text-sf-dim max-w-xs">
+        {/* Disclaimer */}
+        <div className="flex items-center gap-2.5 px-3.5 py-2 bg-[#101827] border border-[#1F2E47] rounded-xl text-[11px] text-secondary-slate max-w-xs">
           <ShieldAlert className="w-4 h-4 text-amber-400 flex-shrink-0" />
-          <span>Research detects audience intent. Algorithmic distribution depends on quality; viral reach is never guaranteed.</span>
+          <span>Research detects audience intent. Distribution depends on content quality; viral reach is never guaranteed.</span>
         </div>
       </div>
 
       {/* Discovery Search Bar */}
-      <div className="bg-sf-surface border border-sf-border rounded-lg p-5">
+      <div className="glass-card rounded-2xl p-6 border border-[#1F2E47] shadow-xl">
         <form onSubmit={handleDiscover} className="space-y-3">
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="flex-1 relative">
-              <Search className="w-4 h-4 text-sf-dim absolute left-3 top-2.5" />
+              <Search className="w-4 h-4 text-secondary-slate absolute left-3.5 top-3" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Enter topic keyword or competitor domain: e.g. Multi-Agent AI Swarms, Next.js 15, Video Editing..."
-                className="w-full bg-sf-bg border border-sf-border rounded-md pl-9 pr-4 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+                className="input-field text-xs pl-10"
               />
             </div>
 
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="bg-sf-bg border border-sf-border rounded-md px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="input-field text-xs sm:w-56"
             >
-              <option value="Technology & AI">Technology & AI</option>
-              <option value="Creator Economy">Creator Economy</option>
-              <option value="SaaS & Startups">SaaS & Startups</option>
-              <option value="Marketing & Growth">Marketing & Growth</option>
+              <option value="Technology & AI" className="bg-[#101827]">Technology & AI</option>
+              <option value="Creator Economy" className="bg-[#101827]">Creator Economy</option>
+              <option value="SaaS & Startups" className="bg-[#101827]">SaaS & Startups</option>
+              <option value="Marketing & Growth" className="bg-[#101827]">Marketing & Growth</option>
             </select>
 
             <button
               type="submit"
               disabled={isSearching}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded-md text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+              className="btn-primary text-xs flex items-center justify-center gap-2 px-5 py-2.5"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{isSearching ? 'Scanning Web & Signals...' : 'Discover Signals'}</span>
+              <span>{isSearching ? 'Scanning Signals...' : 'Discover Signals'}</span>
             </button>
           </div>
         </form>
       </div>
 
-      {/* Competitor Gaps & Sources (if available) */}
+      {/* Competitor Gaps & Opportunities */}
       {competitorGaps.length > 0 && (
-        <div className="bg-sf-surface border border-sf-border rounded-lg p-4">
-          <h3 className="text-xs font-semibold text-white uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5 text-blue-400" />
+        <div className="glass-card rounded-2xl p-5 border border-[#1F2E47]">
+          <h3 className="text-xs font-bold text-white uppercase tracking-wider mb-2.5 flex items-center gap-2">
+            <Compass className="w-4 h-4 text-highlight-cyan" />
             <span>Public Competitor Whitespace & Opportunities</span>
           </h3>
-          <ul className="space-y-1.5 text-xs text-sf-muted">
+          <ul className="space-y-2 text-xs text-secondary-slate">
             {competitorGaps.map((gap, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="text-blue-400 font-bold">•</span>
-                <span>{gap}</span>
+                <span className="text-primary-blue font-bold">•</span>
+                <span className="text-primary-text">{gap}</span>
               </li>
             ))}
           </ul>
@@ -139,44 +136,44 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
         {topics.map((t) => (
           <div
             key={t.id}
-            className="bg-sf-surface border border-sf-border rounded-lg p-5 flex flex-col justify-between space-y-4 hover:border-sf-border/90 transition-colors"
+            className="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4 border border-[#1F2E47] hover:border-primary-blue/50 hover:shadow-glow-blue transition-all"
           >
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-primary-blue/15 text-highlight-cyan border border-primary-blue/30 font-semibold">
                   {t.category}
                 </span>
-                <div className="flex items-center gap-1 text-xs font-mono font-semibold text-emerald-400">
+                <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-highlight-cyan">
                   <TrendingUp className="w-3.5 h-3.5" />
-                  <span>Trend Score: {t.trendScore}/100</span>
+                  <span>Velocity: {t.trendScore}/100</span>
                 </div>
               </div>
 
-              <h3 className="text-sm font-semibold text-white leading-snug">{t.topic}</h3>
+              <h3 className="text-base font-bold text-white leading-snug tracking-tight">{t.topic}</h3>
 
               {/* Generated Hook */}
               {t.generatedHook && (
-                <div className="mt-2.5 p-2.5 bg-sf-subtle border border-sf-border rounded text-xs text-white italic">
-                  Hook Idea: "{t.generatedHook}"
+                <div className="mt-3 p-3 bg-[#101827] border border-[#1F2E47] rounded-xl text-xs text-white/90 italic">
+                  Hook: "{t.generatedHook}"
                 </div>
               )}
 
               {/* Audience Interest & Angle */}
-              <div className="mt-3 space-y-1.5 text-xs">
+              <div className="mt-3 space-y-2 text-xs">
                 <div>
-                  <span className="text-sf-dim font-medium">Audience Demand: </span>
-                  <span className="text-sf-muted">{t.audienceInterest}</span>
+                  <span className="text-secondary-slate font-medium">Audience Demand: </span>
+                  <span className="text-primary-text">{t.audienceInterest}</span>
                 </div>
                 <div>
-                  <span className="text-sf-dim font-medium">Content Opportunity Angle: </span>
-                  <span className="text-sf-muted">{t.opportunityAngle}</span>
+                  <span className="text-secondary-slate font-medium">Content Opportunity Angle: </span>
+                  <span className="text-primary-text">{t.opportunityAngle}</span>
                 </div>
               </div>
             </div>
 
             {/* Target Platforms & Action */}
-            <div className="pt-3 border-t border-sf-border flex items-center justify-between">
-              <div className="flex items-center gap-1">
+            <div className="pt-3 border-t border-[#1F2E47] flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
                 {t.suggestedPlatforms?.map((p) => (
                   <PlatformBadge key={p} platform={p} showLabel={false} size="sm" />
                 ))}
@@ -187,10 +184,10 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
                   if (onUseTopicForScript) onUseTopicForScript(t.topic);
                   onSelectPage('story');
                 }}
-                className="text-xs text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"
+                className="text-xs text-highlight-cyan hover:text-white font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <span>Draft Story Script</span>
-                <ArrowRight className="w-3 h-3" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -199,4 +196,3 @@ export const ResearchPage: React.FC<ResearchPageProps> = ({
     </div>
   );
 };
-

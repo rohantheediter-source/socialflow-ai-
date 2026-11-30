@@ -1,4 +1,4 @@
--- SocialFlow AI - Supabase & PostgreSQL Master Schema
--- Matches supabase/schema.sql with RLS and Multi-Tenant Isolation
-
+-- ==============================================================================
+-- SocialFlow AI - Master Database Schema (Supabase PostgreSQL with RLS)
+-- ==============================================================================
 \i supabase/schema.sql

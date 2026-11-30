@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  CreditCard,
   CheckCircle2,
   Sparkles,
   Zap,
@@ -53,30 +52,34 @@ export const BillingPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">Subscription & Usage Gating</h2>
-          <p className="text-xs text-sf-muted mt-0.5">
-            Transparent SaaS plans with multi-agent quota limits, high-resolution video render allocations, and team seats.
+          <h2 className="text-2xl font-bold tracking-tight text-white">Subscription & Quota Management</h2>
+          <p className="text-xs text-secondary-slate mt-1">
+            Predictable SaaS plans with multi-agent quotas, high-resolution video render allocations, and team seats.
           </p>
         </div>
 
         {/* Interval Switcher */}
-        <div className="flex items-center gap-1 bg-sf-surface border border-sf-border p-1 rounded-md self-start">
+        <div className="flex items-center gap-1 bg-[#101827] border border-[#1F2E47] p-1 rounded-xl self-start">
           <button
             onClick={() => setBillingInterval('monthly')}
-            className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
-              billingInterval === 'monthly' ? 'bg-sf-subtle text-white font-semibold' : 'text-sf-dim hover:text-white'
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              billingInterval === 'monthly'
+                ? 'bg-gradient-to-r from-primary-blue to-accent-purple text-white shadow-sm'
+                : 'text-secondary-slate hover:text-white'
             }`}
           >
             Monthly
           </button>
           <button
             onClick={() => setBillingInterval('yearly')}
-            className={`px-3 py-1 rounded text-xs font-medium transition-colors flex items-center gap-1 ${
-              billingInterval === 'yearly' ? 'bg-sf-subtle text-white font-semibold' : 'text-sf-dim hover:text-white'
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              billingInterval === 'yearly'
+                ? 'bg-gradient-to-r from-primary-blue to-accent-purple text-white shadow-sm'
+                : 'text-secondary-slate hover:text-white'
             }`}
           >
             <span>Yearly</span>
-            <span className="text-[9px] bg-emerald-500/20 text-emerald-400 font-bold px-1 rounded">Save 20%</span>
+            <span className="text-[9px] bg-highlight-cyan/20 text-highlight-cyan font-bold px-1.5 py-0.5 rounded-md">Save 20%</span>
           </button>
         </div>
       </div>
@@ -84,38 +87,44 @@ export const BillingPage: React.FC = () => {
       {/* Usage Meters */}
       {usage && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="bg-sf-surface border border-sf-border rounded-lg p-5 space-y-2">
+          <div className="glass-card rounded-2xl p-5 border border-[#1F2E47] space-y-2.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-white">AI Autonomous Swarm Generations</span>
-              <span className="font-mono text-sf-muted">
+              <span className="font-bold text-white flex items-center gap-2">
+                <Zap className="w-4 h-4 text-highlight-cyan" />
+                AI Autonomous Swarm Generations
+              </span>
+              <span className="font-mono text-highlight-cyan font-bold">
                 {usage.aiGenerations.used} / {usage.aiGenerations.limit}
               </span>
             </div>
-            <div className="h-2 bg-sf-subtle rounded-full overflow-hidden border border-sf-border">
+            <div className="h-2 bg-[#101827] rounded-full overflow-hidden border border-[#1F2E47]">
               <div
-                className="h-full bg-blue-500 rounded-full transition-all"
+                className="h-full bg-gradient-to-r from-primary-blue to-accent-purple rounded-full transition-all"
                 style={{ width: `${usage.aiGenerations.percent}%` }}
               ></div>
             </div>
-            <span className="text-[11px] text-sf-dim block">
+            <span className="text-[11px] text-secondary-slate block">
               {usage.aiGenerations.limit - usage.aiGenerations.used} generations remaining in current billing cycle.
             </span>
           </div>
 
-          <div className="bg-sf-surface border border-sf-border rounded-lg p-5 space-y-2">
+          <div className="glass-card rounded-2xl p-5 border border-[#1F2E47] space-y-2.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-white">Connected Social Media Accounts</span>
-              <span className="font-mono text-sf-muted">
+              <span className="font-bold text-white flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-primary-blue" />
+                Connected Social Media Accounts
+              </span>
+              <span className="font-mono text-primary-blue font-bold">
                 {usage.accounts.used} / {usage.accounts.limit} Accounts
               </span>
             </div>
-            <div className="h-2 bg-sf-subtle rounded-full overflow-hidden border border-sf-border">
+            <div className="h-2 bg-[#101827] rounded-full overflow-hidden border border-[#1F2E47]">
               <div
-                className="h-full bg-emerald-500 rounded-full transition-all"
+                className="h-full bg-gradient-to-r from-primary-blue to-highlight-cyan rounded-full transition-all"
                 style={{ width: `${Math.min(100, (usage.accounts.used / usage.accounts.limit) * 100)}%` }}
               ></div>
             </div>
-            <span className="text-[11px] text-sf-dim block">
+            <span className="text-[11px] text-secondary-slate block">
               Cross-platform OAuth 2.0 active (Instagram, YouTube, LinkedIn, X, Facebook).
             </span>
           </div>
@@ -131,55 +140,58 @@ export const BillingPage: React.FC = () => {
           return (
             <div
               key={plan.id}
-              className={`rounded-lg border p-6 flex flex-col justify-between transition-all ${
+              className={`rounded-2xl border p-6 flex flex-col justify-between transition-all ${
                 isCurrent
-                  ? 'bg-sf-surface border-blue-500/60 shadow-xl ring-1 ring-blue-500/20'
-                  : 'bg-sf-surface border-sf-border hover:border-sf-border/90'
+                  ? 'glass-card border-primary-blue shadow-glow-blue ring-1 ring-primary-blue/50 bg-gradient-to-b from-[#151F30] to-[#101827]'
+                  : 'glass-card border-[#1F2E47] hover:border-[#1F2E47]/90'
               }`}
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-white">{plan.name}</h3>
-                  {plan.popular && (
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 border border-blue-500/30 font-semibold uppercase">
-                      Popular
+                  <h3 className="text-base font-bold text-white capitalize">{plan.name}</h3>
+                  {isCurrent && (
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-highlight-cyan/15 text-highlight-cyan border border-highlight-cyan/30">
+                      CURRENT PLAN
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-extrabold text-white">${price}</span>
-                  <span className="text-xs text-sf-dim">/ month</span>
+                <div>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-3xl font-extrabold text-white tracking-tight">${price}</span>
+                    <span className="text-xs text-secondary-slate">/month</span>
+                  </div>
+                  {billingInterval === 'yearly' && (
+                    <span className="text-[10px] text-highlight-cyan font-mono block mt-0.5">Billed annually (${plan.priceYearly}/yr)</span>
+                  )}
                 </div>
 
-                <ul className="space-y-2 pt-2 border-t border-sf-border text-xs text-sf-muted">
-                  {plan.features.map((feat: string, idx: number) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-blue-400 flex-shrink-0 mt-0.5" />
-                      <span>{feat}</span>
+                <ul className="space-y-2.5 pt-2 border-t border-[#1F2E47] text-xs text-secondary-slate">
+                  {plan.features?.map((f: string, i: number) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-highlight-cyan flex-shrink-0 mt-0.5" />
+                      <span className="text-primary-text">{f}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div className="pt-6">
-                {isCurrent ? (
-                  <button
-                    disabled
-                    className="w-full py-2 bg-sf-subtle text-emerald-400 border border-emerald-500/30 rounded text-xs font-semibold flex items-center justify-center gap-1 cursor-default"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Current Active Plan</span>
-                  </button>
-                ) : (
-                  <button
-                    onClick={() => handleUpgrade(plan.id)}
-                    disabled={upgradingPlanId === plan.id}
-                    className="w-full py-2 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-semibold transition-colors shadow-sm"
-                  >
-                    {upgradingPlanId === plan.id ? 'Processing...' : `Switch to ${plan.name}`}
-                  </button>
-                )}
+                <button
+                  onClick={() => handleUpgrade(plan.id)}
+                  disabled={isCurrent || upgradingPlanId === plan.id}
+                  className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all ${
+                    isCurrent
+                      ? 'bg-[#101827] text-secondary-slate cursor-default border border-[#1F2E47]'
+                      : 'btn-primary'
+                  }`}
+                >
+                  {isCurrent
+                    ? 'Active Plan'
+                    : upgradingPlanId === plan.id
+                    ? 'Processing...'
+                    : `Switch to ${plan.name}`}
+                </button>
               </div>
             </div>
           );
@@ -188,4 +200,3 @@ export const BillingPage: React.FC = () => {
     </div>
   );
 };
-

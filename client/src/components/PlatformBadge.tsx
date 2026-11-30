@@ -15,38 +15,38 @@ export const PlatformBadge: React.FC<PlatformBadgeProps> = ({ platform, showLabe
       case 'instagram':
         return {
           label: 'Instagram',
-          bg: 'bg-[#E1306C]/20 text-[#FF5D8F] border-2 border-[#E1306C] shadow-[2px_2px_0px_#E1306C]',
+          bg: 'bg-[#E1306C]/15 text-[#FF7A90] border border-[#E1306C]/40',
           icon: '📸'
         };
       case 'youtube':
         return {
           label: 'YouTube',
-          bg: 'bg-[#FF0000]/20 text-[#FF4D4D] border-2 border-[#FF0000] shadow-[2px_2px_0px_#FF0000]',
+          bg: 'bg-[#FF0000]/15 text-[#FF5C5C] border border-[#FF0000]/40',
           icon: '▶️'
         };
       case 'linkedin':
         return {
           label: 'LinkedIn',
-          bg: 'bg-[#0077B5]/20 text-[#38BDF8] border-2 border-[#0077B5] shadow-[2px_2px_0px_#0077B5]',
+          bg: 'bg-[#0077B5]/15 text-[#26D9E8] border border-[#0077B5]/40',
           icon: '💼'
         };
       case 'x':
       case 'twitter':
         return {
           label: 'X (Twitter)',
-          bg: 'bg-white/10 text-white border-2 border-white shadow-[2px_2px_0px_#FFF]',
+          bg: 'bg-white/10 text-white border border-white/20',
           icon: '𝕏'
         };
       case 'facebook':
         return {
           label: 'Facebook',
-          bg: 'bg-[#1877F2]/20 text-[#60A5FA] border-2 border-[#1877F2] shadow-[2px_2px_0px_#1877F2]',
+          bg: 'bg-[#1877F2]/15 text-[#5B9DFF] border border-[#1877F2]/40',
           icon: '👥'
         };
       default:
         return {
           label: platform,
-          bg: 'bg-slate-800 text-slate-300 border-2 border-slate-600 shadow-[2px_2px_0px_#000]',
+          bg: 'bg-[#151F30] text-[#94A3B8] border border-[#1F2E47]',
           icon: '🌐'
         };
     }
@@ -56,11 +56,11 @@ export const PlatformBadge: React.FC<PlatformBadgeProps> = ({ platform, showLabe
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-extrabold rounded-md ${details.bg} ${
+      className={`inline-flex items-center gap-1.5 font-bold rounded-lg ${details.bg} ${
         size === 'sm' ? 'px-2 py-0.5 text-[10px]' : size === 'lg' ? 'px-3.5 py-1.5 text-xs' : 'px-2.5 py-1 text-xs'
       }`}
     >
-      <span className="text-xs">{details.icon}</span>
+      <span>{details.icon}</span>
       {showLabel && <span>{details.label}</span>}
     </span>
   );

@@ -35,6 +35,91 @@
       "targetAudience": "Content creators, founders, growth marketers",
       "createdAt": "2026-11-08T08:06:26.136Z",
       "updatedAt": "2026-11-08T08:06:26.136Z"
+    },
+    {
+      "id": "ws-d89a1ce2",
+      "name": "Alex's Workspace",
+      "slug": "alex-workspace",
+      "ownerId": "usr-ce448588",
+      "industry": "Technology & Content Creation",
+      "brandVoice": "Authoritative, engaging, concise",
+      "primaryColor": "#3B82F6",
+      "defaultHashtags": [
+        "#SocialFlowAI",
+        "#AITools",
+        "#TechContent"
+      ],
+      "targetAudience": "Content creators, founders, growth marketers",
+      "createdAt": "2026-11-11T05:47:30.067Z",
+      "updatedAt": "2026-11-11T05:47:30.067Z"
+    },
+    {
+      "id": "ws-76dfa7eb",
+      "name": "SocialFlow Lab",
+      "slug": "socialflow-lab",
+      "ownerId": "usr-d7055ca2",
+      "industry": "Technology & Content Creation",
+      "brandVoice": "Authoritative, engaging, concise",
+      "primaryColor": "#3B82F6",
+      "defaultHashtags": [
+        "#SocialFlowAI",
+        "#AITools",
+        "#TechContent"
+      ],
+      "targetAudience": "Content creators, founders, growth marketers",
+      "createdAt": "2026-11-11T07:16:56.323Z",
+      "updatedAt": "2026-11-11T07:16:56.323Z"
+    },
+    {
+      "id": "ws-ca102b93",
+      "name": "Supabase AI Studio",
+      "slug": "supabase-ai-studio",
+      "ownerId": "usr-4e7d8a15",
+      "industry": "Technology & Content Creation",
+      "brandVoice": "Authoritative, engaging, concise",
+      "primaryColor": "#3B82F6",
+      "defaultHashtags": [
+        "#SocialFlowAI",
+        "#AITools",
+        "#TechContent"
+      ],
+      "targetAudience": "Content creators, founders, growth marketers",
+      "createdAt": "2026-11-11T07:22:09.668Z",
+      "updatedAt": "2026-11-11T07:22:09.668Z"
+    },
+    {
+      "id": "ws-f8506d9d",
+      "name": "Media Hub 7296",
+      "slug": "media-hub-7296",
+      "ownerId": "a187cad1-7d6d-41f1-beb9-196be677d381",
+      "industry": "Technology & Content Creation",
+      "brandVoice": "Authoritative, engaging, concise",
+      "primaryColor": "#477BFF",
+      "defaultHashtags": [
+        "#SocialFlowAI",
+        "#AITools",
+        "#TechContent"
+      ],
+      "targetAudience": "Content creators, founders, growth marketers",
+      "createdAt": "2026-11-12T07:08:18.911Z",
+      "updatedAt": "2026-11-12T07:08:18.911Z"
+    },
+    {
+      "id": "ws-a2472a67",
+      "name": "Ahirwar",
+      "slug": "ahirwar",
+      "ownerId": "20d0f04f-230d-49e1-98e8-0d4333ebb65c",
+      "industry": "Technology & Content Creation",
+      "brandVoice": "Authoritative, engaging, concise",
+      "primaryColor": "#477BFF",
+      "defaultHashtags": [
+        "#SocialFlowAI",
+        "#AITools",
+        "#TechContent"
+      ],
+      "targetAudience": "Content creators, founders, growth marketers",
+      "createdAt": "2026-11-12T07:23:23.713Z",
+      "updatedAt": "2026-11-12T07:23:23.713Z"
     }
   ],
   "users": [
@@ -42,7 +127,7 @@
       "id": "usr-admin-01",
       "workspaceId": "ws-socialflow-main",
       "email": "founder@socialflow.ai",
-      "passwordHash": "$2a$10$wE731m3e9qU.G2L14dD7/O7a0Hq4r2KkO8b7x0Qz.e7FvFv4jVb8S",
+      "passwordHash": "$2b$10$MIP/GMSdcnReyaPWYKC/1ONF.uScBWYKA4wyojf5XZ05ClHcjWs/G",
       "fullName": "Alex Vance",
       "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
       "role": "owner",
@@ -59,6 +144,65 @@
       "avatarUrl": "https://api.dicebear.com/7.x/shapes/svg?seed=Priya%20Sharma",
       "createdAt": "2026-11-08T08:06:26.141Z",
       "updatedAt": "2026-11-08T08:06:26.141Z"
+    },
+    {
+      "id": "usr-ce448588",
+      "workspaceId": "ws-d89a1ce2",
+      "email": "demo@socialflow.ai",
+      "passwordHash": "$2b$10$MIP/GMSdcnReyaPWYKC/1ONF.uScBWYKA4wyojf5XZ05ClHcjWs/G",
+      "fullName": "Alex Vance",
+      "role": "owner",
+      "avatarUrl": "https://api.dicebear.com/7.x/shapes/svg?seed=Alex%20Vance",
+      "createdAt": "2026-11-11T05:47:30.068Z",
+      "updatedAt": "2026-11-11T05:47:30.068Z"
+    },
+    {
+      "id": "usr-d7055ca2",
+      "workspaceId": "ws-76dfa7eb",
+      "email": "creator_6905@gmail.com",
+      "passwordHash": "$2b$10$WW5rF2fosmWs5Lvjx.XrD.yywwYI1dB/ZQZQaUxSTfpWrrhYsTb3W",
+      "fullName": "Rohan Tech",
+      "role": "owner",
+      "avatarUrl": "https://api.dicebear.com/7.x/shapes/svg?seed=Rohan%20Tech",
+      "createdAt": "2026-11-11T07:16:56.325Z",
+      "updatedAt": "2026-11-11T07:16:56.325Z"
+    },
+    {
+      "id": "usr-4e7d8a15",
+      "workspaceId": "ws-ca102b93",
+      "email": "supabase_user_5876@gmail.com",
+      "passwordHash": "$2b$10$Y8tZDwf.CNbqchRhOzwlme486Z6WQqVgwr.Tbdq0lxpCXJLScn6U6",
+      "fullName": "Supabase Creator",
+      "role": "owner",
+      "avatarUrl": "https://api.dicebear.com/7.x/shapes/svg?seed=Supabase%20Creator",
+      "createdAt": "2026-11-11T07:22:09.670Z",
+      "updatedAt": "2026-11-11T07:22:09.671Z"
+    },
+    {
+      "id": "a187cad1-7d6d-41f1-beb9-196be677d381",
+      "workspaceId": "ws-f8506d9d",
+      "email": "creator_7296@gmail.com",
+      "passwordHash": "$2b$10$4pFFQCSE0PaPMpsuv5WtluAYtmuEU5IH9XRCOAD8Fq1DWFnpfCNwW",
+      "fullName": "Rohan Tech 7296",
+      "role": "owner",
+      "avatarUrl": "https://api.dicebear.com/7.x/shapes/svg?seed=Rohan%20Tech%207296",
+      "emailVerified": false,
+      "supabaseUserId": "a187cad1-7d6d-41f1-beb9-196be677d381",
+      "createdAt": "2026-11-12T07:08:18.920Z",
+      "updatedAt": "2026-11-12T07:08:18.920Z"
+    },
+    {
+      "id": "20d0f04f-230d-49e1-98e8-0d4333ebb65c",
+      "workspaceId": "ws-a2472a67",
+      "email": "rohantheediter@gmail.com",
+      "passwordHash": "$2b$10$oXrb8acS7y5tmpdStkO56uYA47LqFYSZwNk9B.cgYznrX4eVGrQi6",
+      "fullName": "Rohan",
+      "role": "owner",
+      "avatarUrl": "https://api.dicebear.com/7.x/shapes/svg?seed=Rohan",
+      "emailVerified": false,
+      "supabaseUserId": "20d0f04f-230d-49e1-98e8-0d4333ebb65c",
+      "createdAt": "2026-11-12T07:23:23.715Z",
+      "updatedAt": "2026-11-12T07:23:23.715Z"
     }
   ],
   "socialAccounts": [
@@ -238,16 +382,16 @@
         "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80"
       ],
       "mediaType": "video",
-      "status": "scheduled",
+      "status": "published",
       "scheduledFor": "2026-11-09T01:48:22.634Z",
       "metrics": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0,
-        "impressions": 0,
-        "reach": 0,
-        "views": 0
+        "likes": 68,
+        "comments": 19,
+        "shares": 10,
+        "saves": 14,
+        "impressions": 3127,
+        "reach": 1502,
+        "views": 498
       },
       "approvalRequired": true,
       "tags": [
@@ -257,7 +401,8 @@
       ],
       "aiGenerated": true,
       "createdAt": "2026-11-08T07:48:22.634Z",
-      "updatedAt": "2026-11-08T07:48:22.634Z"
+      "updatedAt": "2026-11-30T01:13:51.997Z",
+      "publishedAt": "2026-11-30T01:13:52.001Z"
     },
     {
       "id": "pst-03",
@@ -274,16 +419,16 @@
         "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80"
       ],
       "mediaType": "image",
-      "status": "pending_approval",
+      "status": "published",
       "scheduledFor": "2026-11-10T01:48:22.634Z",
       "metrics": {
-        "likes": 0,
-        "comments": 0,
-        "shares": 0,
-        "saves": 0,
-        "impressions": 0,
-        "reach": 0,
-        "views": 0
+        "likes": 77,
+        "comments": 4,
+        "shares": 13,
+        "saves": 27,
+        "impressions": 2796,
+        "reach": 1552,
+        "views": 836
       },
       "approvalRequired": true,
       "tags": [
@@ -292,7 +437,10 @@
       ],
       "aiGenerated": true,
       "createdAt": "2026-11-08T07:48:22.634Z",
-      "updatedAt": "2026-11-08T07:48:22.634Z"
+      "updatedAt": "2026-11-30T01:13:53.123Z",
+      "approvedBy": "usr-admin-01",
+      "failureReason": "instagram: Instagram Graph API credentials not configured in environment. Connect live Meta App credentials in Settings to dispatch.; x: X (Twitter) Developer API v2 credentials not configured in environment.; facebook: Facebook Graph API credentials not configured in environment.",
+      "publishedAt": "2026-11-30T01:13:53.130Z"
     },
     {
       "id": "pst-6d1852c8",
@@ -307,7 +455,7 @@
         "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80"
       ],
       "mediaType": "animation",
-      "status": "pending_approval",
+      "status": "failed",
       "scheduledFor": "2026-11-08T11:48:53.948Z",
       "metrics": {
         "likes": 0,
@@ -329,7 +477,169 @@
       "aiGenerated": true,
       "campaign": "Autonomous AI Daily Pulse",
       "createdAt": "2026-11-08T07:48:53.948Z",
-      "updatedAt": "2026-11-08T07:48:53.948Z"
+      "updatedAt": "2026-11-11T06:07:10.384Z",
+      "approvedBy": "usr-admin-01",
+      "failureReason": "instagram: Instagram Graph API credentials not configured in environment. Connect live Meta App credentials in Settings to dispatch."
+    },
+    {
+      "id": "pst-037c0035",
+      "workspaceId": "ws-socialflow-main",
+      "authorId": "usr-admin-01",
+      "title": "Autonomous AI Workflows: The Autonomous Blueprint",
+      "platforms": [
+        "instagram"
+      ],
+      "content": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.\n\nTraditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence. By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing.\n\nReady to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below. 👇\n\n#AIWorkflows #AutonomousAgents #ContentAutomation #SocialMediaAI #AIProductivity #FutureOfWork",
+      "mediaUrls": [
+        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80"
+      ],
+      "mediaType": "animation",
+      "status": "published",
+      "scheduledFor": "2026-11-11T11:04:18.892Z",
+      "metrics": {
+        "likes": 39,
+        "comments": 12,
+        "shares": 5,
+        "saves": 13,
+        "impressions": 1098,
+        "reach": 621,
+        "views": 2142
+      },
+      "approvalRequired": true,
+      "tags": [
+        "#AIWorkflows",
+        "#AutonomousAgents",
+        "#ContentAutomation",
+        "#SocialMediaAI",
+        "#AIProductivity",
+        "#FutureOfWork"
+      ],
+      "aiGenerated": true,
+      "campaign": "Autonomous AI Daily Pulse",
+      "createdAt": "2026-11-11T07:04:18.892Z",
+      "updatedAt": "2026-11-30T01:13:54.223Z",
+      "approvedBy": "usr-admin-01",
+      "publishedAt": "2026-11-30T01:13:54.227Z"
+    },
+    {
+      "id": "cap-06b52629",
+      "workspaceId": "ws-socialflow-main",
+      "authorId": "usr-admin-01",
+      "title": "SocialFlow AI x Supabase integration is officially live.",
+      "platforms": [
+        "x"
+      ],
+      "content": "SocialFlow AI x Supabase integration is officially live. \n\nWe’ve upgraded our infrastructure for lightning-fast speeds and rock-solid reliability. Scaling creator workflows just got effortless.\n\nWhat database are you scaling with? Drop a comment below & follow for more tech drops. #Supabase #BuildInPublic",
+      "mediaUrls": [],
+      "mediaType": "none",
+      "status": "draft",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "impressions": 0,
+        "reach": 0,
+        "views": 0
+      },
+      "approvalRequired": false,
+      "tags": [
+        "#Supabase",
+        "#BuildInPublic"
+      ],
+      "aiGenerated": true,
+      "createdAt": "2026-11-11T07:20:12.390Z",
+      "updatedAt": "2026-11-11T07:20:12.390Z"
+    },
+    {
+      "id": "cap-28474c9c",
+      "workspaceId": "ws-ca102b93",
+      "authorId": "usr-4e7d8a15",
+      "title": "Most founders treat database scaling and AI integration as two entirely separate engineering nightmares.",
+      "platforms": [
+        "linkedin"
+      ],
+      "content": "Most founders treat database scaling and AI integration as two entirely separate engineering nightmares.\n\nThey aren't.\n\nAs AI applications move from cool demos to heavy production workloads, the traditional backend quickly becomes a bottleneck. You need infrastructure that handles relational data with ACID compliance while simultaneously executing vector searches at scale.\n\nHere is why pairing Supabase's PostgreSQL with modern AI workflows is a game-changer for tech professionals:\n\n• Unified Stack: Keep your relational data and vector embeddings in one place using `pgvector`, eliminating the overhead of managing a separate vector database.\n• Instant Scalability: Serverless architecture means your database grows effortlessly alongside your user base and token consumption.\n• Built-in Security: Leverage Postgres Row Level Security (RLS) to ensure your AI models and user queries only access authorized data.\n\nScaling intelligent apps doesn't require a bloated, complex infrastructure. Sometimes, you just need to unlock the full potential of the tools you already trust.\n\nHow is your team currently handling vector search and data scaling in your AI projects? Drop your stack in the comments below.\n\nFound this useful? Hit follow for more insights on building scalable AI architecture.\n\n#Supabase #PostgreSQL #ArtificialIntelligence",
+      "mediaUrls": [],
+      "mediaType": "none",
+      "status": "draft",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "impressions": 0,
+        "reach": 0,
+        "views": 0
+      },
+      "approvalRequired": false,
+      "tags": [
+        "#Supabase",
+        "#PostgreSQL",
+        "#ArtificialIntelligence"
+      ],
+      "aiGenerated": true,
+      "createdAt": "2026-11-11T07:22:13.073Z",
+      "updatedAt": "2026-11-11T07:22:13.073Z"
+    },
+    {
+      "id": "pst-e1788ab3",
+      "workspaceId": "ws-ca102b93",
+      "authorId": "usr-4e7d8a15",
+      "title": "Scaling with Supabase and Gemini",
+      "platforms": [
+        "linkedin",
+        "x"
+      ],
+      "content": "We have officially integrated Supabase and Google Gemini into our production workflow!",
+      "mediaUrls": [],
+      "mediaType": "none",
+      "status": "failed",
+      "scheduledFor": "2026-11-13T12:52:19.9364551+05:30",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "impressions": 0,
+        "reach": 0,
+        "views": 0
+      },
+      "approvalRequired": false,
+      "tags": [],
+      "aiGenerated": false,
+      "createdAt": "2026-11-11T07:22:19.983Z",
+      "updatedAt": "2026-11-11T07:22:19.983Z",
+      "failureReason": "No connected accounts available for target platforms: linkedin, x. Please connect them first."
+    },
+    {
+      "id": "sch-5f24601b",
+      "workspaceId": "ws-ca102b93",
+      "authorId": "usr-4e7d8a15",
+      "title": "Scaling with Supabase and Gemini",
+      "platforms": [
+        "linkedin",
+        "x"
+      ],
+      "content": "We have officially integrated Supabase and Google Gemini into our production workflow!",
+      "mediaUrls": [],
+      "mediaType": "none",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-13T12:52:19.9364551+05:30",
+      "metrics": {
+        "likes": 0,
+        "comments": 0,
+        "shares": 0,
+        "saves": 0,
+        "impressions": 0,
+        "reach": 0,
+        "views": 0
+      },
+      "approvalRequired": true,
+      "tags": [],
+      "aiGenerated": true,
+      "createdAt": "2026-11-11T07:22:20.276Z",
+      "updatedAt": "2026-11-11T07:22:20.276Z"
     }
   ],
   "analyticsSnapshots": [
@@ -839,6 +1149,66 @@
   ],
   "researchTopics": [
     {
+      "id": "res-5354af5b",
+      "workspaceId": "ws-ca102b93",
+      "topic": "The 100ms LLM Secret",
+      "category": "Cloud Databases & AI",
+      "trendScore": 92,
+      "audienceInterest": "Uses a strong pain-point hook combined with a high-retention visual demonstration, triggering algorithmic pushes on short-form feeds.",
+      "opportunityAngle": "A kinetic fast-paced video demonstrating edge caching and vector search optimization that drops AI response times from sluggish to instantaneous.",
+      "suggestedPlatforms": [
+        "instagram"
+      ],
+      "generatedHook": "Stop waiting 5 seconds for your AI. Do this instead.",
+      "createdAt": "2026-11-11T07:22:19.923Z"
+    },
+    {
+      "id": "res-17641346",
+      "workspaceId": "ws-ca102b93",
+      "topic": "Scaling to $10k/mo on Serverless",
+      "category": "Cloud Databases & AI",
+      "trendScore": 92,
+      "audienceInterest": "Entrepreneurs and creators crave raw, transparent behind-the-scenes financial and technical data, triggering high bookmark metrics.",
+      "opportunityAngle": "An architectural teardown showing the exact schema, latency bottlenecks, and cost spikes of running an AI-first creator tool on a modern distributed database.",
+      "suggestedPlatforms": [
+        "x"
+      ],
+      "generatedHook": "We rebuilt our AI app on a serverless cloud DB. Here's what broke.",
+      "createdAt": "2026-11-11T07:22:19.921Z"
+    },
+    {
+      "id": "res-471e98d8",
+      "workspaceId": "ws-ca102b93",
+      "topic": "The AI Memory Myth",
+      "category": "Cloud Databases & AI",
+      "trendScore": 92,
+      "audienceInterest": "Leverages myth-busting and cognitive dissonance, driving high save and share rates among tech enthusiasts looking to optimize their LLM costs.",
+      "opportunityAngle": "A 5-slide visual breakdown exposing why traditional vector databases fail at scale and how hybrid cloud architectures solve the context-window crisis for creators and builders.",
+      "suggestedPlatforms": [
+        "linkedin"
+      ],
+      "generatedHook": "Your AI agent isn't smart. It just has a really expensive filing cabinet.",
+      "createdAt": "2026-11-11T07:22:19.919Z"
+    },
+    {
+      "id": "res-89892c59",
+      "workspaceId": "ws-socialflow-main",
+      "topic": "Autonomous AI Workflows",
+      "category": "Technology & AI Education",
+      "trendScore": 94,
+      "audienceInterest": "Surge in community interest around end-to-end task automation and code-generated animation.",
+      "opportunityAngle": "Highlight how multi-agent consensus eliminates hallucination in automated content creation.",
+      "suggestedPlatforms": [
+        "instagram",
+        "youtube",
+        "linkedin",
+        "x"
+      ],
+      "competitorInsights": "Most accounts post single-prompt chat outputs. Multi-step animated workflows stand out by 4x.",
+      "generatedHook": "Why single AI prompts are failing creators in 2026—and the swarm architecture taking over.",
+      "createdAt": "2026-11-11T07:04:04.852Z"
+    },
+    {
       "id": "res-09db8ef0",
       "workspaceId": "ws-socialflow-main",
       "topic": "Autonomous AI Workflows",
@@ -910,6 +1280,71 @@
     }
   ],
   "scripts": [
+    {
+      "id": "scr-3de8cd61",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Autonomous AI Workflows: The Autonomous Blueprint",
+      "hook": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.",
+      "category": "educational",
+      "language": "English",
+      "targetPlatform": "instagram",
+      "scenes": [
+        {
+          "sceneNumber": 1,
+          "durationSeconds": 4,
+          "title": "The Shocking Truth / The Hook",
+          "characterAction": "Surprised character watching exponential metrics spike upward on holographic tablet",
+          "backgroundPrompt": "Deep charcoal minimalist cyber studio with subtle blue geometric lines",
+          "narration": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.",
+          "dialogue": "",
+          "visualEffects": "Snap punch zoom + kinetic word-by-word bold subtitle highlight",
+          "onScreenText": "STOP DOING THIS"
+        },
+        {
+          "sceneNumber": 2,
+          "durationSeconds": 5,
+          "title": "The Friction Point & Breakdown",
+          "characterAction": "Frustrated creator tangled in multiple social platform browser windows",
+          "backgroundPrompt": "Chaotic digital desk morphing into an organized streamlined pipeline",
+          "narration": "Traditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence.",
+          "dialogue": "",
+          "visualEffects": "Red cross-out transform into green verified checkmark",
+          "onScreenText": "The Hidden Bottleneck"
+        },
+        {
+          "sceneNumber": 3,
+          "durationSeconds": 6,
+          "title": "The Algorithmic Solution",
+          "characterAction": "AI Orchestrator bot executing automated code animation and live audio sync",
+          "backgroundPrompt": "High-tech server core glowing with neural pulse waves",
+          "narration": "By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing.",
+          "dialogue": "",
+          "visualEffects": "Smooth kinetic particle wave and split-screen comparison",
+          "onScreenText": "Autonomous Multi-Agent Flow"
+        },
+        {
+          "sceneNumber": 4,
+          "durationSeconds": 5,
+          "title": "Key Takeaway & Call to Action",
+          "characterAction": "Character smiling confidently pointing at SocialFlow AI launch interface",
+          "backgroundPrompt": "Sleek dark gradient with glowing subtle neon sapphire accent",
+          "narration": "Ready to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below.",
+          "dialogue": "",
+          "visualEffects": "Cinematic pull-back with animated handle and subscribe trigger",
+          "onScreenText": "Level Up With SocialFlow"
+        }
+      ],
+      "fullNarration": "Most people get Autonomous AI Workflows completely backward. Here is what actually works. Traditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence. By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing. Ready to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below.",
+      "soundEffectsCues": [
+        "0.0s: Sub-bass boom impact",
+        "4.0s: Cyber glitch transition",
+        "9.2s: High-tech digital data chime",
+        "15.0s: Uplifting sonic riser"
+      ],
+      "bgMusicVibe": "Cinematic Modern Cyber Lo-Fi / High-Retention Tech Pulse (128 BPM)",
+      "estimatedDurationSec": 20,
+      "createdAt": "2026-11-11T07:04:16.981Z"
+    },
     {
       "id": "scr-f6653cc1",
       "workspaceId": "ws-socialflow-main",
@@ -1038,6 +1473,72 @@
     }
   ],
   "animations": [
+    {
+      "id": "anim-93d1a617",
+      "workspaceId": "ws-socialflow-main",
+      "scriptId": "scr-3de8cd61",
+      "title": "Autonomous AI Workflows: The Autonomous Blueprint",
+      "aspectRatio": "9:16",
+      "durationFrames": 600,
+      "fps": 30,
+      "scenes": [
+        {
+          "sceneNumber": 1,
+          "durationSeconds": 4,
+          "title": "The Shocking Truth / The Hook",
+          "characterAction": "Surprised character watching exponential metrics spike upward on holographic tablet",
+          "backgroundPrompt": "Deep charcoal minimalist cyber studio with subtle blue geometric lines",
+          "narration": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.",
+          "dialogue": "",
+          "visualEffects": "Snap punch zoom + kinetic word-by-word bold subtitle highlight",
+          "onScreenText": "STOP DOING THIS"
+        },
+        {
+          "sceneNumber": 2,
+          "durationSeconds": 5,
+          "title": "The Friction Point & Breakdown",
+          "characterAction": "Frustrated creator tangled in multiple social platform browser windows",
+          "backgroundPrompt": "Chaotic digital desk morphing into an organized streamlined pipeline",
+          "narration": "Traditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence.",
+          "dialogue": "",
+          "visualEffects": "Red cross-out transform into green verified checkmark",
+          "onScreenText": "The Hidden Bottleneck"
+        },
+        {
+          "sceneNumber": 3,
+          "durationSeconds": 6,
+          "title": "The Algorithmic Solution",
+          "characterAction": "AI Orchestrator bot executing automated code animation and live audio sync",
+          "backgroundPrompt": "High-tech server core glowing with neural pulse waves",
+          "narration": "By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing.",
+          "dialogue": "",
+          "visualEffects": "Smooth kinetic particle wave and split-screen comparison",
+          "onScreenText": "Autonomous Multi-Agent Flow"
+        },
+        {
+          "sceneNumber": 4,
+          "durationSeconds": 5,
+          "title": "Key Takeaway & Call to Action",
+          "characterAction": "Character smiling confidently pointing at SocialFlow AI launch interface",
+          "backgroundPrompt": "Sleek dark gradient with glowing subtle neon sapphire accent",
+          "narration": "Ready to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below.",
+          "dialogue": "",
+          "visualEffects": "Cinematic pull-back with animated handle and subscribe trigger",
+          "onScreenText": "Level Up With SocialFlow"
+        }
+      ],
+      "theme": {
+        "primaryColor": "#3B82F6",
+        "bgColor": "#090A0E",
+        "characterStyle": "2D Minimal Vector Geometric",
+        "fontFamily": "Inter, sans-serif"
+      },
+      "audioTrackUrl": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=ambient-future-112318.mp3",
+      "status": "completed",
+      "renderProgress": 100,
+      "previewUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
+      "createdAt": "2026-11-11T07:04:16.993Z"
+    },
     {
       "id": "anim-124d529d",
       "workspaceId": "ws-socialflow-main",
@@ -1169,6 +1670,26 @@
   ],
   "thumbnails": [
     {
+      "id": "thm-a862ec0b",
+      "workspaceId": "ws-socialflow-main",
+      "title": "AUTONOMOUS AI WORKFLOWS: THE AUTONOMOUS BLUEPRINT",
+      "subtitle": "Most people get Autonomous AI Workflows compl",
+      "layout": "bold_centered",
+      "brandColor": "#3B82F6",
+      "aspectRatio": "9:16",
+      "stickers": [
+        "60 FPS",
+        "Autonomous AI",
+        "Case Study"
+      ],
+      "previewUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80",
+      "variations": [
+        "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80"
+      ],
+      "createdAt": "2026-11-11T07:04:17.080Z"
+    },
+    {
       "id": "thm-e6d2332b",
       "workspaceId": "ws-socialflow-main",
       "title": "AUTONOMOUS AI WORKFLOWS: THE AUTONOMOUS BLUEPRINT",
@@ -1211,6 +1732,367 @@
     }
   ],
   "agentExecutions": [
+    {
+      "id": "exec-6a05c43c",
+      "workspaceId": "ws-socialflow-main",
+      "command": "Create and publish today's Instagram animation",
+      "status": "awaiting_approval",
+      "currentStep": 10,
+      "totalSteps": 10,
+      "logs": [
+        {
+          "agentName": "1. Research Agent",
+          "status": "running",
+          "message": "Scanning trending signals and search volumes for prompt: \"Create and publish today's Instagram animation\"...",
+          "timestamp": "2026-11-11T07:04:04.848Z"
+        },
+        {
+          "agentName": "1. Research Agent",
+          "status": "completed",
+          "message": "Identified high-velocity topic: \"Autonomous AI Workflows\" (Trend Score: 94/100)",
+          "timestamp": "2026-11-11T07:04:04.855Z"
+        },
+        {
+          "agentName": "2. Analytics Agent",
+          "status": "running",
+          "message": "Auditing past 30-day retention and platform engagement profiles...",
+          "timestamp": "2026-11-11T07:04:04.857Z"
+        },
+        {
+          "agentName": "2. Analytics Agent",
+          "status": "completed",
+          "message": "Diagnosed best format: 2D Remotion animations with 1.2s hook duration achieve highest bookmark density.",
+          "timestamp": "2026-11-11T07:04:10.660Z"
+        },
+        {
+          "agentName": "3. Strategy Agent",
+          "status": "running",
+          "message": "Formulating target audience persona, narrative arc, and platform aspect ratio...",
+          "timestamp": "2026-11-11T07:04:10.662Z"
+        },
+        {
+          "agentName": "3. Strategy Agent",
+          "status": "completed",
+          "message": "Strategy locked: INSTAGRAM native delivery (9:16) with educational storytelling.",
+          "timestamp": "2026-11-11T07:04:10.664Z"
+        },
+        {
+          "agentName": "4. Script Agent",
+          "status": "running",
+          "message": "Generating 4-scene video storyboard with kinetic hooks and sound design cues...",
+          "timestamp": "2026-11-11T07:04:10.666Z"
+        },
+        {
+          "agentName": "4. Script Agent",
+          "status": "completed",
+          "message": "Script authored: \"Autonomous AI Workflows: The Autonomous Blueprint\" (Hook: \"Most people get Autonomous AI Workflows completely backward. Here is what actually works.\")",
+          "timestamp": "2026-11-11T07:04:16.984Z"
+        },
+        {
+          "agentName": "5. Animation Agent",
+          "status": "running",
+          "message": "Compiling Remotion 2D programmatic animation composition with dynamic kinetic typography...",
+          "timestamp": "2026-11-11T07:04:16.986Z"
+        },
+        {
+          "agentName": "5. Animation Agent",
+          "status": "completed",
+          "message": "Remotion composition ready: 600 frames @ 30fps.",
+          "timestamp": "2026-11-11T07:04:16.996Z"
+        },
+        {
+          "agentName": "6. Video Editing Agent",
+          "status": "running",
+          "message": "Running FFmpeg: auto-trimming pauses, balancing background audio track, applying transition filters...",
+          "timestamp": "2026-11-11T07:04:17.003Z"
+        },
+        {
+          "agentName": "6. Video Editing Agent",
+          "status": "completed",
+          "message": "Video processed successfully with clean audio normalizer (1080x1920).",
+          "timestamp": "2026-11-11T07:04:17.025Z"
+        },
+        {
+          "agentName": "7. Thumbnail Agent",
+          "status": "running",
+          "message": "Generating typography variations, high-CTR badges, and branded card layouts...",
+          "timestamp": "2026-11-11T07:04:17.050Z"
+        },
+        {
+          "agentName": "7. Thumbnail Agent",
+          "status": "completed",
+          "message": "Branded thumbnail generated with high-contrast headline styling.",
+          "timestamp": "2026-11-11T07:04:17.087Z"
+        },
+        {
+          "agentName": "8. SEO Agent",
+          "status": "running",
+          "message": "Writing platform-native caption and targeted hashtags for instagram...",
+          "timestamp": "2026-11-11T07:04:17.092Z"
+        },
+        {
+          "agentName": "8. SEO Agent",
+          "status": "completed",
+          "message": "SEO tags and caption finalized (6 hashtags included).",
+          "timestamp": "2026-11-11T07:04:18.886Z"
+        },
+        {
+          "agentName": "9. Scheduling Agent",
+          "status": "running",
+          "message": "Computing algorithmic optimal posting window based on audience activity...",
+          "timestamp": "2026-11-11T07:04:18.890Z"
+        },
+        {
+          "agentName": "9. Scheduling Agent",
+          "status": "completed",
+          "message": "Post created and queued for 4:34:18 PM (Approval required: true).",
+          "timestamp": "2026-11-11T07:04:18.934Z"
+        },
+        {
+          "agentName": "10. Publishing Agent",
+          "status": "pending",
+          "message": "Execution paused: Awaiting human operator approval before live broadcasting.",
+          "timestamp": "2026-11-11T07:04:18.936Z"
+        }
+      ],
+      "artifacts": {
+        "researchTopic": {
+          "id": "res-89892c59",
+          "workspaceId": "ws-socialflow-main",
+          "topic": "Autonomous AI Workflows",
+          "category": "Technology & AI Education",
+          "trendScore": 94,
+          "audienceInterest": "Surge in community interest around end-to-end task automation and code-generated animation.",
+          "opportunityAngle": "Highlight how multi-agent consensus eliminates hallucination in automated content creation.",
+          "suggestedPlatforms": [
+            "instagram",
+            "youtube",
+            "linkedin",
+            "x"
+          ],
+          "competitorInsights": "Most accounts post single-prompt chat outputs. Multi-step animated workflows stand out by 4x.",
+          "generatedHook": "Why single AI prompts are failing creators in 2026—and the swarm architecture taking over.",
+          "createdAt": "2026-11-11T07:04:04.852Z"
+        },
+        "script": {
+          "id": "scr-3de8cd61",
+          "workspaceId": "ws-socialflow-main",
+          "title": "Autonomous AI Workflows: The Autonomous Blueprint",
+          "hook": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.",
+          "category": "educational",
+          "language": "English",
+          "targetPlatform": "instagram",
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "durationSeconds": 4,
+              "title": "The Shocking Truth / The Hook",
+              "characterAction": "Surprised character watching exponential metrics spike upward on holographic tablet",
+              "backgroundPrompt": "Deep charcoal minimalist cyber studio with subtle blue geometric lines",
+              "narration": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.",
+              "dialogue": "",
+              "visualEffects": "Snap punch zoom + kinetic word-by-word bold subtitle highlight",
+              "onScreenText": "STOP DOING THIS"
+            },
+            {
+              "sceneNumber": 2,
+              "durationSeconds": 5,
+              "title": "The Friction Point & Breakdown",
+              "characterAction": "Frustrated creator tangled in multiple social platform browser windows",
+              "backgroundPrompt": "Chaotic digital desk morphing into an organized streamlined pipeline",
+              "narration": "Traditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence.",
+              "dialogue": "",
+              "visualEffects": "Red cross-out transform into green verified checkmark",
+              "onScreenText": "The Hidden Bottleneck"
+            },
+            {
+              "sceneNumber": 3,
+              "durationSeconds": 6,
+              "title": "The Algorithmic Solution",
+              "characterAction": "AI Orchestrator bot executing automated code animation and live audio sync",
+              "backgroundPrompt": "High-tech server core glowing with neural pulse waves",
+              "narration": "By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing.",
+              "dialogue": "",
+              "visualEffects": "Smooth kinetic particle wave and split-screen comparison",
+              "onScreenText": "Autonomous Multi-Agent Flow"
+            },
+            {
+              "sceneNumber": 4,
+              "durationSeconds": 5,
+              "title": "Key Takeaway & Call to Action",
+              "characterAction": "Character smiling confidently pointing at SocialFlow AI launch interface",
+              "backgroundPrompt": "Sleek dark gradient with glowing subtle neon sapphire accent",
+              "narration": "Ready to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below.",
+              "dialogue": "",
+              "visualEffects": "Cinematic pull-back with animated handle and subscribe trigger",
+              "onScreenText": "Level Up With SocialFlow"
+            }
+          ],
+          "fullNarration": "Most people get Autonomous AI Workflows completely backward. Here is what actually works. Traditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence. By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing. Ready to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below.",
+          "soundEffectsCues": [
+            "0.0s: Sub-bass boom impact",
+            "4.0s: Cyber glitch transition",
+            "9.2s: High-tech digital data chime",
+            "15.0s: Uplifting sonic riser"
+          ],
+          "bgMusicVibe": "Cinematic Modern Cyber Lo-Fi / High-Retention Tech Pulse (128 BPM)",
+          "estimatedDurationSec": 20,
+          "createdAt": "2026-11-11T07:04:16.981Z"
+        },
+        "animation": {
+          "id": "anim-93d1a617",
+          "workspaceId": "ws-socialflow-main",
+          "scriptId": "scr-3de8cd61",
+          "title": "Autonomous AI Workflows: The Autonomous Blueprint",
+          "aspectRatio": "9:16",
+          "durationFrames": 600,
+          "fps": 30,
+          "scenes": [
+            {
+              "sceneNumber": 1,
+              "durationSeconds": 4,
+              "title": "The Shocking Truth / The Hook",
+              "characterAction": "Surprised character watching exponential metrics spike upward on holographic tablet",
+              "backgroundPrompt": "Deep charcoal minimalist cyber studio with subtle blue geometric lines",
+              "narration": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.",
+              "dialogue": "",
+              "visualEffects": "Snap punch zoom + kinetic word-by-word bold subtitle highlight",
+              "onScreenText": "STOP DOING THIS"
+            },
+            {
+              "sceneNumber": 2,
+              "durationSeconds": 5,
+              "title": "The Friction Point & Breakdown",
+              "characterAction": "Frustrated creator tangled in multiple social platform browser windows",
+              "backgroundPrompt": "Chaotic digital desk morphing into an organized streamlined pipeline",
+              "narration": "Traditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence.",
+              "dialogue": "",
+              "visualEffects": "Red cross-out transform into green verified checkmark",
+              "onScreenText": "The Hidden Bottleneck"
+            },
+            {
+              "sceneNumber": 3,
+              "durationSeconds": 6,
+              "title": "The Algorithmic Solution",
+              "characterAction": "AI Orchestrator bot executing automated code animation and live audio sync",
+              "backgroundPrompt": "High-tech server core glowing with neural pulse waves",
+              "narration": "By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing.",
+              "dialogue": "",
+              "visualEffects": "Smooth kinetic particle wave and split-screen comparison",
+              "onScreenText": "Autonomous Multi-Agent Flow"
+            },
+            {
+              "sceneNumber": 4,
+              "durationSeconds": 5,
+              "title": "Key Takeaway & Call to Action",
+              "characterAction": "Character smiling confidently pointing at SocialFlow AI launch interface",
+              "backgroundPrompt": "Sleek dark gradient with glowing subtle neon sapphire accent",
+              "narration": "Ready to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below.",
+              "dialogue": "",
+              "visualEffects": "Cinematic pull-back with animated handle and subscribe trigger",
+              "onScreenText": "Level Up With SocialFlow"
+            }
+          ],
+          "theme": {
+            "primaryColor": "#3B82F6",
+            "bgColor": "#090A0E",
+            "characterStyle": "2D Minimal Vector Geometric",
+            "fontFamily": "Inter, sans-serif"
+          },
+          "audioTrackUrl": "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=ambient-future-112318.mp3",
+          "status": "completed",
+          "renderProgress": 100,
+          "previewUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80",
+          "createdAt": "2026-11-11T07:04:16.993Z"
+        },
+        "thumbnail": {
+          "id": "thm-a862ec0b",
+          "workspaceId": "ws-socialflow-main",
+          "title": "AUTONOMOUS AI WORKFLOWS: THE AUTONOMOUS BLUEPRINT",
+          "subtitle": "Most people get Autonomous AI Workflows compl",
+          "layout": "bold_centered",
+          "brandColor": "#3B82F6",
+          "aspectRatio": "9:16",
+          "stickers": [
+            "60 FPS",
+            "Autonomous AI",
+            "Case Study"
+          ],
+          "previewUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80",
+          "variations": [
+            "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80",
+            "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80"
+          ],
+          "createdAt": "2026-11-11T07:04:17.080Z"
+        },
+        "seo": {
+          "title": "Stop Doing Autonomous AI Wrong",
+          "caption": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.\n\nTraditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence. By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing.\n\nReady to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below. 👇",
+          "hashtags": [
+            "#AIWorkflows",
+            "#AutonomousAgents",
+            "#ContentAutomation",
+            "#SocialMediaAI",
+            "#AIProductivity",
+            "#FutureOfWork"
+          ],
+          "keywords": [
+            "Autonomous AI Workflows",
+            "AI agents",
+            "content automation",
+            "social media automation",
+            "AI productivity tools",
+            "SocialFlow AI"
+          ],
+          "hooks": [
+            "Most people get Autonomous AI Workflows completely backward.",
+            "Why your AI automation strategy is failing (and how to fix it).",
+            "Want 3x higher retention without spending 10 hours editing?"
+          ],
+          "isLiveGemini": true
+        },
+        "scheduledPost": {
+          "id": "pst-037c0035",
+          "workspaceId": "ws-socialflow-main",
+          "authorId": "usr-admin-01",
+          "title": "Autonomous AI Workflows: The Autonomous Blueprint",
+          "platforms": [
+            "instagram"
+          ],
+          "content": "Most people get Autonomous AI Workflows completely backward. Here is what actually works.\n\nTraditional approaches to Autonomous AI Workflows fail because manual processes introduce friction and inconsistent cadence. By standardizing your workflow into autonomous agents, you produce 3x higher retention without spending 10 hours editing.\n\nReady to automate your social empire? Deploy SocialFlow AI today. Drop your thoughts below. 👇\n\n#AIWorkflows #AutonomousAgents #ContentAutomation #SocialMediaAI #AIProductivity #FutureOfWork",
+          "mediaUrls": [
+            "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80"
+          ],
+          "mediaType": "animation",
+          "status": "pending_approval",
+          "scheduledFor": "2026-11-11T11:04:18.892Z",
+          "metrics": {
+            "likes": 0,
+            "comments": 0,
+            "shares": 0,
+            "saves": 0,
+            "impressions": 0,
+            "reach": 0,
+            "views": 0
+          },
+          "approvalRequired": true,
+          "tags": [
+            "#AIWorkflows",
+            "#AutonomousAgents",
+            "#ContentAutomation",
+            "#SocialMediaAI",
+            "#AIProductivity",
+            "#FutureOfWork"
+          ],
+          "aiGenerated": true,
+          "campaign": "Autonomous AI Daily Pulse",
+          "createdAt": "2026-11-11T07:04:18.892Z",
+          "updatedAt": "2026-11-11T07:04:18.892Z"
+        }
+      },
+      "startedAt": "2026-11-11T07:04:04.843Z",
+      "completedAt": "2026-11-11T07:04:18.945Z"
+    },
     {
       "id": "exec-f307c729",
       "workspaceId": "ws-socialflow-main",
@@ -1571,6 +2453,246 @@
   ],
   "notifications": [
     {
+      "id": "notif-1796001234228",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Post Published Successfully",
+      "message": "Post \"Autonomous AI Workflows: The Autonomous Blueprint\" was broadcast to instagram.",
+      "type": "success",
+      "isRead": false,
+      "link": "/posts",
+      "createdAt": "2026-11-30T01:13:54.228Z"
+    },
+    {
+      "id": "notif-1796001233133",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Post Published Successfully",
+      "message": "Post \"The 3-Second Retention Framework for Technical Content\" was broadcast to instagram, x, facebook.",
+      "type": "success",
+      "isRead": false,
+      "link": "/posts",
+      "createdAt": "2026-11-30T01:13:53.133Z"
+    },
+    {
+      "id": "notif-1796001232004",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Post Published Successfully",
+      "message": "Post \"Why Code-Based Video Beats Generative Diffusion for Typography\" was broadcast to youtube, linkedin.",
+      "type": "success",
+      "isRead": false,
+      "link": "/posts",
+      "createdAt": "2026-11-30T01:13:52.004Z"
+    },
+    {
+      "id": "notif-1796001210065",
+      "workspaceId": "ws-ca102b93",
+      "title": "Publishing Alert",
+      "message": "Failed to publish post: No connected accounts available for target platforms: linkedin, x. Please connect them first.",
+      "type": "error",
+      "isRead": false,
+      "link": "/scheduled",
+      "createdAt": "2026-11-30T01:13:30.065Z"
+    },
+    {
+      "id": "notif-1795755240186",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Post Published Successfully",
+      "message": "Post \"Future Scheduled Post for Next Week\" was broadcast to instagram, x.",
+      "type": "success",
+      "isRead": false,
+      "link": "/posts",
+      "createdAt": "2026-11-27T04:54:00.186Z"
+    },
+    {
+      "id": "notif-1795755238958",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Post Published Successfully",
+      "message": "Post \"Enterprise AI Governance Post (Needs Approval)\" was broadcast to youtube, linkedin.",
+      "type": "success",
+      "isRead": false,
+      "link": "/posts",
+      "createdAt": "2026-11-27T04:53:58.958Z"
+    },
+    {
+      "id": "notif-1795755237740",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Post Published Successfully",
+      "message": "Post \"Autonomous Multi-Agent AI Content Pipeline (E2E Test)\" was broadcast to instagram, linkedin, facebook.",
+      "type": "success",
+      "isRead": false,
+      "link": "/posts",
+      "createdAt": "2026-11-27T04:53:57.740Z"
+    },
+    {
+      "id": "notif-1794471731194",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Disconnected",
+      "message": "Disconnected @sandbox_linkedin_demo. All stored credentials have been revoked and deleted.",
+      "type": "info",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:22:11.194Z"
+    },
+    {
+      "id": "notif-1794471731166",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Disconnected",
+      "message": "Disconnected @sandbox_youtube_demo. All stored credentials have been revoked and deleted.",
+      "type": "info",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:22:11.167Z"
+    },
+    {
+      "id": "notif-1794471731135",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Disconnected",
+      "message": "Disconnected @sandbox_facebook_demo. All stored credentials have been revoked and deleted.",
+      "type": "info",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:22:11.135Z"
+    },
+    {
+      "id": "notif-1794471731098",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Disconnected",
+      "message": "Disconnected @sandbox_instagram_demo. All stored credentials have been revoked and deleted.",
+      "type": "info",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:22:11.098Z"
+    },
+    {
+      "id": "notif-1794471704077",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Connected",
+      "message": "Connected LINKEDIN (@sandbox_linkedin_demo) in Developer Sandbox Mode.",
+      "type": "success",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:21:44.077Z"
+    },
+    {
+      "id": "notif-1794471703867",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Connected",
+      "message": "Connected YOUTUBE (@sandbox_youtube_demo) in Developer Sandbox Mode.",
+      "type": "success",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:21:43.868Z"
+    },
+    {
+      "id": "notif-1794471703630",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Connected",
+      "message": "Connected FACEBOOK (@sandbox_facebook_demo) in Developer Sandbox Mode.",
+      "type": "success",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:21:43.630Z"
+    },
+    {
+      "id": "notif-1794471703339",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Connected",
+      "message": "Connected INSTAGRAM (@sandbox_instagram_demo) in Developer Sandbox Mode.",
+      "type": "success",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:21:43.339Z"
+    },
+    {
+      "id": "notif-1794471180151",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Disconnected",
+      "message": "Disconnected @tester_ai. All stored credentials have been revoked and deleted.",
+      "type": "info",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:13:00.151Z"
+    },
+    {
+      "id": "notif-1794471063797",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Connected",
+      "message": "Connected INSTAGRAM (@tester_ai) with AES-256 encrypted credentials.",
+      "type": "success",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T08:11:03.797Z"
+    },
+    {
+      "id": "notif-1794467301653",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Disconnected",
+      "message": "Disconnected @socialflow_li_7296. All stored credentials have been revoked and deleted.",
+      "type": "info",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T07:08:21.653Z"
+    },
+    {
+      "id": "notif-1794467301641",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Account Reconnected",
+      "message": "SocialFlow Enterprise (@socialflow_li_7296) has been successfully reconnected and synced.",
+      "type": "success",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T07:08:21.641Z"
+    },
+    {
+      "id": "notif-1794467301629",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Channel Connected",
+      "message": "Connected LINKEDIN (@socialflow_li_7296) with AES-256 encrypted credentials.",
+      "type": "success",
+      "isRead": false,
+      "link": "/accounts",
+      "createdAt": "2026-11-12T07:08:21.629Z"
+    },
+    {
+      "id": "notif-1794380658939",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Autonomous Workflow Completed: Approval Needed",
+      "message": "The 10-agent swarm generated \"Autonomous AI Workflows: The Autonomous Blueprint\". Review and approve to publish.",
+      "type": "info",
+      "isRead": false,
+      "link": "/calendar",
+      "createdAt": "2026-11-11T07:04:18.939Z"
+    },
+    {
+      "id": "notif-1794377230391",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Publishing Alert",
+      "message": "Failed to publish post: instagram: Instagram Graph API credentials not configured in environment. Connect live Meta App credentials in Settings to dispatch.",
+      "type": "error",
+      "isRead": false,
+      "link": "/scheduled",
+      "createdAt": "2026-11-11T06:07:10.391Z"
+    },
+    {
+      "id": "notif-1794377228151",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Publishing Alert",
+      "message": "Failed to publish post: instagram: Instagram Graph API credentials not configured in environment. Connect live Meta App credentials in Settings to dispatch.; x: X (Twitter) Developer API v2 credentials not configured in environment.; facebook: Facebook Graph API credentials not configured in environment.",
+      "type": "error",
+      "isRead": false,
+      "link": "/scheduled",
+      "createdAt": "2026-11-11T06:07:08.151Z"
+    },
+    {
+      "id": "notif-1794376693546",
+      "workspaceId": "ws-socialflow-main",
+      "title": "Plan Updated",
+      "message": "Your workspace subscription has been upgraded to Agency Scale.",
+      "type": "success",
+      "isRead": false,
+      "link": "/billing",
+      "createdAt": "2026-11-11T05:58:13.546Z"
+    },
+    {
       "id": "notif-1794124133981",
       "workspaceId": "ws-socialflow-main",
       "title": "Autonomous Workflow Completed: Approval Needed",
@@ -1615,13 +2737,13 @@
     {
       "id": "sub-01",
       "workspaceId": "ws-socialflow-main",
-      "planId": "pro",
+      "planId": "agency",
       "status": "active",
       "billingInterval": "monthly",
       "currentPeriodEnd": "2026-12-02T07:48:22.634Z",
-      "aiGenerationsLimit": 500,
+      "aiGenerationsLimit": 10000,
       "aiGenerationsUsed": 84,
-      "connectedAccountsLimit": 10
+      "connectedAccountsLimit": 100
     },
     {
       "id": "sub-de5e69ab",
@@ -1630,6 +2752,61 @@
       "status": "active",
       "billingInterval": "monthly",
       "currentPeriodEnd": "2026-12-08T08:06:26.143Z",
+      "aiGenerationsLimit": 500,
+      "aiGenerationsUsed": 0,
+      "connectedAccountsLimit": 10
+    },
+    {
+      "id": "sub-f5003876",
+      "workspaceId": "ws-d89a1ce2",
+      "planId": "pro",
+      "status": "active",
+      "billingInterval": "monthly",
+      "currentPeriodEnd": "2026-12-11T05:47:30.070Z",
+      "aiGenerationsLimit": 500,
+      "aiGenerationsUsed": 0,
+      "connectedAccountsLimit": 10
+    },
+    {
+      "id": "sub-b283a915",
+      "workspaceId": "ws-76dfa7eb",
+      "planId": "pro",
+      "status": "active",
+      "billingInterval": "monthly",
+      "currentPeriodEnd": "2026-12-11T07:16:56.328Z",
+      "aiGenerationsLimit": 500,
+      "aiGenerationsUsed": 0,
+      "connectedAccountsLimit": 10
+    },
+    {
+      "id": "sub-2e1d3f39",
+      "workspaceId": "ws-ca102b93",
+      "planId": "pro",
+      "status": "active",
+      "billingInterval": "monthly",
+      "currentPeriodEnd": "2026-12-11T07:22:09.673Z",
+      "aiGenerationsLimit": 500,
+      "aiGenerationsUsed": 0,
+      "connectedAccountsLimit": 10
+    },
+    {
+      "id": "sub-5c4cc03f",
+      "workspaceId": "ws-f8506d9d",
+      "planId": "pro",
+      "status": "active",
+      "billingInterval": "monthly",
+      "currentPeriodEnd": "2026-12-12T07:08:18.923Z",
+      "aiGenerationsLimit": 500,
+      "aiGenerationsUsed": 0,
+      "connectedAccountsLimit": 10
+    },
+    {
+      "id": "sub-42cc0ca6",
+      "workspaceId": "ws-a2472a67",
+      "planId": "pro",
+      "status": "active",
+      "billingInterval": "monthly",
+      "currentPeriodEnd": "2026-12-12T07:23:23.716Z",
       "aiGenerationsLimit": 500,
       "aiGenerationsUsed": 0,
       "connectedAccountsLimit": 10

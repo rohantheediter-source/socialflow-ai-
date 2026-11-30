@@ -61,27 +61,33 @@ export const AnalyticsPage: React.FC = () => {
         </div>
 
         {/* Chart View Switcher */}
-        <div className="flex items-center gap-1 bg-sf-surface border border-sf-border p-1 rounded-md self-start">
+        <div className="flex items-center gap-1 bg-[#101827]/80 backdrop-blur-md border border-[#1F2E47] p-1 rounded-xl self-start">
           <button
             onClick={() => setActiveTab('reach')}
-            className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
-              activeTab === 'reach' ? 'bg-sf-subtle text-white font-semibold' : 'text-sf-dim hover:text-white'
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              activeTab === 'reach'
+                ? 'bg-gradient-to-r from-primary-blue to-accent-purple text-white font-semibold shadow-md shadow-primary-blue/25'
+                : 'text-secondary-slate hover:text-white hover:bg-[#151F30]'
             }`}
           >
             Reach & Views
           </button>
           <button
             onClick={() => setActiveTab('engagement')}
-            className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
-              activeTab === 'engagement' ? 'bg-sf-subtle text-white font-semibold' : 'text-sf-dim hover:text-white'
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              activeTab === 'engagement'
+                ? 'bg-gradient-to-r from-primary-blue to-accent-purple text-white font-semibold shadow-md shadow-primary-blue/25'
+                : 'text-secondary-slate hover:text-white hover:bg-[#151F30]'
             }`}
           >
             Engagement Rate
           </button>
           <button
             onClick={() => setActiveTab('growth')}
-            className={`px-3 py-1 rounded text-xs font-medium transition-colors ${
-              activeTab === 'growth' ? 'bg-sf-subtle text-white font-semibold' : 'text-sf-dim hover:text-white'
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              activeTab === 'growth'
+                ? 'bg-gradient-to-r from-primary-blue to-accent-purple text-white font-semibold shadow-md shadow-primary-blue/25'
+                : 'text-secondary-slate hover:text-white hover:bg-[#151F30]'
             }`}
           >
             Follower Velocity
@@ -95,80 +101,80 @@ export const AnalyticsPage: React.FC = () => {
           label="Total Impressions"
           value={metrics ? metrics.totalImpressions.toLocaleString() : '1,946,400'}
           change={14.8}
-          icon={<Eye className="w-4 h-4" />}
+          icon={<Eye className="w-4 h-4 text-highlight-cyan" />}
         />
         <MetricCard
           label="Total Organic Reach"
           value={metrics ? metrics.totalReach.toLocaleString() : '1,208,000'}
           change={12.1}
-          icon={<Users className="w-4 h-4" />}
+          icon={<Users className="w-4 h-4 text-primary-blue" />}
         />
         <MetricCard
           label="Total Video Views"
           value={metrics ? metrics.totalViews.toLocaleString() : '875,880'}
           change={21.6}
-          icon={<Film className="w-4 h-4" />}
+          icon={<Film className="w-4 h-4 text-accent-purple" />}
         />
         <MetricCard
           label="Avg Engagement Rate"
           value={metrics ? `${metrics.avgEngagementRate}%` : '4.82%'}
           change={-2.4}
-          icon={<Heart className="w-4 h-4" />}
+          icon={<Heart className="w-4 h-4 text-pink-400" />}
         />
       </div>
 
       {/* Secondary Micro KPIs */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="bg-sf-surface border border-sf-border rounded-lg p-3 text-xs">
-          <span className="text-sf-dim flex items-center gap-1.5 mb-1">
+        <div className="glass-card rounded-xl p-3.5 text-xs">
+          <span className="text-secondary-slate flex items-center gap-1.5 mb-1.5 font-medium">
             <Heart className="w-3.5 h-3.5 text-pink-400" />
             Total Likes (30d)
           </span>
-          <span className="text-base font-semibold text-white">
+          <span className="text-lg font-bold text-white tracking-tight">
             {metrics ? metrics.totalLikes.toLocaleString() : '48,200'}
           </span>
         </div>
-        <div className="bg-sf-surface border border-sf-border rounded-lg p-3 text-xs">
-          <span className="text-sf-dim flex items-center gap-1.5 mb-1">
-            <MessageSquare className="w-3.5 h-3.5 text-blue-400" />
+        <div className="glass-card rounded-xl p-3.5 text-xs">
+          <span className="text-secondary-slate flex items-center gap-1.5 mb-1.5 font-medium">
+            <MessageSquare className="w-3.5 h-3.5 text-primary-blue" />
             Total Comments
           </span>
-          <span className="text-base font-semibold text-white">
+          <span className="text-lg font-bold text-white tracking-tight">
             {metrics ? metrics.totalComments.toLocaleString() : '6,140'}
           </span>
         </div>
-        <div className="bg-sf-surface border border-sf-border rounded-lg p-3 text-xs">
-          <span className="text-sf-dim flex items-center gap-1.5 mb-1">
-            <Share2 className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="glass-card rounded-xl p-3.5 text-xs">
+          <span className="text-secondary-slate flex items-center gap-1.5 mb-1.5 font-medium">
+            <Share2 className="w-3.5 h-3.5 text-highlight-cyan" />
             Total Shares
           </span>
-          <span className="text-base font-semibold text-white">
+          <span className="text-lg font-bold text-white tracking-tight">
             {metrics ? metrics.totalShares.toLocaleString() : '12,480'}
           </span>
         </div>
-        <div className="bg-sf-surface border border-sf-border rounded-lg p-3 text-xs">
-          <span className="text-sf-dim flex items-center gap-1.5 mb-1">
-            <Clock className="w-3.5 h-3.5 text-purple-400" />
+        <div className="glass-card rounded-xl p-3.5 text-xs">
+          <span className="text-secondary-slate flex items-center gap-1.5 mb-1.5 font-medium">
+            <Clock className="w-3.5 h-3.5 text-accent-purple" />
             Watch Time (Hours)
           </span>
-          <span className="text-base font-semibold text-white">
+          <span className="text-lg font-bold text-white tracking-tight">
             {metrics ? (metrics.videoWatchTimeMinutes / 60).toFixed(0) : '808'} hrs
           </span>
         </div>
       </div>
 
       {/* Main Time-Series Visualization */}
-      <div className="bg-sf-surface border border-sf-border rounded-lg p-5">
-        <div className="flex items-center justify-between mb-4">
+      <div className="glass-card rounded-2xl p-6">
+        <div className="flex items-center justify-between mb-5">
           <div>
-            <h3 className="text-sm font-semibold text-white">
+            <h3 className="text-base font-semibold text-white tracking-tight">
               {activeTab === 'reach' && '30-Day Impressions & Organic Reach Trajectory'}
               {activeTab === 'engagement' && '30-Day Engagement Rate & Video Retention'}
               {activeTab === 'growth' && 'Daily Net Follower Growth Velocity'}
             </h3>
-            <p className="text-[11px] text-sf-dim">Aggregated data across all connected channels</p>
+            <p className="text-xs text-secondary-slate mt-0.5">Aggregated data across all connected channels</p>
           </div>
-          <span className="text-xs font-mono text-sf-dim">Last 30 Days</span>
+          <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#101827] text-highlight-cyan border border-[#1F2E47]">Last 30 Days</span>
         </div>
 
         <div className="h-72 w-full">
@@ -177,43 +183,43 @@ export const AnalyticsPage: React.FC = () => {
               <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorImp" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#3B82F6" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#477BFF" stopOpacity={0.45} />
+                    <stop offset="95%" stopColor="#477BFF" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="colorReach" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10B981" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#26D9E8" stopOpacity={0.45} />
+                    <stop offset="95%" stopColor="#26D9E8" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1A1D24" vertical={false} />
-                <XAxis dataKey="date" stroke="#64748B" fontSize={11} tickLine={false} />
-                <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1F2E47" vertical={false} opacity={0.6} />
+                <XAxis dataKey="date" stroke="#94A3B8" fontSize={11} tickLine={false} />
+                <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#111318', borderColor: '#232832', borderRadius: '8px', fontSize: '12px' }}
+                  contentStyle={{ backgroundColor: '#151F30', borderColor: '#1F2E47', borderRadius: '12px', fontSize: '12px', color: '#F5F7FF', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}
                 />
-                <Area type="monotone" dataKey="impressions" stroke="#3B82F6" fillOpacity={1} fill="url(#colorImp)" name="Impressions" />
-                <Area type="monotone" dataKey="reach" stroke="#10B981" fillOpacity={1} fill="url(#colorReach)" name="Reach" />
+                <Area type="monotone" dataKey="impressions" stroke="#477BFF" strokeWidth={2} fillOpacity={1} fill="url(#colorImp)" name="Impressions" />
+                <Area type="monotone" dataKey="reach" stroke="#26D9E8" strokeWidth={2} fillOpacity={1} fill="url(#colorReach)" name="Reach" />
               </AreaChart>
             ) : activeTab === 'engagement' ? (
               <LineChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1A1D24" vertical={false} />
-                <XAxis dataKey="date" stroke="#64748B" fontSize={11} tickLine={false} />
-                <YAxis stroke="#64748B" fontSize={11} tickLine={false} unit="%" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1F2E47" vertical={false} opacity={0.6} />
+                <XAxis dataKey="date" stroke="#94A3B8" fontSize={11} tickLine={false} />
+                <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} unit="%" />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#111318', borderColor: '#232832', borderRadius: '8px', fontSize: '12px' }}
+                  contentStyle={{ backgroundColor: '#151F30', borderColor: '#1F2E47', borderRadius: '12px', fontSize: '12px', color: '#F5F7FF', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}
                 />
-                <Line type="monotone" dataKey="engagementRate" stroke="#F59E0B" strokeWidth={2} dot={false} name="Engagement Rate %" />
-                <Line type="monotone" dataKey="retention" stroke="#8B5CF6" strokeWidth={2} dot={false} name="Retention %" />
+                <Line type="monotone" dataKey="engagementRate" stroke="#477BFF" strokeWidth={2.5} dot={false} name="Engagement Rate %" />
+                <Line type="monotone" dataKey="retention" stroke="#9B6DFF" strokeWidth={2.5} dot={false} name="Retention %" />
               </LineChart>
             ) : (
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1A1D24" vertical={false} />
-                <XAxis dataKey="date" stroke="#64748B" fontSize={11} tickLine={false} />
-                <YAxis stroke="#64748B" fontSize={11} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1F2E47" vertical={false} opacity={0.6} />
+                <XAxis dataKey="date" stroke="#94A3B8" fontSize={11} tickLine={false} />
+                <YAxis stroke="#94A3B8" fontSize={11} tickLine={false} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#111318', borderColor: '#232832', borderRadius: '8px', fontSize: '12px' }}
+                  contentStyle={{ backgroundColor: '#151F30', borderColor: '#1F2E47', borderRadius: '12px', fontSize: '12px', color: '#F5F7FF', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}
                 />
-                <Bar dataKey="followersGrowth" fill="#3B82F6" radius={[4, 4, 0, 0]} name="Net New Followers" />
+                <Bar dataKey="followersGrowth" fill="url(#colorImp)" stroke="#477BFF" radius={[6, 6, 0, 0]} name="Net New Followers" />
               </BarChart>
             )}
           </ResponsiveContainer>
@@ -221,31 +227,31 @@ export const AnalyticsPage: React.FC = () => {
       </div>
 
       {/* Platform Breakdown Table */}
-      <div className="bg-sf-surface border border-sf-border rounded-lg p-5">
-        <h3 className="text-sm font-semibold text-white mb-3">Performance Breakdown by Platform</h3>
+      <div className="glass-card rounded-2xl p-6">
+        <h3 className="text-base font-semibold text-white tracking-tight mb-4">Performance Breakdown by Platform</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="text-sf-dim border-b border-sf-border font-medium">
+            <thead className="text-secondary-slate border-b border-[#1F2E47] font-medium">
               <tr>
-                <th className="pb-2.5">Platform</th>
-                <th className="pb-2.5">Account Handle</th>
-                <th className="pb-2.5">Total Followers</th>
-                <th className="pb-2.5">30d Impressions</th>
-                <th className="pb-2.5">30d Reach</th>
-                <th className="pb-2.5 text-right">Engagement Rate</th>
+                <th className="pb-3">Platform</th>
+                <th className="pb-3">Account Handle</th>
+                <th className="pb-3">Total Followers</th>
+                <th className="pb-3">30d Impressions</th>
+                <th className="pb-3">30d Reach</th>
+                <th className="pb-3 text-right">Engagement Rate</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-sf-border/60">
+            <tbody className="divide-y divide-[#1F2E47]/60">
               {platformBreakdown.map((row) => (
-                <tr key={row.handle} className="hover:bg-sf-hover/30">
-                  <td className="py-3">
+                <tr key={row.handle} className="hover:bg-[#101827]/40 transition-colors">
+                  <td className="py-3.5">
                     <PlatformBadge platform={row.platform} />
                   </td>
-                  <td className="py-3 font-mono font-medium text-white">{row.handle}</td>
-                  <td className="py-3 text-sf-muted">{row.followers.toLocaleString()}</td>
-                  <td className="py-3 text-sf-muted">{row.impressions.toLocaleString()}</td>
-                  <td className="py-3 text-sf-muted">{row.reach.toLocaleString()}</td>
-                  <td className="py-3 text-right font-mono font-semibold text-emerald-400">
+                  <td className="py-3.5 font-mono font-medium text-white">{row.handle}</td>
+                  <td className="py-3.5 text-secondary-slate">{row.followers.toLocaleString()}</td>
+                  <td className="py-3.5 text-secondary-slate">{row.impressions.toLocaleString()}</td>
+                  <td className="py-3.5 text-secondary-slate">{row.reach.toLocaleString()}</td>
+                  <td className="py-3.5 text-right font-mono font-semibold text-highlight-cyan">
                     {row.engagementRate}%
                   </td>
                 </tr>

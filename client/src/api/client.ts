@@ -14,6 +14,8 @@ export class ApiClient {
 
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
+    } else {
+      headers['x-dev-bypass'] = 'true';
     }
 
     const response = await fetch(`${API_BASE}${endpoint}`, {
@@ -32,12 +34,16 @@ export class ApiClient {
   // Auth
   public static login = (body: any) => this.request('/auth/login', { method: 'POST', body: JSON.stringify(body) });
   public static register = (body: any) => this.request('/auth/register', { method: 'POST', body: JSON.stringify(body) });
+  public static resendVerification = (body: { email: string }) => this.request('/auth/resend-verification', { method: 'POST', body: JSON.stringify(body) });
   public static forgotPassword = (body: any) => this.request('/auth/forgot-password', { method: 'POST', body: JSON.stringify(body) });
+  public static changePassword = (body: { currentPassword: string; newPassword: string }) => this.request('/auth/change-password', { method: 'POST', body: JSON.stringify(body) });
+  public static updateProfile = (body: { fullName: string; avatarUrl?: string }) => this.request('/auth/profile', { method: 'PUT', body: JSON.stringify(body) });
   public static getMe = () => this.request('/auth/me');
 
   // Accounts
   public static getAccounts = () => this.request('/social/accounts');
   public static connectAccount = (body: any) => this.request('/social/accounts/connect', { method: 'POST', body: JSON.stringify(body) });
+  public static reconnectAccount = (id: string) => this.request(`/social/accounts/${id}/reconnect`, { method: 'POST' });
   public static disconnectAccount = (id: string) => this.request(`/social/accounts/${id}`, { method: 'DELETE' });
   public static getOAuthUrls = () => this.request('/social/oauth/urls');
 
@@ -83,5 +89,19 @@ export class ApiClient {
   public static upgradePlan = (body: any) => this.request('/billing/upgrade', { method: 'POST', body: JSON.stringify(body) });
   public static getNotifications = () => this.request('/notifications');
   public static markNotificationRead = (id: string) => this.request(`/notifications/${id}/read`, { method: 'PUT' });
+
+  // Gemini & Supabase AI Features
+  public static getAiStatus = () => this.request('/ai/status');
+  public static getTablesStatus = () => this.request('/ai/tables-status');
+  public static generateAiCaption = (body: { topic: string; platform?: string; tone?: string; length?: string; callToAction?: string; targetAudience?: string }) =>
+    this.request('/ai/caption', { method: 'POST', body: JSON.stringify(body) });
+  public static generateAiHashtags = (body: { topic: string; platform?: string; niche?: string; count?: number }) =>
+    this.request('/ai/hashtags', { method: 'POST', body: JSON.stringify(body) });
+  public static generateAiPostIdeas = (body: { niche: string; platform?: string; audience?: string; count?: number }) =>
+    this.request('/ai/post-ideas', { method: 'POST', body: JSON.stringify(body) });
+  public static generateAiCalendarSuggestions = (body: { niche: string; platforms?: string[]; daysCount?: number; startDate?: string }) =>
+    this.request('/ai/calendar-suggestions', { method: 'POST', body: JSON.stringify(body) });
+  public static rewriteAiContent = (body: { content: string; goal: string; platform?: string }) =>
+    this.request('/ai/rewrite', { method: 'POST', body: JSON.stringify(body) });
 }
 

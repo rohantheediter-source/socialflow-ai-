@@ -4,10 +4,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Play,
-  Trash2,
-  Calendar,
-  Sparkles,
-  ArrowRight
+  Trash2
 } from 'lucide-react';
 import { PlatformBadge } from '../components/PlatformBadge';
 import { ApiClient } from '../api/client';
@@ -15,7 +12,7 @@ import { Post } from '../types';
 
 export const ScheduledPostsPage: React.FC = () => {
   const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   useEffect(() => {
     loadPosts();
@@ -69,13 +66,13 @@ export const ScheduledPostsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">Scheduled Posts Queue</h2>
-          <p className="text-xs text-sf-muted mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-white">Scheduled Posts Pipeline</h2>
+          <p className="text-xs text-secondary-slate mt-1">
             Active publishing pipeline. Review pending AI-generated posts, manage approvals, and force immediate dispatches.
           </p>
         </div>
 
-        <span className="text-xs font-mono px-2.5 py-1 bg-sf-subtle text-sf-muted border border-sf-border rounded self-start">
+        <span className="text-xs font-mono px-3 py-1 bg-[#101827] text-secondary-slate border border-[#1F2E47] rounded-full self-start font-medium">
           {posts.length} Active in Queue
         </span>
       </div>
@@ -85,49 +82,49 @@ export const ScheduledPostsPage: React.FC = () => {
         {posts.map((p) => (
           <div
             key={p.id}
-            className="bg-sf-surface border border-sf-border rounded-lg p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:border-sf-border/90 transition-colors"
+            className="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[#1F2E47] hover:border-primary-blue/50 hover:shadow-glow-blue transition-all"
           >
             <div className="space-y-2 flex-1">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 {p.platforms.map((plat) => (
                   <PlatformBadge key={plat} platform={plat} size="sm" />
                 ))}
 
                 <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded font-semibold uppercase ${
+                  className={`text-[10px] font-mono px-2.5 py-0.5 rounded-full font-semibold uppercase ${
                     p.status === 'pending_approval'
-                      ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
                       : p.status === 'failed'
-                      ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
-                      : 'bg-blue-500/10 text-blue-400 border border-blue-500/20'
+                      ? 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
+                      : 'bg-primary-blue/15 text-highlight-cyan border border-primary-blue/30'
                   }`}
                 >
                   {p.status.replace('_', ' ')}
                 </span>
 
-                <span className="text-xs text-sf-dim flex items-center gap-1 font-mono">
-                  <Clock className="w-3 h-3" />
+                <span className="text-xs text-secondary-slate flex items-center gap-1 font-mono">
+                  <Clock className="w-3 h-3 text-secondary-slate" />
                   {new Date(p.scheduledFor || p.createdAt).toLocaleString()}
                 </span>
               </div>
 
-              <h4 className="text-sm font-semibold text-white">{p.title || 'Untitled Scheduled Broadcast'}</h4>
-              <p className="text-xs text-sf-muted line-clamp-2 leading-relaxed">{p.content}</p>
+              <h4 className="text-sm font-bold text-white tracking-tight">{p.title || 'Untitled Scheduled Broadcast'}</h4>
+              <p className="text-xs text-secondary-slate line-clamp-2 leading-relaxed">{p.content}</p>
 
               {p.failureReason && (
-                <div className="p-2 rounded bg-rose-500/10 border border-rose-500/20 text-[11px] text-rose-400 flex items-center gap-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-[11px] text-rose-300 flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
                   <span>Error: {p.failureReason}</span>
                 </div>
               )}
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-2 self-start md:self-center">
+            <div className="flex items-center gap-2.5 self-start md:self-center">
               {p.status === 'pending_approval' && (
                 <button
                   onClick={() => handleApprove(p.id)}
-                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-semibold flex items-center gap-1 transition-colors shadow-sm"
+                  className="px-3.5 py-2 bg-gradient-to-r from-amber-500 to-amber-600 text-black rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Approve Post</span>
@@ -136,17 +133,17 @@ export const ScheduledPostsPage: React.FC = () => {
 
               <button
                 onClick={() => handlePublishNow(p.id)}
-                className="px-3 py-1.5 bg-sf-subtle hover:bg-sf-hover text-white border border-sf-border rounded text-xs font-medium flex items-center gap-1 transition-colors"
+                className="btn-primary text-xs py-2 px-3.5 flex items-center gap-1.5"
                 title="Publish to platform immediately"
               >
-                <Play className="w-3 h-3 fill-current text-blue-400" />
+                <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Publish Now</span>
               </button>
 
               <button
                 onClick={() => handleDelete(p.id)}
-                className="p-1.5 rounded hover:bg-rose-500/10 text-sf-dim hover:text-rose-400 transition-colors"
-                title="Delete Post"
+                className="p-2 rounded-xl bg-[#101827] hover:bg-rose-500/20 text-secondary-slate hover:text-rose-400 border border-[#1F2E47] transition-colors"
+                title="Cancel & Delete"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -154,15 +151,14 @@ export const ScheduledPostsPage: React.FC = () => {
           </div>
         ))}
 
-        {posts.length === 0 && !loading && (
-          <div className="bg-sf-surface border border-sf-border rounded-lg p-8 text-center text-sf-dim">
-            <Clock className="w-8 h-8 mx-auto mb-2 opacity-50" />
-            <h4 className="text-sm font-semibold text-white">Queue is Clear</h4>
-            <p className="text-xs mt-1">No scheduled posts or pending approvals at this time.</p>
+        {posts.length === 0 && (
+          <div className="glass-card rounded-2xl border border-[#1F2E47] p-8 text-center text-secondary-slate">
+            <Clock className="w-8 h-8 mx-auto mb-2 opacity-40 text-highlight-cyan" />
+            <h4 className="text-sm font-bold text-white">No scheduled posts</h4>
+            <p className="text-xs mt-1">Schedule posts from the Calendar or AI Agent Swarm.</p>
           </div>
         )}
       </div>
     </div>
   );
 };
-

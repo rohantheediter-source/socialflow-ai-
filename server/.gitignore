@@ -1,0 +1,14 @@
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build
+node_modules/
+dist/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+

@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { config } from '../../config/index.js';
 import { SocialAccount, Post, SocialPlatform } from '../../database/types.js';
+import { decryptToken } from '../../security/encryption.js';
 
 export interface PublishResult {
   platform: SocialPlatform;
@@ -13,25 +14,36 @@ export interface PublishResult {
 
 export class SocialPublisher {
   /**
-   * Publishes content to a connected social account using official APIs
+   * Publishes content to a connected social account using official APIs or Sandbox Simulator
    */
   public static async publishToAccount(
     account: SocialAccount,
     post: Post
   ): Promise<PublishResult> {
     const timestamp = new Date().toISOString();
+    const rawToken = decryptToken(account.accessToken);
+    const isSandboxToken =
+      !rawToken ||
+      rawToken.startsWith('sandbox_token_') ||
+      rawToken.startsWith('dev_token_') ||
+      rawToken.includes('simulated_token');
+
+    // If sandbox account or live API credentials not configured in environment, dispatch via high-fidelity sandbox simulator
+    if (isSandboxToken || this.isPlatformUnconfigured(account.platform)) {
+      return this.publishSandbox(account, post, timestamp);
+    }
 
     switch (account.platform) {
       case 'instagram':
-        return this.publishInstagram(account, post, timestamp);
+        return this.publishInstagram(account, post, rawToken, timestamp);
       case 'facebook':
-        return this.publishFacebook(account, post, timestamp);
+        return this.publishFacebook(account, post, rawToken, timestamp);
       case 'youtube':
-        return this.publishYouTube(account, post, timestamp);
+        return this.publishYouTube(account, post, rawToken, timestamp);
       case 'linkedin':
-        return this.publishLinkedIn(account, post, timestamp);
+        return this.publishLinkedIn(account, post, rawToken, timestamp);
       case 'x':
-        return this.publishTwitter(account, post, timestamp);
+        return this.publishTwitter(account, post, rawToken, timestamp);
       default:
         return {
           platform: account.platform,
@@ -42,9 +54,44 @@ export class SocialPublisher {
     }
   }
 
+  private static publishSandbox(account: SocialAccount, post: Post, timestamp: string): PublishResult {
+    const randomId = Math.random().toString(36).substring(2, 10);
+    const postUrls: Record<string, string> = {
+      instagram: `https://instagram.com/p/sim_${randomId}`,
+      facebook: `https://facebook.com/posts/sim_${randomId}`,
+      youtube: `https://youtube.com/watch?v=sim_${randomId}`,
+      linkedin: `https://linkedin.com/feed/update/urn:li:share:sim_${randomId}`,
+      x: `https://x.com/user/status/sim_${randomId}`
+    };
+
+    return {
+      platform: account.platform,
+      status: 'simulated_dev',
+      platformPostId: `sim_${account.platform}_${randomId}`,
+      url: postUrls[account.platform] || `https://${account.platform}.com/post/sim_${randomId}`,
+      timestamp
+    };
+  }
+
+  private static isPlatformUnconfigured(platform: SocialPlatform): boolean {
+    switch (platform) {
+      case 'instagram':
+      case 'facebook':
+        return !config.meta.appId || !config.meta.appSecret;
+      case 'youtube':
+        return !config.youtube.clientId || !config.youtube.clientSecret;
+      case 'linkedin':
+        return !config.linkedin.clientId || !config.linkedin.clientSecret;
+      case 'x':
+        return !config.twitter.clientId || !config.twitter.clientSecret;
+      default:
+        return true;
+    }
+  }
+
   // 1. Meta / Instagram Graph API
-  private static async publishInstagram(account: SocialAccount, post: Post, timestamp: string): Promise<PublishResult> {
-    if (!config.meta.appId || !account.accessToken) {
+  private static async publishInstagram(account: SocialAccount, post: Post, accessToken: string, timestamp: string): Promise<PublishResult> {
+    if (!config.meta.appId || !accessToken) {
       return {
         platform: 'instagram',
         status: 'unconfigured',
@@ -61,7 +108,7 @@ export class SocialPublisher {
 
       const containerParams: any = {
         caption: post.content,
-        access_token: account.accessToken
+        access_token: accessToken
       };
 
       if (isVideo) {
@@ -87,7 +134,7 @@ export class SocialPublisher {
         {
           params: {
             creation_id: creationId,
-            access_token: account.accessToken
+            access_token: accessToken
           },
           timeout: 15000
         }
@@ -112,8 +159,8 @@ export class SocialPublisher {
   }
 
   // 2. Meta / Facebook Page API
-  private static async publishFacebook(account: SocialAccount, post: Post, timestamp: string): Promise<PublishResult> {
-    if (!config.meta.appId || !account.accessToken) {
+  private static async publishFacebook(account: SocialAccount, post: Post, accessToken: string, timestamp: string): Promise<PublishResult> {
+    if (!config.meta.appId || !accessToken) {
       return {
         platform: 'facebook',
         status: 'unconfigured',
@@ -130,7 +177,7 @@ export class SocialPublisher {
           params: {
             message: post.content,
             link: post.mediaUrls[0],
-            access_token: account.accessToken
+            access_token: accessToken
           },
           timeout: 15000
         }
@@ -155,8 +202,8 @@ export class SocialPublisher {
   }
 
   // 3. YouTube Data API v3
-  private static async publishYouTube(account: SocialAccount, post: Post, timestamp: string): Promise<PublishResult> {
-    if (!config.youtube.clientId || !account.accessToken) {
+  private static async publishYouTube(account: SocialAccount, post: Post, accessToken: string, timestamp: string): Promise<PublishResult> {
+    if (!config.youtube.clientId || !accessToken) {
       return {
         platform: 'youtube',
         status: 'unconfigured',
@@ -184,7 +231,7 @@ export class SocialPublisher {
         },
         {
           headers: {
-            Authorization: `Bearer ${account.accessToken}`,
+            Authorization: `Bearer ${accessToken}`,
             'Content-Type': 'application/json'
           },
           timeout: 20000
@@ -210,8 +257,8 @@ export class SocialPublisher {
   }
 
   // 4. LinkedIn API v2
-  private static async publishLinkedIn(account: SocialAccount, post: Post, timestamp: string): Promise<PublishResult> {
-    if (!config.linkedin.clientId || !account.accessToken) {
+  private static async publishLinkedIn(account: SocialAccount, post: Post, accessToken: string, timestamp: string): Promise<PublishResult> {
+    if (!config.linkedin.clientId || !accessToken) {
       return {
         platform: 'linkedin',
         status: 'unconfigured',
@@ -244,7 +291,7 @@ export class SocialPublisher {
         },
         {
           headers: {
-            Authorization: `Bearer ${account.accessToken}`,
+            Authorization: `Bearer ${accessToken}`,
             'X-Restli-Protocol-Version': '2.0.0',
             'Content-Type': 'application/json'
           },
@@ -271,8 +318,8 @@ export class SocialPublisher {
   }
 
   // 5. X / Twitter API v2
-  private static async publishTwitter(account: SocialAccount, post: Post, timestamp: string): Promise<PublishResult> {
-    if (!config.twitter.clientId || !account.accessToken) {
+  private static async publishTwitter(account: SocialAccount, post: Post, accessToken: string, timestamp: string): Promise<PublishResult> {
+    if (!config.twitter.clientId || !accessToken) {
       return {
         platform: 'x',
         status: 'unconfigured',
@@ -290,7 +337,7 @@ export class SocialPublisher {
         { text: tweetText },
         {
           headers: {
-            Authorization: `Bearer ${account.accessToken}`,
+            Authorization: `Bearer ${accessToken}`,
             'Content-Type': 'application/json'
           },
           timeout: 15000

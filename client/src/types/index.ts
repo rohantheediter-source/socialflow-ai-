@@ -8,6 +8,7 @@ export interface User {
   fullName: string;
   role: string;
   avatarUrl?: string;
+  emailVerified?: boolean;
 }
 
 export interface Workspace {
@@ -32,7 +33,8 @@ export interface SocialAccount {
   handle: string;
   displayName: string;
   avatarUrl?: string;
-  accessToken: string;
+  accessToken?: string;
+  hasAccessToken?: boolean;
   scopes: string[];
   status: 'connected' | 'needs_refresh' | 'disconnected';
   followerCount: number;

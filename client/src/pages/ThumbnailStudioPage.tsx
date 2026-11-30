@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Image, Sparkles, Download, Layers, Palette, RefreshCw } from 'lucide-react';
+import { Sparkles, Layers } from 'lucide-react';
 import { ThumbnailCanvas } from '../components/ThumbnailCanvas';
 import { ApiClient } from '../api/client';
 import { ThumbnailProject } from '../types';
 
 export const ThumbnailStudioPage: React.FC = () => {
-  const [thumbnails, setThumbnails] = useState<ThumbnailProject[]>([]);
-  const [activeTitle, setActiveTitle] = useState('AUTONOMOUS AI SWARMS');
-  const [activeSubtitle, setActiveSubtitle] = useState('How 1 Prompt Runs 5 Specialized Agents');
-  const [brandColor, setBrandColor] = useState('#3B82F6');
+  const [, setThumbnails] = useState<ThumbnailProject[]>([]);
+  const [activeTitle] = useState('AUTONOMOUS AI SWARMS');
+  const [activeSubtitle] = useState('How 1 Prompt Runs 5 Specialized Agents');
+  const [brandColor] = useState('#477BFF');
 
   useEffect(() => {
     loadThumbnails();
@@ -42,15 +42,15 @@ export const ThumbnailStudioPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">AI Thumbnail Studio</h2>
-          <p className="text-xs text-sf-muted mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-white">AI Thumbnail Studio</h2>
+          <p className="text-xs text-secondary-slate mt-1">
             Design high-CTR, branded YouTube and social media thumbnails with custom typography, badges, and instant PNG export.
           </p>
         </div>
 
         <button
           onClick={handleGenerateVariations}
-          className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm self-start"
+          className="btn-primary text-xs flex items-center gap-2 self-start"
         >
           <Sparkles className="w-3.5 h-3.5" />
           <span>Save Thumbnail Preset</span>
@@ -65,9 +65,9 @@ export const ThumbnailStudioPage: React.FC = () => {
       />
 
       {/* Preset Variations Gallery */}
-      <div className="bg-sf-surface border border-sf-border rounded-lg p-5 space-y-4">
-        <h3 className="text-xs font-semibold text-white uppercase tracking-wider flex items-center gap-1.5">
-          <Layers className="w-3.5 h-3.5 text-blue-400" />
+      <div className="glass-card rounded-2xl p-6 border border-[#1F2E47] space-y-4">
+        <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <Layers className="w-4 h-4 text-highlight-cyan" />
           <span>AI Generated Variations & Brand Palettes</span>
         </h3>
 
@@ -94,20 +94,20 @@ export const ThumbnailStudioPage: React.FC = () => {
           ].map((preset, idx) => (
             <div
               key={idx}
-              className="group relative rounded-lg overflow-hidden border border-sf-border bg-sf-subtle hover:border-blue-500/50 transition-colors"
+              className="group relative rounded-2xl overflow-hidden border border-[#1F2E47] bg-[#101827] hover:border-primary-blue/50 hover:shadow-glow-blue transition-all"
             >
               <img
                 src={preset.img}
                 alt={preset.title}
                 className="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-3 flex flex-col justify-between">
-                <span className="text-[9px] font-mono font-bold bg-blue-500 text-white px-2 py-0.5 rounded self-start">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080D18]/95 via-[#080D18]/50 to-transparent p-4 flex flex-col justify-between">
+                <span className="text-[9px] font-mono font-bold bg-primary-blue text-white px-2 py-0.5 rounded-md self-start">
                   {preset.badge}
                 </span>
                 <div>
                   <h4 className="text-xs font-bold text-white leading-tight">{preset.title}</h4>
-                  <p className="text-[10px] text-sf-muted mt-0.5">{preset.subtitle}</p>
+                  <p className="text-[10px] text-secondary-slate mt-0.5">{preset.subtitle}</p>
                 </div>
               </div>
             </div>
@@ -117,4 +117,3 @@ export const ThumbnailStudioPage: React.FC = () => {
     </div>
   );
 };
-

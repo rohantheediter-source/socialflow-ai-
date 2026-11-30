@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bot, Bell, Search, Play, CheckCircle2, ChevronDown, LogOut, Zap, Sparkles } from 'lucide-react';
+import { Bell, ChevronDown, LogOut, Zap, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PageId } from './Sidebar';
 
@@ -14,7 +14,7 @@ export const Header: React.FC<HeaderProps> = ({
   onRunAutonomousCommand,
   unreadCount = 0
 }) => {
-  const { user, workspace, logout } = useAuth();
+  const { user, logout } = useAuth();
   const [commandInput, setCommandInput] = useState('');
   const [showUserMenu, setShowUserMenu] = useState(false);
 
@@ -28,21 +28,21 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="h-16 bg-[#0B1120] border-b-2 border-[#1E293B] px-6 flex items-center justify-between sticky top-0 z-30">
-      {/* Central Command Bar - Super Clear for Non-Tech Users */}
+    <header className="h-16 bg-[#080D18] border-b border-[#1F2E47] px-6 flex items-center justify-between sticky top-0 z-30">
+      {/* Central Command Bar - AI SaaS Style */}
       <form onSubmit={handleSubmit} className="flex-1 max-w-2xl relative">
         <div className="relative flex items-center">
-          <Zap className="w-4 h-4 text-[#00F59B] absolute left-3 pointer-events-none" />
+          <Zap className="w-4 h-4 text-[#26D9E8] absolute left-3.5 pointer-events-none" />
           <input
             type="text"
             value={commandInput}
             onChange={(e) => setCommandInput(e.target.value)}
-            placeholder="Tell AI what to do: 'Make today's Instagram video', 'Write 3 hooks', 'Post to LinkedIn'..."
-            className="w-full bg-[#0F172A] border-2 border-[#1E293B] rounded-lg pl-9 pr-24 py-2 text-xs font-semibold text-white placeholder-slate-400 focus:outline-none focus:border-[#00F59B] focus:shadow-[2px_2px_0px_#00F59B] transition-all"
+            placeholder="Ask AI: 'Generate 5 high-converting hooks', 'Schedule today's Reels', 'Post to LinkedIn'..."
+            className="w-full bg-[#101827] border border-[#1F2E47] rounded-xl pl-10 pr-28 py-2 text-xs font-medium text-[#F5F7FF] placeholder-[#64748B] focus:outline-none focus:border-[#477BFF] focus:shadow-[0_0_15px_rgba(71,123,255,0.25)] transition-all"
           />
           <button
             type="submit"
-            className="absolute right-1.5 px-3 py-1.5 bg-[#00F59B] text-black font-extrabold rounded-md text-[11px] flex items-center gap-1 border border-black shadow-[2px_2px_0px_#FFF] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all"
+            className="absolute right-1.5 px-3 py-1.5 bg-gradient-to-r from-[#477BFF] to-[#9B6DFF] text-white font-bold rounded-lg text-[11px] flex items-center gap-1.5 shadow-[0_2px_10px_rgba(71,123,255,0.3)] hover:brightness-110 active:scale-95 transition-all"
           >
             <Sparkles className="w-3 h-3 fill-current" />
             <span>Generate</span>
@@ -55,12 +55,12 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Notifications Icon */}
         <button
           onClick={() => onSelectPage('notifications')}
-          className="relative p-2 text-slate-300 hover:text-white rounded-lg bg-[#0F172A] border-2 border-[#1E293B] hover:border-[#00F59B] transition-all"
+          className="relative p-2 text-[#94A3B8] hover:text-[#F5F7FF] rounded-xl bg-[#151F30] border border-[#1F2E47] hover:border-[#477BFF]/50 transition-all"
           title="Alerts"
         >
           <Bell className="w-4 h-4" />
           {unreadCount > 0 && (
-            <span className="absolute -top-1 -right-1 w-3 h-3 bg-[#F43F5E] rounded-full border border-black"></span>
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-[#26D9E8] rounded-full shadow-[0_0_8px_#26D9E8]"></span>
           )}
         </button>
 
@@ -68,41 +68,43 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="relative">
           <button
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#0F172A] border-2 border-[#1E293B] hover:border-[#00F59B] transition-all text-left"
+            className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl bg-[#151F30] border border-[#1F2E47] hover:border-[#477BFF]/50 transition-all text-left"
           >
-            <img
-              src={user?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
-              alt="Avatar"
-              className="w-6 h-6 rounded-md object-cover border border-black"
-            />
-            <div className="hidden sm:block text-xs">
-              <span className="font-extrabold text-white block leading-none">{user?.fullName || 'My Account'}</span>
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#477BFF] to-[#9B6DFF] p-[1.5px]">
+              <img
+                src={user?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
+                alt="Avatar"
+                className="w-full h-full rounded-[6px] object-cover"
+              />
             </div>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+            <div className="hidden sm:block text-xs">
+              <span className="font-bold text-[#F5F7FF] block leading-none">{user?.fullName || 'Alex Vance'}</span>
+            </div>
+            <ChevronDown className="w-3.5 h-3.5 text-[#94A3B8]" />
           </button>
 
           {showUserMenu && (
-            <div className="absolute right-0 mt-2 w-52 bg-[#0F172A] border-2 border-[#00F59B] rounded-xl shadow-[4px_4px_0px_#00F59B] py-1.5 text-xs z-50">
-              <div className="px-3 py-2 border-b-2 border-[#1E293B] text-slate-300">
-                <p className="font-extrabold text-white truncate">{user?.fullName}</p>
-                <p className="text-[11px] text-slate-400 truncate">{user?.email}</p>
+            <div className="absolute right-0 mt-2 w-52 bg-[#151F30] border border-[#1F2E47] rounded-xl shadow-glass-card py-1.5 text-xs z-50 backdrop-blur-md">
+              <div className="px-3 py-2 border-b border-[#1F2E47] text-[#94A3B8]">
+                <p className="font-bold text-[#F5F7FF] truncate">{user?.fullName}</p>
+                <p className="text-[11px] text-[#64748B] truncate">{user?.email}</p>
               </div>
               <button
                 onClick={() => { setShowUserMenu(false); onSelectPage('settings'); }}
-                className="w-full text-left px-3 py-2 hover:bg-[#1E293B] text-slate-200 font-semibold"
+                className="w-full text-left px-3 py-2 hover:bg-[#1F2E47]/70 text-[#F5F7FF] font-medium"
               >
                 Workspace Settings
               </button>
               <button
                 onClick={() => { setShowUserMenu(false); onSelectPage('billing'); }}
-                className="w-full text-left px-3 py-2 hover:bg-[#1E293B] text-slate-200 font-semibold"
+                className="w-full text-left px-3 py-2 hover:bg-[#1F2E47]/70 text-[#F5F7FF] font-medium"
               >
                 Plan & Quotas
               </button>
-              <div className="border-t-2 border-[#1E293B] my-1"></div>
+              <div className="border-t border-[#1F2E47] my-1"></div>
               <button
                 onClick={() => { setShowUserMenu(false); logout(); }}
-                className="w-full text-left px-3 py-2 hover:bg-[#F43F5E]/20 text-[#F43F5E] font-bold flex items-center gap-2"
+                className="w-full text-left px-3 py-2 hover:bg-[#EF4444]/20 text-[#EF4444] font-semibold flex items-center gap-2"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Sign Out

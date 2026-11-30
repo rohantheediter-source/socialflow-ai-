@@ -3,14 +3,21 @@ import { User, Workspace } from '../types';
 import { ApiClient } from '../api/client';
 import { supabase } from '../lib/supabase';
 
+interface RegisterResult {
+  emailVerificationRequired?: boolean;
+  message?: string;
+  email?: string;
+}
+
 interface AuthContextType {
   user: User | null;
   workspace: Workspace | null;
   loading: boolean;
   login: (email: string, pass: string) => Promise<void>;
-  register: (email: string, pass: string, name: string, wsName?: string) => Promise<void>;
+  register: (email: string, pass: string, name: string, wsName?: string) => Promise<RegisterResult>;
   logout: () => void;
   refreshProfile: () => Promise<void>;
+  updateUserProfile: (fullName: string, avatarUrl?: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -29,6 +36,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       console.warn('Auth session expired or unauthenticated:', err);
       localStorage.removeItem('socialflow_token');
       localStorage.removeItem('supabase_token');
+      setUser(null);
+      setWorkspace(null);
     } finally {
       setLoading(false);
     }
@@ -61,14 +70,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setWorkspace(res.workspace);
   };
 
-  const register = async (email: string, pass: string, name: string, wsName?: string) => {
+  const register = async (email: string, pass: string, name: string, wsName?: string): Promise<RegisterResult> => {
     const res = await ApiClient.register({ email, password: pass, fullName: name, workspaceName: wsName });
-    localStorage.setItem('socialflow_token', res.token);
-    if (res.supabaseToken) {
-      localStorage.setItem('supabase_token', res.supabaseToken);
+
+    if (res.emailVerificationRequired) {
+      return {
+        emailVerificationRequired: true,
+        message: res.message || 'Verification link sent to your email. Please verify your email before logging in.',
+        email
+      };
     }
-    setUser(res.user);
-    setWorkspace(res.workspace);
+
+    if (res.token) {
+      localStorage.setItem('socialflow_token', res.token);
+      if (res.supabaseToken) {
+        localStorage.setItem('supabase_token', res.supabaseToken);
+      }
+      setUser(res.user);
+      setWorkspace(res.workspace);
+    }
+
+    return { emailVerificationRequired: false };
+  };
+
+  const updateUserProfile = async (fullName: string, avatarUrl?: string) => {
+    const res = await ApiClient.updateProfile({ fullName, avatarUrl });
+    if (res.user) {
+      setUser((prev) => (prev ? { ...prev, ...res.user } : res.user));
+    }
   };
 
   const logout = async () => {
@@ -84,7 +113,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ user, workspace, loading, login, register, logout, refreshProfile }}>
+    <AuthContext.Provider value={{ user, workspace, loading, login, register, logout, refreshProfile, updateUserProfile }}>
       {children}
     </AuthContext.Provider>
   );

@@ -2,6 +2,7 @@ import { Router, Response } from 'express';
 import { requireAuth, AuthenticatedRequest } from '../auth/authMiddleware.js';
 import { db } from '../database/db.js';
 import { geminiService } from '../services/gemini.js';
+import { supabaseService } from '../database/supabaseService.js';
 import { StoryScript, SocialPlatform } from '../database/types.js';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -53,6 +54,13 @@ router.post('/generate', requireAuth, async (req: AuthenticatedRequest, res: Res
     };
 
     db.saveScript(newScript);
+
+    // Auto-save script to Supabase table
+    await supabaseService.saveScript({
+      userId: req.user!.id,
+      workspaceId: req.workspaceId!,
+      script: newScript
+    });
 
     return res.status(201).json(newScript);
   } catch (err: any) {

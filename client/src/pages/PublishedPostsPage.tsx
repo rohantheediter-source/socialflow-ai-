@@ -1,14 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import {
-  CheckCircle2,
-  Heart,
-  MessageSquare,
-  Share2,
-  Eye,
-  ExternalLink,
-  Calendar,
-  Sparkles
-} from 'lucide-react';
 import { PlatformBadge } from '../components/PlatformBadge';
 import { ApiClient } from '../api/client';
 import { Post } from '../types';
@@ -34,13 +24,13 @@ export const PublishedPostsPage: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-white">Published Posts Archive</h2>
-          <p className="text-xs text-sf-muted mt-0.5">
+          <h2 className="text-2xl font-bold tracking-tight text-white">Published Posts Archive</h2>
+          <p className="text-xs text-secondary-slate mt-1">
             Audit historical broadcasts, verify verified platform links, and track post-level metrics.
           </p>
         </div>
 
-        <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20 self-start">
+        <span className="text-xs font-mono text-highlight-cyan bg-highlight-cyan/15 px-3 py-1 rounded-full border border-highlight-cyan/30 self-start font-semibold">
           {posts.length} Live Broadcasts
         </span>
       </div>
@@ -50,20 +40,20 @@ export const PublishedPostsPage: React.FC = () => {
         {posts.map((p) => (
           <div
             key={p.id}
-            className="bg-sf-surface border border-sf-border rounded-lg p-5 space-y-4 hover:border-sf-border/90 transition-colors"
+            className="glass-card rounded-2xl p-6 space-y-4 border border-[#1F2E47] hover:border-primary-blue/50 hover:shadow-glow-blue transition-all"
           >
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sf-border pb-3">
-              <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1F2E47] pb-3">
+              <div className="flex items-center gap-2.5">
                 {p.platforms.map((plat) => (
                   <PlatformBadge key={plat} platform={plat} size="sm" />
                 ))}
-                <span className="text-xs text-sf-dim font-mono">
+                <span className="text-xs text-secondary-slate font-mono">
                   Published: {new Date(p.publishedAt || p.createdAt).toLocaleString()}
                 </span>
               </div>
 
               {p.campaign && (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-primary-blue/15 text-highlight-cyan border border-primary-blue/30 font-semibold">
                   {p.campaign}
                 </span>
               )}
@@ -74,41 +64,41 @@ export const PublishedPostsPage: React.FC = () => {
                 <img
                   src={p.mediaUrls[0]}
                   alt="Post asset"
-                  className="w-full md:w-36 aspect-video object-cover rounded-md border border-sf-border flex-shrink-0"
+                  className="w-full md:w-36 aspect-video object-cover rounded-xl border border-[#1F2E47] flex-shrink-0"
                 />
               )}
 
               <div className="space-y-1.5 flex-1">
-                <h4 className="text-sm font-semibold text-white">{p.title || 'Broadcast'}</h4>
-                <p className="text-xs text-sf-muted line-clamp-3 leading-relaxed">{p.content}</p>
+                <h4 className="text-sm font-bold text-white tracking-tight">{p.title || 'Broadcast'}</h4>
+                <p className="text-xs text-secondary-slate line-clamp-3 leading-relaxed">{p.content}</p>
               </div>
             </div>
 
             {/* Performance Stats Ribbon */}
-            <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 pt-3 border-t border-sf-border text-center text-xs">
-              <div className="p-2 rounded bg-sf-subtle border border-sf-border/60">
-                <span className="text-sf-dim text-[10px] block">Likes</span>
+            <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 pt-3 border-t border-[#1F2E47] text-center text-xs">
+              <div className="p-2.5 rounded-xl bg-[#101827] border border-[#1F2E47]">
+                <span className="text-secondary-slate text-[10px] block font-medium uppercase">Likes</span>
                 <span className="font-bold text-white font-mono">{p.metrics.likes.toLocaleString()}</span>
               </div>
-              <div className="p-2 rounded bg-sf-subtle border border-sf-border/60">
-                <span className="text-sf-dim text-[10px] block">Comments</span>
+              <div className="p-2.5 rounded-xl bg-[#101827] border border-[#1F2E47]">
+                <span className="text-secondary-slate text-[10px] block font-medium uppercase">Comments</span>
                 <span className="font-bold text-white font-mono">{p.metrics.comments.toLocaleString()}</span>
               </div>
-              <div className="p-2 rounded bg-sf-subtle border border-sf-border/60">
-                <span className="text-sf-dim text-[10px] block">Shares</span>
+              <div className="p-2.5 rounded-xl bg-[#101827] border border-[#1F2E47]">
+                <span className="text-secondary-slate text-[10px] block font-medium uppercase">Shares</span>
                 <span className="font-bold text-white font-mono">{p.metrics.shares.toLocaleString()}</span>
               </div>
-              <div className="p-2 rounded bg-sf-subtle border border-sf-border/60">
-                <span className="text-sf-dim text-[10px] block">Saves</span>
+              <div className="p-2.5 rounded-xl bg-[#101827] border border-[#1F2E47]">
+                <span className="text-secondary-slate text-[10px] block font-medium uppercase">Saves</span>
                 <span className="font-bold text-white font-mono">{p.metrics.saves.toLocaleString()}</span>
               </div>
-              <div className="p-2 rounded bg-sf-subtle border border-sf-border/60">
-                <span className="text-sf-dim text-[10px] block">Impressions</span>
+              <div className="p-2.5 rounded-xl bg-[#101827] border border-[#1F2E47]">
+                <span className="text-secondary-slate text-[10px] block font-medium uppercase">Impressions</span>
                 <span className="font-bold text-white font-mono">{p.metrics.impressions.toLocaleString()}</span>
               </div>
-              <div className="p-2 rounded bg-sf-subtle border border-sf-border/60">
-                <span className="text-sf-dim text-[10px] block">Reach</span>
-                <span className="font-bold text-emerald-400 font-mono">{p.metrics.reach.toLocaleString()}</span>
+              <div className="p-2.5 rounded-xl bg-[#101827] border border-[#1F2E47]">
+                <span className="text-secondary-slate text-[10px] block font-medium uppercase">Reach</span>
+                <span className="font-bold text-highlight-cyan font-mono">{p.metrics.reach.toLocaleString()}</span>
               </div>
             </div>
           </div>
@@ -117,4 +107,3 @@ export const PublishedPostsPage: React.FC = () => {
     </div>
   );
 };
-

@@ -1,8 +1,10 @@
 import dotenv from 'dotenv';
 import path from 'path';
 
+// Load .env from server directory and workspace root
+dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
-dotenv.config(); // fallback to local .env if present
+dotenv.config();
 
 export interface ServiceStatus {
   service: string;
@@ -16,17 +18,36 @@ export const config = {
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   jwtSecret: process.env.JWT_SECRET || 'socialflow-ai-production-super-secret-key-2025',
 
-  // Supabase & DB
-  supabaseUrl: process.env.SUPABASE_URL || '',
-  supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
-  supabaseServiceKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+  // Supabase & DB - Dynamic getters
+  get supabaseUrl(): string {
+    return (process.env.SUPABASE_URL || '').trim();
+  },
+  get supabaseAnonKey(): string {
+    return (process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || '').trim();
+  },
+  get supabaseServiceKey(): string {
+    return (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  },
 
-  // AI Services
-  geminiApiKey: process.env.GEMINI_API_KEY || '',
-  tavilyApiKey: process.env.TAVILY_API_KEY || '',
-  elevenLabsApiKey: process.env.ELEVENLABS_API_KEY || '',
-  runwayApiKey: process.env.RUNWAY_API_KEY || '',
-  fluxApiKey: process.env.FLUX_API_KEY || '',
+  // AI Services - Dynamic getters to reflect changes in .env
+  get geminiApiKey(): string {
+    return (process.env.GEMINI_API_KEY || '').trim();
+  },
+  get geminiModel(): string {
+    return (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+  },
+  get tavilyApiKey(): string {
+    return (process.env.TAVILY_API_KEY || '').trim();
+  },
+  get elevenLabsApiKey(): string {
+    return (process.env.ELEVENLABS_API_KEY || '').trim();
+  },
+  get runwayApiKey(): string {
+    return (process.env.RUNWAY_API_KEY || '').trim();
+  },
+  get fluxApiKey(): string {
+    return (process.env.FLUX_API_KEY || '').trim();
+  },
 
   // Storage
   cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME || '',

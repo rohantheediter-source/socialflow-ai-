@@ -1,16 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
   Bot,
-  Play,
   Sparkles,
-  RotateCcw,
-  Clock,
-  Layers,
-  CheckCircle2,
-  AlertCircle,
-  Terminal,
-  Zap,
-  ArrowRight
+  Zap
 } from 'lucide-react';
 import { AgentWorkflowVisualizer } from '../components/AgentWorkflowVisualizer';
 import { ApiClient } from '../api/client';
@@ -23,7 +15,7 @@ interface AIAgentsPageProps {
 
 export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
   lastExecution: propExecution,
-  onExecuteCommand
+  onExecuteCommand: _onExecuteCommand
 }) => {
   const [executions, setExecutions] = useState<AgentExecution[]>([]);
   const [activeExecution, setActiveExecution] = useState<AgentExecution | null>(propExecution || null);
@@ -86,26 +78,28 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#00F59B] text-black font-extrabold text-[11px] border border-black shadow-[1px_1px_0px_#FFF] mb-2">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-highlight-cyan/15 text-highlight-cyan font-semibold text-xs border border-highlight-cyan/30 mb-2.5">
           <Zap className="w-3.5 h-3.5 fill-current" />
-          <span>ZERO EDITING SKILLS NEEDED</span>
+          <span>AUTONOMOUS SWARM ORCHESTRATION</span>
         </div>
-        <h2 className="text-2xl font-black tracking-tight text-white">One-Click AI Magic</h2>
-        <p className="text-xs text-slate-300 font-medium mt-0.5">
-          Tell AI what to create in plain words. 10 specialized agents handle topic research, script writing, 2D animation, and automatic posting.
+        <h2 className="text-2xl font-bold tracking-tight text-white">AI Agent Swarm Hub</h2>
+        <p className="text-xs text-secondary-slate mt-1">
+          Instruct your autonomous agents in natural language. Ten coordinated workers handle topic research, script generation, video rendering, and scheduled publishing.
         </p>
       </div>
 
-      {/* Autonomous Dispatch Box (Neo-Brutalist) */}
-      <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-6 shadow-[5px_5px_0px_#00F59B] space-y-4">
+      {/* Autonomous Dispatch Box */}
+      <div className="glass-card rounded-2xl p-6 border border-[#1F2E47] shadow-xl space-y-4 bg-gradient-to-br from-[#151F30] to-[#101827]">
         <form onSubmit={handleDispatch} className="space-y-4">
           <div>
-            <label className="block text-xs font-black text-white mb-2 flex items-center justify-between">
-              <span className="flex items-center gap-1.5">
-                <Bot className="w-4 h-4 text-[#00F59B]" />
-                What do you want to create today?
+            <label className="block text-xs font-semibold text-white mb-2 flex items-center justify-between">
+              <span className="flex items-center gap-2">
+                <Bot className="w-4 h-4 text-highlight-cyan" />
+                What content do you want to produce?
               </span>
-              <span className="text-[11px] text-[#00F59B] font-mono font-bold">10-AGENT SWARM ACTIVE</span>
+              <span className="text-[11px] text-highlight-cyan font-mono font-semibold bg-primary-blue/15 px-2.5 py-0.5 rounded-full border border-primary-blue/30">
+                10 AGENTS ONLINE
+              </span>
             </label>
 
             <div className="flex flex-col sm:flex-row gap-3">
@@ -114,25 +108,25 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
                 required
                 value={commandInput}
                 onChange={(e) => setCommandInput(e.target.value)}
-                placeholder="e.g. 'Create today's Instagram animation' or 'Explain AI agents in a YouTube video'"
-                className="flex-1 bg-[#0B1120] border-2 border-[#1E293B] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#00F59B] font-bold placeholder-slate-500"
+                placeholder="e.g. 'Create today's Instagram animation' or 'Explain AI agents in a YouTube breakdown'"
+                className="input-field text-xs flex-1"
               />
 
               <button
                 type="submit"
                 disabled={isRunning}
-                className="px-6 py-2.5 bg-[#00F59B] text-black font-black rounded-xl text-xs flex items-center justify-center gap-2 border-2 border-black shadow-[3px_3px_0px_#FFFFFF] hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+                className="btn-primary text-xs flex items-center justify-center gap-2 px-6"
               >
                 <Sparkles className="w-4 h-4 fill-current" />
-                <span>{isRunning ? 'Creating Video...' : 'Run Swarm'}</span>
+                <span>{isRunning ? 'Deploying Swarm...' : 'Run Swarm'}</span>
               </button>
             </div>
           </div>
 
-          {/* Quick Presets for Non-Tech Users */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-2 border-[#1E293B] text-xs">
+          {/* Quick Presets */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#1F2E47] text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-slate-400 font-bold text-[11px]">1-Tap Presets:</span>
+              <span className="text-secondary-slate font-medium text-[11px]">Quick Prompts:</span>
               {[
                 "Create and publish today's Instagram animation",
                 "Create a 16:9 YouTube breakdown on AI Swarms",
@@ -142,7 +136,7 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
                   key={preset}
                   type="button"
                   onClick={() => setCommandInput(preset)}
-                  className="px-3 py-1 rounded-lg bg-[#141E34] hover:bg-[#1E293B] text-[11px] text-slate-200 font-bold border-2 border-[#1E293B] hover:border-[#00F59B] transition-all truncate max-w-[260px]"
+                  className="px-3 py-1 rounded-xl bg-[#101827] hover:bg-[#151F30] text-[11px] text-secondary-slate hover:text-white border border-[#1F2E47] hover:border-primary-blue/50 transition-all truncate max-w-[280px]"
                 >
                   {preset}
                 </button>
@@ -156,10 +150,10 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
                 id="orchApproval"
                 checked={requireApproval}
                 onChange={(e) => setRequireApproval(e.target.checked)}
-                className="w-4 h-4 rounded text-[#00F59B] accent-[#00F59B] cursor-pointer"
+                className="w-4 h-4 rounded text-primary-blue accent-primary-blue bg-[#151F30] border-[#1F2E47] cursor-pointer"
               />
-              <label htmlFor="orchApproval" className="text-xs text-slate-300 font-bold select-none cursor-pointer">
-                Let me review the video before publishing
+              <label htmlFor="orchApproval" className="text-xs text-secondary-slate font-medium select-none cursor-pointer">
+                Review output before publishing
               </label>
             </div>
           </div>
@@ -174,29 +168,29 @@ export const AIAgentsPage: React.FC<AIAgentsPageProps> = ({
 
       {/* Execution History */}
       {executions.length > 0 && (
-        <div className="bg-[#0F172A] border-2 border-[#1E293B] rounded-2xl p-5 space-y-3 shadow-[4px_4px_0px_#1E293B]">
-          <h3 className="text-xs font-black text-white uppercase tracking-wider">
-            Previous AI Generations ({executions.length})
+        <div className="glass-card rounded-2xl p-5 space-y-3 border border-[#1F2E47]">
+          <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+            Execution History ({executions.length})
           </h3>
 
-          <div className="divide-y-2 divide-[#1E293B]">
+          <div className="divide-y divide-[#1F2E47]/60">
             {executions.map((e) => (
               <div
                 key={e.id}
                 onClick={() => setActiveExecution(e)}
                 className={`py-3 flex items-center justify-between cursor-pointer text-xs transition-all px-3 rounded-xl ${
                   activeExecution?.id === e.id
-                    ? 'bg-[#141E34] font-black text-white border-2 border-[#00F59B]'
-                    : 'text-slate-300 hover:bg-[#1E293B]'
+                    ? 'bg-[#101827] font-bold text-white border border-primary-blue/50 shadow-sm'
+                    : 'text-secondary-slate hover:bg-[#101827]/40 hover:text-white'
                 }`}
               >
                 <div className="flex items-center gap-3 truncate">
-                  <Bot className="w-4 h-4 text-[#00F59B] flex-shrink-0" />
+                  <Bot className="w-4 h-4 text-highlight-cyan flex-shrink-0" />
                   <span className="truncate">"{e.command}"</span>
                 </div>
 
-                <div className="flex items-center gap-3 text-slate-400 font-mono text-[11px] flex-shrink-0">
-                  <span className="font-bold text-[#00F59B] capitalize">{e.status.replace('_', ' ')}</span>
+                <div className="flex items-center gap-3 text-secondary-slate font-mono text-[11px] flex-shrink-0">
+                  <span className="font-semibold text-highlight-cyan capitalize">{e.status.replace('_', ' ')}</span>
                   <span>{new Date(e.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
               </div>

@@ -97,10 +97,11 @@ class DatabaseService {
       workspaceId: defaultWorkspaceId,
       email: 'founder@socialflow.ai',
       // bcrypt hash for "password123"
-      passwordHash: '$2a$10$wE731m3e9qU.G2L14dD7/O7a0Hq4r2KkO8b7x0Qz.e7FvFv4jVb8S',
+      passwordHash: '$2b$10$MIP/GMSdcnReyaPWYKC/1ONF.uScBWYKA4wyojf5XZ05ClHcjWs/G',
       fullName: 'Alex Vance',
       avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
       role: 'owner',
+      emailVerified: true,
       createdAt: new Date(Date.now() - 60 * 86400000).toISOString(),
       updatedAt: new Date().toISOString()
     };
@@ -588,6 +589,16 @@ class DatabaseService {
   }
   public createUser(user: User): User {
     this.data.users.push(user);
+    this.save();
+    return user;
+  }
+  public updateUser(user: User): User {
+    const idx = this.data.users.findIndex(u => u.id === user.id);
+    if (idx >= 0) {
+      this.data.users[idx] = user;
+    } else {
+      this.data.users.push(user);
+    }
     this.save();
     return user;
   }

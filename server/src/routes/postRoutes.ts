@@ -2,6 +2,7 @@ import { Router, Response } from 'express';
 import { requireAuth, AuthenticatedRequest } from '../auth/authMiddleware.js';
 import { db } from '../database/db.js';
 import { queueService } from '../services/queue.js';
+import { supabaseService } from '../database/supabaseService.js';
 import { Post, SocialPlatform } from '../database/types.js';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -70,6 +71,32 @@ router.post('/', requireAuth, async (req: AuthenticatedRequest, res: Response) =
   };
 
   db.savePost(newPost);
+
+  // Auto-save to Supabase scheduled_posts or social_drafts
+  if (scheduledFor) {
+    await supabaseService.saveScheduledPost({
+      userId: req.user!.id,
+      workspaceId: req.workspaceId!,
+      title: newPost.title,
+      content: newPost.content,
+      platforms: newPost.platforms,
+      scheduledFor: newPost.scheduledFor!,
+      mediaUrls: newPost.mediaUrls,
+      mediaType: newPost.mediaType,
+      tags: newPost.tags
+    });
+  } else {
+    await supabaseService.saveDraft({
+      userId: req.user!.id,
+      workspaceId: req.workspaceId!,
+      title: newPost.title,
+      content: newPost.content,
+      platforms: newPost.platforms,
+      mediaUrls: newPost.mediaUrls,
+      mediaType: newPost.mediaType,
+      tags: newPost.tags
+    });
+  }
 
   if (isImmediate && !approvalRequired) {
     await queueService.addJob('publish_post', { postId: newPost.id });

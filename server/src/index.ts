@@ -19,6 +19,7 @@ import agentRoutes from './routes/agentRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
 import billingRoutes from './routes/billingRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
+import aiRoutes from './routes/aiRoutes.js';
 
 const app = express();
 
@@ -72,6 +73,7 @@ app.use('/api/agents', agentRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/billing', billingRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/ai', aiRoutes);
 
 // Global Error Handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
@@ -81,6 +83,21 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
     stack: config.nodeEnv === 'development' ? err.stack : undefined
   });
 });
+
+// Serve production frontend assets if client dist exists
+const clientDist = path.resolve(process.cwd(), '../client/dist');
+const altClientDist = path.resolve(process.cwd(), 'client/dist');
+const finalClientDist = fs.existsSync(clientDist) ? clientDist : (fs.existsSync(altClientDist) ? altClientDist : null);
+
+if (finalClientDist) {
+  app.use(express.static(finalClientDist));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    res.sendFile(path.join(finalClientDist, 'index.html'));
+  });
+}
 
 const PORT = config.port;
 app.listen(PORT, () => {

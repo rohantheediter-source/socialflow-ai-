@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
 import {
   Scissors,
-  Sparkles,
   Download,
   Volume2,
   Sliders,
-  Maximize2,
   CheckCircle2,
-  Layers,
   Smartphone,
   Monitor,
   Square,
@@ -47,33 +44,37 @@ export const VideoEditorPage: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-xl font-bold tracking-tight text-white">AI Video Editor (FFmpeg Engine)</h2>
-        <p className="text-xs text-sf-muted mt-0.5">
+        <h2 className="text-2xl font-bold tracking-tight text-white">AI Video Editor (FFmpeg Engine)</h2>
+        <p className="text-xs text-secondary-slate mt-1">
           Automated scene arrangement, algorithmic pause trimming, audio normalization, and multi-platform aspect ratio reframing.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Video Preview & Format Selection */}
-        <div className="lg:col-span-7 bg-sf-surface border border-sf-border rounded-lg p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-sf-border pb-3">
-            <span className="text-xs font-semibold text-white">Video Canvas & Framing</span>
+        <div className="lg:col-span-7 glass-card rounded-2xl p-6 border border-[#1F2E47] shadow-xl space-y-4">
+          <div className="flex items-center justify-between border-b border-[#1F2E47] pb-3">
+            <span className="text-xs font-bold text-white tracking-wide">Video Canvas & Framing</span>
 
             {/* Ratio Selector */}
-            <div className="flex items-center gap-1 bg-sf-bg border border-sf-border p-1 rounded-md">
+            <div className="flex items-center gap-1 bg-[#101827] border border-[#1F2E47] p-1 rounded-xl">
               <button
                 onClick={() => setAspectRatio('9:16')}
-                className={`p-1 rounded text-xs flex items-center gap-1 ${
-                  aspectRatio === '9:16' ? 'bg-sf-subtle text-blue-400 font-semibold' : 'text-sf-dim hover:text-white'
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                  aspectRatio === '9:16'
+                    ? 'bg-gradient-to-r from-primary-blue to-accent-purple text-white shadow-sm'
+                    : 'text-secondary-slate hover:text-white'
                 }`}
               >
                 <Smartphone className="w-3.5 h-3.5" />
-                <span className="text-[10px]">9:16 Shorts/Reels</span>
+                <span className="text-[10px]">9:16 Reels</span>
               </button>
               <button
                 onClick={() => setAspectRatio('16:9')}
-                className={`p-1 rounded text-xs flex items-center gap-1 ${
-                  aspectRatio === '16:9' ? 'bg-sf-subtle text-blue-400 font-semibold' : 'text-sf-dim hover:text-white'
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                  aspectRatio === '16:9'
+                    ? 'bg-gradient-to-r from-primary-blue to-accent-purple text-white shadow-sm'
+                    : 'text-secondary-slate hover:text-white'
                 }`}
               >
                 <Monitor className="w-3.5 h-3.5" />
@@ -81,8 +82,10 @@ export const VideoEditorPage: React.FC = () => {
               </button>
               <button
                 onClick={() => setAspectRatio('1:1')}
-                className={`p-1 rounded text-xs flex items-center gap-1 ${
-                  aspectRatio === '1:1' ? 'bg-sf-subtle text-blue-400 font-semibold' : 'text-sf-dim hover:text-white'
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                  aspectRatio === '1:1'
+                    ? 'bg-gradient-to-r from-primary-blue to-accent-purple text-white shadow-sm'
+                    : 'text-secondary-slate hover:text-white'
                 }`}
               >
                 <Square className="w-3.5 h-3.5" />
@@ -92,9 +95,9 @@ export const VideoEditorPage: React.FC = () => {
           </div>
 
           {/* Video Placeholder Simulation */}
-          <div className="flex items-center justify-center p-6 bg-black/40 rounded-lg border border-sf-border">
+          <div className="flex items-center justify-center p-6 bg-[#080D18]/70 rounded-2xl border border-[#1F2E47]">
             <div
-              className={`relative bg-[#07090D] border border-sf-border rounded-lg overflow-hidden flex flex-col items-center justify-center p-4 transition-all ${
+              className={`relative bg-[#101827] border border-[#1F2E47] rounded-2xl overflow-hidden flex flex-col items-center justify-center p-4 transition-all shadow-xl ${
                 aspectRatio === '16:9'
                   ? 'w-full max-w-[500px] aspect-video'
                   : aspectRatio === '1:1'
@@ -102,14 +105,16 @@ export const VideoEditorPage: React.FC = () => {
                   : 'w-full max-w-[240px] aspect-[9/16]'
               }`}
             >
-              <div className="text-center space-y-2">
-                <Scissors className="w-8 h-8 text-blue-400 mx-auto" />
+              <div className="text-center space-y-2.5">
+                <div className="w-12 h-12 rounded-xl bg-primary-blue/20 text-highlight-cyan flex items-center justify-center mx-auto border border-primary-blue/30 shadow-glow-blue">
+                  <Scissors className="w-6 h-6" />
+                </div>
                 <span className="text-xs font-bold text-white block">FFmpeg Target: {aspectRatio}</span>
-                <span className="text-[10px] text-sf-dim font-mono block">
+                <span className="text-[10px] text-secondary-slate font-mono block">
                   {aspectRatio === '16:9' ? '1920 × 1080 (Landscape)' : aspectRatio === '1:1' ? '1080 × 1080 (Square)' : '1080 × 1920 (Vertical)'}
                 </span>
                 {addSubtitles && (
-                  <span className="text-[10px] bg-black/70 text-amber-300 px-2 py-0.5 rounded border border-amber-500/30 font-medium">
+                  <span className="text-[10px] bg-highlight-cyan/15 text-highlight-cyan px-2.5 py-1 rounded-full border border-highlight-cyan/30 font-semibold inline-block">
                     Burn-in Subtitles Enabled
                   </span>
                 )}
@@ -119,74 +124,73 @@ export const VideoEditorPage: React.FC = () => {
 
           {/* Export Result Details if processed */}
           {exportResult && (
-            <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-white space-y-2">
-              <div className="flex items-center gap-1.5 font-semibold text-emerald-400">
+            <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-white space-y-2">
+              <div className="flex items-center gap-2 font-semibold text-emerald-400">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>FFmpeg Export Completed Successfully</span>
               </div>
-              <div className="grid grid-cols-2 gap-2 text-sf-muted font-mono text-[11px]">
+              <div className="grid grid-cols-2 gap-2 text-secondary-slate font-mono text-[11px]">
                 <div>Resolution: {exportResult.resolution}</div>
                 <div>Format: MP4 (H.264 / AAC)</div>
                 <div>Aspect Ratio: {exportResult.aspectRatio}</div>
                 <div>Duration: ~{exportResult.durationSeconds}s</div>
               </div>
               <div className="pt-2 flex justify-end">
-                <a
-                  href="#"
-                  onClick={(e) => { e.preventDefault(); alert('Video export ready for publishing.'); }}
-                  className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-semibold flex items-center gap-1.5"
+                <button
+                  onClick={() => alert('Video export ready for publishing.')}
+                  className="btn-primary text-xs flex items-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Processed MP4</span>
-                </a>
+                </button>
               </div>
             </div>
           )}
         </div>
 
         {/* Right: AI Editing Controls */}
-        <div className="lg:col-span-5 bg-sf-surface border border-sf-border rounded-lg p-5 space-y-5">
-          <h3 className="text-xs font-semibold text-white uppercase tracking-wider flex items-center gap-1.5">
-            <Sliders className="w-3.5 h-3.5 text-blue-400" />
+        <div className="lg:col-span-5 glass-card rounded-2xl p-6 border border-[#1F2E47] shadow-xl space-y-5">
+          <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <Sliders className="w-4 h-4 text-highlight-cyan" />
             <span>Automated AI Editing Rules</span>
           </h3>
 
           {/* Toggle 1: Pause Trimming */}
-          <div className="flex items-center justify-between p-3 rounded-lg bg-sf-subtle border border-sf-border text-xs">
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#101827] border border-[#1F2E47] text-xs">
             <div>
               <span className="font-semibold text-white block">Auto-Trim Silence & Dead Air</span>
-              <span className="text-[11px] text-sf-dim">Removes gaps greater than 0.35s to maximize retention.</span>
+              <span className="text-[11px] text-secondary-slate">Removes gaps &gt; 0.35s to maximize retention.</span>
             </div>
             <input
               type="checkbox"
               checked={removePauses}
               onChange={(e) => setRemovePauses(e.target.checked)}
-              className="w-4 h-4 rounded text-blue-600 accent-blue-600"
+              className="w-4 h-4 rounded text-primary-blue accent-primary-blue bg-[#151F30] border-[#1F2E47] cursor-pointer"
             />
           </div>
 
           {/* Toggle 2: Subtitles */}
-          <div className="flex items-center justify-between p-3 rounded-lg bg-sf-subtle border border-sf-border text-xs">
+          <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#101827] border border-[#1F2E47] text-xs">
             <div>
               <span className="font-semibold text-white block">Burn-in Kinetic Subtitles</span>
-              <span className="text-[11px] text-sf-dim">High-contrast bold subtitles with active word highlights.</span>
+              <span className="text-[11px] text-secondary-slate">High-contrast bold subtitles with active word highlights.</span>
             </div>
             <input
               type="checkbox"
               checked={addSubtitles}
               onChange={(e) => setAddSubtitles(e.target.checked)}
-              className="w-4 h-4 rounded text-blue-600 accent-blue-600"
+              className="w-4 h-4 rounded text-primary-blue accent-primary-blue bg-[#151F30] border-[#1F2E47] cursor-pointer"
             />
           </div>
 
           {/* Audio Normalizer Slider */}
-          <div className="space-y-1.5 p-3 rounded-lg bg-sf-subtle border border-sf-border text-xs">
+          <div className="space-y-2 p-3.5 rounded-xl bg-[#101827] border border-[#1F2E47] text-xs">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-white flex items-center gap-1">
-                <Volume2 className="w-3.5 h-3.5 text-blue-400" />
+              <span className="font-semibold text-white flex items-center gap-1.5">
+                <Volume2 className="w-3.5 h-3.5 text-accent-purple" />
                 Background Music Ducking Volume
               </span>
-              <span className="font-mono text-sf-dim">{Math.round(bgMusicVolume * 100)}%</span>
+              <span className="font-mono text-highlight-cyan font-bold">{Math.round(bgMusicVolume * 100)}%</span>
             </div>
             <input
               type="range"
@@ -195,24 +199,24 @@ export const VideoEditorPage: React.FC = () => {
               step="0.05"
               value={bgMusicVolume}
               onChange={(e) => setBgMusicVolume(parseFloat(e.target.value))}
-              className="w-full accent-blue-500"
+              className="w-full accent-primary-blue cursor-pointer"
             />
-            <span className="text-[10px] text-sf-dim block">Automatically ducks volume when speech is active.</span>
+            <span className="text-[10px] text-secondary-slate block">Automatically ducks volume when speech is active.</span>
           </div>
 
           {/* Export Quality */}
           <div>
-            <label className="block text-xs font-medium text-sf-muted mb-1">Export Quality Preset</label>
+            <label className="block text-xs font-semibold text-white mb-1.5">Export Quality Preset</label>
             <div className="grid grid-cols-3 gap-2">
               {(['standard', 'high', 'ultra'] as const).map((q) => (
                 <button
                   key={q}
                   type="button"
                   onClick={() => setExportQuality(q)}
-                  className={`p-2 rounded text-xs border text-center capitalize ${
+                  className={`p-2.5 rounded-xl text-xs border text-center capitalize transition-all ${
                     exportQuality === q
-                      ? 'bg-sf-subtle border-blue-500 text-white font-semibold'
-                      : 'border-sf-border text-sf-muted hover:bg-sf-hover'
+                      ? 'bg-gradient-to-r from-primary-blue/20 to-accent-purple/20 border-primary-blue text-white font-bold shadow-sm'
+                      : 'border-[#1F2E47] bg-[#101827] text-secondary-slate hover:text-white'
                   }`}
                 >
                   {q === 'ultra' ? '4K Ultra' : q === 'high' ? '1080p 60fps' : '720p Fast'}
@@ -222,11 +226,11 @@ export const VideoEditorPage: React.FC = () => {
           </div>
 
           {/* Action Trigger */}
-          <div className="pt-2 border-t border-sf-border">
+          <div className="pt-2 border-t border-[#1F2E47]">
             <button
               onClick={handleProcessVideo}
               disabled={isProcessing}
-              className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white rounded text-xs font-semibold flex items-center justify-center gap-2 transition-colors shadow-lg shadow-blue-600/20"
+              className="w-full btn-primary text-xs py-3 flex items-center justify-center gap-2"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isProcessing ? 'animate-spin' : ''}`} />
               <span>{isProcessing ? 'Processing via FFmpeg Pipeline...' : 'Run Automated Video Edit & Export'}</span>
@@ -237,4 +241,3 @@ export const VideoEditorPage: React.FC = () => {
     </div>
   );
 };
-

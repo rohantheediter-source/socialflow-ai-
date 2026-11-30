@@ -18,45 +18,42 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   changePeriod = 'vs last month',
   icon,
   subtitle,
-  accent = 'green'
 }) => {
   const isPositive = change !== undefined && change > 0;
   const isNegative = change !== undefined && change < 0;
 
-  const getBorderColor = () => {
-    if (accent === 'sky') return 'border-2 border-[#1E293B] shadow-[4px_4px_0px_#38BDF8]';
-    if (accent === 'amber') return 'border-2 border-[#1E293B] shadow-[4px_4px_0px_#F59E0B]';
-    return 'border-2 border-[#1E293B] shadow-[4px_4px_0px_#00F59B]';
-  };
-
   return (
-    <div className={`bg-[#0F172A] rounded-xl p-4 transition-all hover:translate-x-[-1px] hover:translate-y-[-1px] ${getBorderColor()}`}>
-      <div className="flex items-center justify-between text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+    <div className="bg-gradient-to-b from-[#1B283F]/90 to-[#151F30]/90 border border-[#1F2E47] hover:border-[#477BFF]/40 rounded-2xl p-5 shadow-[0_6px_20px_rgba(0,0,0,0.35)] transition-all duration-200 hover:-translate-y-0.5">
+      <div className="flex items-center justify-between text-xs font-semibold text-[#94A3B8] tracking-wider mb-2">
         <span>{label}</span>
-        {icon && <span className="text-slate-300">{icon}</span>}
+        {icon && (
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#477BFF]/20 to-[#9B6DFF]/20 border border-[#477BFF]/30 flex items-center justify-center text-[#26D9E8]">
+            {icon}
+          </div>
+        )}
       </div>
 
-      <div className="flex items-baseline gap-2">
-        <span className="text-2xl font-black tracking-tight text-white">{value}</span>
+      <div className="flex items-baseline gap-2 mt-1">
+        <span className="text-2xl font-extrabold tracking-tight text-[#F5F7FF]">{value}</span>
       </div>
 
       {(change !== undefined || subtitle) && (
-        <div className="mt-2.5 flex items-center gap-2 text-xs">
+        <div className="mt-3 flex items-center gap-2 text-xs">
           {change !== undefined && (
             <span
-              className={`inline-flex items-center gap-1 font-black px-1.5 py-0.5 rounded border border-black ${
+              className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-md ${
                 isPositive
-                  ? 'bg-[#00F59B] text-black shadow-[1px_1px_0px_#FFF]'
+                  ? 'bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/30'
                   : isNegative
-                  ? 'bg-[#F43F5E] text-white shadow-[1px_1px_0px_#000]'
-                  : 'bg-slate-700 text-white'
+                  ? 'bg-[#EF4444]/15 text-[#EF4444] border border-[#EF4444]/30'
+                  : 'bg-[#1F2E47] text-[#94A3B8]'
               }`}
             >
               {isPositive ? <TrendingUp className="w-3 h-3" /> : isNegative ? <TrendingDown className="w-3 h-3" /> : <Minus className="w-3 h-3" />}
               {change > 0 ? `+${change}%` : `${change}%`}
             </span>
           )}
-          <span className="text-[11px] text-slate-400 font-medium">{subtitle || changePeriod}</span>
+          <span className="text-[11px] text-[#64748B] font-medium">{subtitle || changePeriod}</span>
         </div>
       )}
     </div>

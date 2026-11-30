@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { Download, Sparkles, RefreshCw, Layers } from 'lucide-react';
+import { Download } from 'lucide-react';
 
 interface ThumbnailCanvasProps {
   initialTitle?: string;
@@ -11,7 +11,7 @@ interface ThumbnailCanvasProps {
 export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
   initialTitle = 'AUTONOMOUS AI SWARMS',
   initialSubtitle = 'How 1 Prompt Runs 5 Agents',
-  brandColor = '#3B82F6',
+  brandColor = '#477BFF',
   onSave
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -30,8 +30,8 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
     const width = canvas.width;
     const height = canvas.height;
 
-    // 1. Draw Deep Charcoal Background
-    ctx.fillStyle = '#090A0E';
+    // 1. Draw Deep Background
+    ctx.fillStyle = '#080D18';
     ctx.fillRect(0, 0, width, height);
 
     // 2. Draw Subtle Radial Gradient Glow in corner
@@ -42,7 +42,7 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
     ctx.fillRect(0, 0, width, height);
 
     // 3. Grid lines
-    ctx.strokeStyle = '#1E232E';
+    ctx.strokeStyle = '#1F2E47';
     ctx.lineWidth = 1;
     for (let x = 0; x < width; x += 60) {
       ctx.beginPath();
@@ -78,7 +78,7 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
       ctx.fillText(badge, width / 2, badgeY + 26);
 
       // Main Title
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#F5F7FF';
       ctx.font = '900 52px "Inter", sans-serif';
       ctx.textAlign = 'center';
       ctx.shadowColor = 'rgba(0,0,0,0.8)';
@@ -108,8 +108,8 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
 
     } else if (layout === 'badge_card') {
       // High Impact Card on left
-      ctx.fillStyle = '#11141B';
-      ctx.strokeStyle = '#232936';
+      ctx.fillStyle = '#101827';
+      ctx.strokeStyle = '#1F2E47';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.roundRect(60, 60, width - 120, height - 120, 16);
@@ -123,7 +123,7 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
       ctx.fillText(`●  ${badge}`, 100, 130);
 
       // Title
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = '#F5F7FF';
       ctx.font = '800 48px "Inter", sans-serif';
       ctx.fillText(title, 100, 230);
 
@@ -160,11 +160,11 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
   };
 
   return (
-    <div className="bg-sf-surface border border-sf-border rounded-lg p-5">
+    <div className="glass-card rounded-2xl p-6 border border-[#1F2E47] shadow-xl">
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Canvas Display */}
         <div className="flex-1 flex flex-col items-center">
-          <div className="w-full max-w-[640px] aspect-video bg-black rounded-lg overflow-hidden border border-sf-border shadow-xl relative">
+          <div className="w-full max-w-[640px] aspect-video bg-[#080D18] rounded-2xl overflow-hidden border border-[#1F2E47] shadow-2xl relative">
             <canvas
               ref={canvasRef}
               width={1280}
@@ -173,14 +173,14 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
             />
           </div>
 
-          <div className="mt-3 flex items-center justify-between w-full max-w-[640px]">
-            <span className="text-xs text-sf-dim font-mono">1280 × 720 (16:9 YouTube / Web)</span>
+          <div className="mt-3.5 flex items-center justify-between w-full max-w-[640px]">
+            <span className="text-xs text-secondary-slate font-mono">1280 × 720 (16:9 YouTube / Web)</span>
             <button
               onClick={handleDownload}
-              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded text-xs font-medium flex items-center gap-1.5 transition-colors"
+              className="btn-primary text-xs py-1.5 px-3 flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
-              Download High-Res PNG
+              <span>Download High-Res PNG</span>
             </button>
           </div>
         </div>
@@ -188,43 +188,45 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
         {/* Thumbnail Customization Controls */}
         <div className="w-full lg:w-80 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-sf-muted mb-1">Headline Text</label>
+            <label className="block text-xs font-semibold text-white mb-1.5">Headline Text</label>
             <input
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full bg-sf-bg border border-sf-border rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="input-field text-xs"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-sf-muted mb-1">Subtitle / Context Hook</label>
+            <label className="block text-xs font-semibold text-white mb-1.5">Subtitle / Context Hook</label>
             <input
               type="text"
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
-              className="w-full bg-sf-bg border border-sf-border rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="input-field text-xs"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-sf-muted mb-1">Badge Text</label>
+            <label className="block text-xs font-semibold text-white mb-1.5">Badge Text</label>
             <input
               type="text"
               value={badge}
               onChange={(e) => setBadge(e.target.value)}
-              className="w-full bg-sf-bg border border-sf-border rounded px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="input-field text-xs font-mono"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-sf-muted mb-1">Layout Preset</label>
+            <label className="block text-xs font-semibold text-white mb-1.5">Layout Preset</label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setLayout('bold_centered')}
-                className={`px-2 py-1.5 rounded text-xs border text-center ${
-                  layout === 'bold_centered' ? 'bg-sf-subtle border-blue-500 text-white' : 'border-sf-border text-sf-muted hover:bg-sf-hover'
+                className={`px-3 py-2 rounded-xl text-xs font-medium border text-center transition-all ${
+                  layout === 'bold_centered'
+                    ? 'bg-gradient-to-r from-primary-blue/20 to-accent-purple/20 border-primary-blue text-white font-bold shadow-sm'
+                    : 'border-[#1F2E47] bg-[#101827] text-secondary-slate hover:text-white'
                 }`}
               >
                 Centered Bold
@@ -232,8 +234,10 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
               <button
                 type="button"
                 onClick={() => setLayout('badge_card')}
-                className={`px-2 py-1.5 rounded text-xs border text-center ${
-                  layout === 'badge_card' ? 'bg-sf-subtle border-blue-500 text-white' : 'border-sf-border text-sf-muted hover:bg-sf-hover'
+                className={`px-3 py-2 rounded-xl text-xs font-medium border text-center transition-all ${
+                  layout === 'badge_card'
+                    ? 'bg-gradient-to-r from-primary-blue/20 to-accent-purple/20 border-primary-blue text-white font-bold shadow-sm'
+                    : 'border-[#1F2E47] bg-[#101827] text-secondary-slate hover:text-white'
                 }`}
               >
                 Structured Card
@@ -242,15 +246,15 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-sf-muted mb-1">Brand Accent Color</label>
-            <div className="flex items-center gap-2">
-              {['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899'].map((c) => (
+            <label className="block text-xs font-semibold text-white mb-1.5">Brand Accent Color</label>
+            <div className="flex items-center gap-2.5">
+              {['#477BFF', '#9B6DFF', '#26D9E8', '#F59E0B', '#EC4899'].map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setColor(c)}
-                  className={`w-6 h-6 rounded-full border-2 transition-all ${
-                    color === c ? 'border-white scale-110' : 'border-transparent'
+                  className={`w-7 h-7 rounded-full border-2 transition-all ${
+                    color === c ? 'border-white scale-110 shadow-glow-blue' : 'border-transparent'
                   }`}
                   style={{ backgroundColor: c }}
                 />
@@ -262,4 +266,3 @@ export const ThumbnailCanvas: React.FC<ThumbnailCanvasProps> = ({
     </div>
   );
 };
-

@@ -26,6 +26,8 @@ export interface User {
   fullName: string;
   avatarUrl?: string;
   role: 'owner' | 'admin' | 'editor' | 'viewer';
+  emailVerified?: boolean;
+  supabaseUserId?: string;
   createdAt: string;
   updatedAt: string;
 }
